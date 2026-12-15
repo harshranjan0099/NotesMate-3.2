@@ -4,278 +4,304 @@
   display: none !important;
 }
 
+#workspace.npLibraryOpen #sideLinks button[data-section="all"] {
+  background: transparent;
+  color: var(--sp-muted);
+  border-color: transparent;
+}
+
+#workspace.npLibraryOpen #sideLinks button[data-section="all"]::before {
+  display: none;
+}
+
 #nmPredict {
-  grid-column: 1/-1;
+  --ink: var(--sp-text, #f3f5ff);
+  --dim: var(--sp-muted, #bac1dd);
+  --edge: var(--sp-border, #343954);
+  --paper: var(--sp-surface, #161b34);
+  --violet: color-mix(in srgb, #9066ff 60%, var(--ink));
+  width: 100%;
+  max-width: 850px;
   min-width: 0;
-  scroll-margin-top: 120px;
-  color: var(--sp-text);
-  --np-purple: var(--sp-accent, #a699ff);
-  --np-border: 1px solid var(--sp-border);
+  margin: 0 auto;
+  grid-column: 1/-1;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
   overflow-wrap: anywhere;
+}
+
+#nmPredict,
+#nmPredict .output {
+  scroll-margin-top: 110px;
 }
 
 #nmPredict * {
   box-sizing: border-box;
-}
-
-#nmPredict :is(h2, h3, h4, p, fieldset, form) {
-  margin: 0;
-  padding: 0;
-  border: none;
-}
-
-#nmPredict :is(button, input, select) {
-  font: inherit;
-  color: inherit;
   min-width: 0;
 }
 
-#nmPredict button,
-#nmPredict summary {
-  cursor: pointer;
-  background: none;
-  border: 0;
-  font-size: 14px;
-  font-weight: 700;
+#nmPredict :is(p, h2, h3, h4, fieldset, form) {
+  margin: 0;
   padding: 0;
+  border: 0;
 }
 
-#nmPredict :is(button, input, select, summary):focus-visible,
-#nmPredict input:focus-visible+span {
-  outline: 3px solid #917aff;
-  outline-offset: 3px;
+#nmPredict :is(input, button) {
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
 }
 
-#nmPredict .npBack {
-  margin-bottom: 18px;
+#nmPredict .sheet {
+  background: linear-gradient(135deg, #9066ff0c, transparent 45%), var(--paper);
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 22px;
+  border: 1px solid var(--edge);
 }
 
-#nmPredict .npSheet,
-#nmPredict article {
-  border: var(--np-border);
-  border-radius: 23px;
-  background: var(--sp-surface);
-  padding: clamp(16px, 3vw, 34px);
-}
-
-#nmPredict .npSheet {
-  background:
-    radial-gradient(ellipse at 95% 0%, #8064ff21, transparent 50%),
-    var(--sp-surface);
-}
-
-#nmPredict :is(header, .npLine, .npFoot, .npDemo) {
+#nmPredict .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
   flex-wrap: wrap;
+  gap: 8px;
 }
 
-#nmPredict header {
-  position: static;
-  min-height: 0;
-  height: auto;
-  width: auto;
-  background: none;
-  box-shadow: none;
-  border: 0;
-  border-bottom: var(--np-border);
-  padding: 0 0 23px;
-  margin-bottom: 22px;
+#nmPredict .tools {
+  margin-bottom: 16px;
 }
 
-#nmPredict small {
+#nmPredict .eyebrow {
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 1.8px;
-  font-size: 11px;
-  color: var(--np-purple);
+  letter-spacing: 0.12em;
+  color: var(--violet);
+}
+
+#nmPredict .quota {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  background: #9476f620;
+  border-radius: 24px;
 }
 
 #nmPredict h2 {
-  font-size: clamp(23px, 3vw, 34px);
-  letter-spacing: -0.04em;
-  line-height: 1.15;
-  margin: 10px 0;
+  font-size: clamp(23px, 3vw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+  margin: 14px 0 8px;
 }
 
-#nmPredict p {
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--sp-muted);
+#nmPredict h3 {
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.4;
+  margin: 14px 0;
 }
 
-#nmPredict .npQuota {
+#nmPredict .hint {
   font-size: 13px;
-  font-weight: 700;
-  border: var(--np-border);
-  padding: 9px 14px;
-  border-radius: 50px;
-  background: #9385ff16;
-}
-
-#nmPredict .npDemo {
-  border: 1px dashed #9984ec80;
-  padding: 16px;
-  margin-bottom: 24px;
-  border-radius: 16px;
-  align-items: end;
-}
-
-#nmPredict .npDemo label {
-  flex: 1 1 220px;
-}
-
-#nmPredict fieldset {
-  min-inline-size: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 21px;
-}
-
-#nmPredict .npFields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-#nmPredict label,
-#nmPredict b {
-  display: block;
-  font-weight: 650;
-  font-size: 14px;
-  min-width: 0;
-}
-
-#nmPredict :is(input:not([type="radio"]), select) {
-  margin-top: 9px;
-  background: var(--sp-surface-alt);
-  border: var(--np-border);
-  border-radius: 12px;
-  padding: 12px 14px;
-  width: 100%;
-  font-size: 16px;
-  font-weight: 400;
-  height: 49px;
-}
-
-#nmPredict .npChoices {
-  display: flex;
-  gap: 8px;
+  color: var(--dim);
   margin-top: 10px;
 }
 
-#nmPredict .npChoices label {
+#nmPredict .error:not(:empty) {
+  padding: 12px;
+  border: 1px solid #da8066;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+#nmPredict fieldset {
+  display: grid;
+  gap: 20px;
+  margin: 24px 0 12px;
+}
+
+#nmPredict :is(b, label) {
+  display: block;
+  font-weight: 650;
+  font-size: 14px;
+}
+
+#nmPredict .inputs,
+#nmPredict .choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#nmPredict .choices {
+  margin-top: 8px;
+}
+
+#nmPredict .marks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#nmPredict input:not([type="radio"]) {
+  width: 100%;
+  display: block;
+  font-size: 16px;
+  font-weight: 450;
+  margin-top: 7px;
+  padding: 13px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--paper));
+}
+
+#nmPredict input::placeholder {
+  color: var(--dim);
+  opacity: 0.82;
+}
+
+#nmPredict .choices label {
   position: relative;
-  flex: 1;
   cursor: pointer;
 }
 
-#nmPredict .npChoices input {
+#nmPredict .choices input {
   position: absolute;
   opacity: 0;
   width: 1px;
   height: 1px;
 }
 
-#nmPredict .npChoices span {
-  display: block;
+#nmPredict .choices span,
+#nmPredict button {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 13px 0;
-  border: var(--np-border);
+  border: 1px solid var(--edge);
   border-radius: 12px;
+  padding: 10px 13px;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  background: var(--paper);
+  cursor: pointer;
+  line-height: 1.35;
 }
 
-#nmPredict .npChoices input:checked+span {
-  background: #9270ff24;
-  border-color: #8b6aff;
-  box-shadow: inset 0 0 0 1px #8b6aff;
+#nmPredict .choices span {
+  height: 100%;
 }
 
-#nmPredict .npFoot {
-  border-top: var(--np-border);
-  padding-top: 22px;
-  margin-top: 6px;
+#nmPredict .choices input:checked+span {
+  border-color: var(--violet);
+  background: #936bff22;
+  box-shadow: inset 0 0 0 1px var(--violet);
 }
 
-#nmPredict .npFoot p {
-  font-size: 12px;
-  max-width: 350px;
+#nmPredict .choices input:focus-visible+span,
+#nmPredict :is(button, input, summary):focus-visible {
+  outline: 3px solid var(--sp-accent, #68b8ff);
+  outline-offset: 3px;
 }
 
-#nmPredict .npGo,
-#nmPredict .npDemo button {
-  background: linear-gradient(110deg, #7734da, #4940d4);
+#nmPredict .generate {
   color: white;
-  border-radius: 13px;
-  padding: 15px 20px;
-  min-height: 48px;
+  background: linear-gradient(110deg, #7142db, #4740bd);
+  width: 100%;
+  min-height: 52px;
+  font-size: 16px;
+  border: none;
 }
 
-#nmPredict :is(button:disabled, fieldset:disabled) {
-  opacity: 0.62;
+#nmPredict button:disabled,
+#nmPredict .choices input:disabled+span {
+  opacity: 0.68;
   cursor: default;
 }
 
-#nmPredict .npNote,
-#nmPredict .npStatus:not(:empty) {
-  margin-top: 14px;
-  font-size: 13px;
+#nmPredict .save[aria-pressed="true"] svg {
+  fill: currentColor;
+  color: var(--violet);
 }
 
-#nmPredict .npStatus {
-  color: var(--sp-text);
+#nmPredict .output {
+  display: grid;
+  gap: 15px;
+  margin: 18px 0;
 }
 
-#nmPredict .npResults {
-  scroll-margin-top: 120px;
+#nmPredict summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--violet);
 }
 
-#nmPredict h3 {
-  margin: 24px 0 6px;
-  font-size: 23px;
+#nmPredict ol {
+  margin: 6px 0 20px;
+  padding-left: 24px;
 }
 
-#nmPredict article {
-  margin-top: 14px;
-  padding: 22px;
+#nmPredict li {
+  margin: 0 0 14px;
+  padding-left: 5px;
+  line-height: 1.65;
 }
 
-#nmPredict h4 {
-  margin: 9px 0 16px;
-  font-size: 17px;
-  line-height: 1.5;
+#nmPredict li::marker {
+  font-weight: 800;
+  color: var(--violet);
 }
 
-#nmPredict details p {
-  white-space: pre-wrap;
-  line-height: 1.85;
-  color: var(--sp-text);
-  margin-top: 12px;
+#nmPredict li span {
+  display: block;
 }
 
-#nmPredict details button {
-  margin: 14px 0 0;
-  border: var(--np-border);
-  padding: 8px 12px;
-  border-radius: 10px;
+#nmPredict .diagram {
+  background: #659fff12;
+  border-left: 3px solid var(--sp-accent, #659fff);
+  padding: 14px;
+  margin-bottom: 18px;
+  border-radius: 6px 12px 12px 6px;
 }
 
-#nmPredict :is(.npSwitch, summary, .npBack):hover {
-  text-decoration: underline;
+#nmPredict .diagram h4 {
+  font-size: 15px;
+  margin-top: 10px;
 }
 
-@media (max-width: 800px) {
-  #nmPredict .npFields {
-    grid-template-columns: minmax(0, 1fr);
+#nmPredict .diagram p {
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+@media (max-width: 540px) {
+  #nmPredict .inputs {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  #nmPredict .npGo,
-  #nmPredict .npDemo button {
-    width: 100%;
+  #nmPredict fieldset {
+    gap: 16px;
+    margin-top: 18px;
   }
-}
 
-#workspace.npOpen .sp-desk>.desk-top {
-  display: none !important;
+  #nmPredict .sheet {
+    border-radius: 16px;
+    padding: 14px;
+  }
+
+  #nmPredict .tools button,
+  #nmPredict .choices span {
+    font-size: 13px;
+    padding: 9px 8px;
+  }
+
+  #nmPredict .choices {
+    gap: 7px;
+  }
+
+  #nmPredict .quota {
+    padding: 5px 8px;
+  }
 }
