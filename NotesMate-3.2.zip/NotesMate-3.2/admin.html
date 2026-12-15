@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en" class="admin-booting">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#08090d">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="referrer" content="no-referrer">
+
+    <title>NotesMate — Administrator Access</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="admin-dashboard.css">
+    <link rel="stylesheet" href="admin-academic.css">
+    <link rel="stylesheet" href="admin-content.css">
+    <!-- Critical Admin Boot Protection -->
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        #adminBootLoader {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background: #08090d;
+            color: #f8fafc;
+            display: grid;
+            place-items: center;
+            overflow: auto;
+        }
+
+        html.admin-booting #adminGate,
+        html.admin-booting #adminDashboard {
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+    </style>
+    <link rel="stylesheet" href="./smart-editor.css">
+    <link rel="stylesheet" href="./admin-library.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+     NOTESMATE — PREMIUM ADMIN BOOT LOADER
+     PHASE 2.3.2
+====================================================== -->
+
+    <div id="adminBootLoader" role="status" aria-live="polite" aria-busy="true">
+
+        <div class="admin-boot-grid" aria-hidden="true"></div>
+
+        <div class="admin-boot-glow" aria-hidden="true"></div>
+
+        <div class="admin-boot-content">
+
+            <div class="admin-boot-top-label">
+
+                <span></span>
+
+                PRIVILEGED ADMINISTRATION
+
+                <span></span>
+
+            </div>
+
+
+            <!-- ANIMATED SECURITY CORE -->
+
+            <div class="admin-boot-visual" aria-hidden="true">
+
+                <div class="boot-orbit boot-orbit-one"></div>
+
+                <div class="boot-orbit boot-orbit-two">
+
+                    <i></i>
+
+                </div>
+
+                <div class="boot-orbit boot-orbit-three">
+
+                    <i></i>
+
+                </div>
+
+                <div class="boot-orbit boot-orbit-four"></div>
+
+                <div class="admin-boot-shield">
+
+                    <svg viewBox="0 0 100 110" fill="none">
+
+                        <path d="M50 8 87 24v30c0 22-15 38-37 48C28 92 13 76 13 54V24L50 8Z" fill="#240d14"
+                            stroke="#ef4444" stroke-width="2" />
+
+                        <path d="M50 17 78 29v25c0 17-12 30-28 39-16-9-28-22-28-39V29L50 17Z" stroke="#7f1d1d" />
+
+                        <rect x="35" y="48" width="30" height="24" rx="5" stroke="#f87171" stroke-width="2" />
+
+                        <path d="M40 48v-9a10 10 0 0 1 20 0v9" stroke="#f87171" stroke-width="2"
+                            stroke-linecap="round" />
+
+                        <circle cx="50" cy="58" r="3" fill="#f87171" />
+
+                        <path d="M50 61v5" stroke="#f87171" stroke-width="2" stroke-linecap="round" />
+
+                    </svg>
+
+                </div>
+
+                <div class="boot-shield-scan"></div>
+
+            </div>
+
+
+            <!-- BRAND IDENTITY -->
+
+            <div class="admin-boot-brand">
+
+                NOTES<span>MATE</span>
+
+            </div>
+
+            <div class="admin-boot-subtitle">
+
+                ADMINISTRATION SYSTEM
+
+            </div>
+
+
+            <!-- LIVE AUTHENTICATION STATUS -->
+
+            <h1 id="adminBootTitle">
+
+                Initialising administration
+
+            </h1>
+
+            <p id="adminBootMessage">
+
+                Connecting to your secure workspace...
+
+            </p>
+
+
+            <!-- INDETERMINATE LOADING BAR -->
+
+            <div class="admin-boot-track" aria-hidden="true">
+
+                <div class="admin-boot-bar"></div>
+
+            </div>
+
+
+            <!-- LIVE VERIFICATION STAGES -->
+
+            <div class="admin-boot-checks">
+
+                <div id="bootStepFirebase" class="boot-check" data-state="pending">
+
+                    <span class="boot-check-icon"></span>
+
+                    <span>Firebase initialisation</span>
+
+                    <small>WAITING</small>
+
+                </div>
+
+                <div id="bootStepSession" class="boot-check" data-state="pending">
+
+                    <span class="boot-check-icon"></span>
+
+                    <span>Session inspection</span>
+
+                    <small>WAITING</small>
+
+                </div>
+
+                <div id="bootStepOwner" class="boot-check" data-state="pending">
+
+                    <span class="boot-check-icon"></span>
+
+                    <span>Owner permission verification</span>
+
+                    <small>WAITING</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOT FAILURE RECOVERY -->
+
+            <div id="adminBootRecovery" class="admin-boot-recovery" hidden>
+
+                <p>
+
+                    The administration environment
+                    could not finish loading.
+
+                </p>
+
+                <a href="admin.html" class="secondary-button">
+
+                    Retry Connection ↻
+
+                </a>
+
+                <a href="index.html" class="secondary-button">
+
+                    Return to Student Portal
+
+                </a>
+
+            </div>
+
+
+            <div class="admin-boot-footer">
+
+                <span>NOTESMATE / ADMIN CORE</span>
+
+                <span>BUILD 02.03.3</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT DISABLED RECOVERY
+    ========================================== -->
+
+    <noscript>
+
+        <div class="noscript-screen">
+
+            <div class="noscript-card">
+
+                <div class="eyebrow">
+                    ADMIN ACCESS UNAVAILABLE
+                </div>
+
+                <h1>JavaScript Required</h1>
+
+                <p>
+                    Enable JavaScript to use the NotesMate
+                    administration system.
+                </p>
+
+                <a href="admin.html" class="secondary-button">
+
+                    Reload Admin Portal
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </noscript>
+
+
+    <!-- =========================================
+         DECORATIVE BACKGROUND
+    ========================================== -->
+
+    <div class="admin-background" aria-hidden="true">
+
+        <div class="background-grid"></div>
+
+        <div class="ambient-glow glow-one"></div>
+
+        <div class="ambient-glow glow-two"></div>
+
+        <div class="background-scan"></div>
+
+        <div class="background-vignette"></div>
+
+    </div>
+
+
+    <!-- =========================================
+         ADMIN LOGIN PORTAL
+    ========================================== -->
+
+    <div id="adminGate" class="admin-gate">
+
+
+        <!-- ADMIN HEADER -->
+
+        <header class="admin-header">
+
+            <a href="admin.html" class="admin-brand" aria-label="NotesMate Admin Portal">
+
+                <div class="brand-mark">
+
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M24 5 40 12v12c0 9-7 15-16 19C15 39 8 33 8 24V12L24 5Z" />
+
+                        <path d="m17 24 5 5 10-11" />
+
+                    </svg>
+
+                </div>
+
+                <div class="brand-copy">
+
+                    <strong>
+                        NOTES<span>MATE</span>
+                    </strong>
+
+                    <small>
+                        ADMINISTRATION SYSTEM
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <div class="header-status">
+
+                <span class="status-indicator"></span>
+
+                <span>RESTRICTED ACCESS</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             MAIN LOGIN LAYOUT
+        ====================================== -->
+
+        <main class="admin-main">
+
+
+            <!-- LEFT INTRODUCTION PANEL -->
+
+            <section class="admin-introduction">
+
+                <div class="intro-content">
+
+                    <div class="eyebrow intro-eyebrow">
+
+                        <span class="eyebrow-line"></span>
+
+                        PRIVILEGED ADMINISTRATION
+
+                    </div>
+
+
+                    <h1 class="intro-heading">
+
+                        Control the<br>
+
+                        platform.
+
+                        <span>
+
+                            Protect its<br>
+                            future.
+
+                        </span>
+
+                    </h1>
+
+
+                    <p class="intro-description">
+
+                        A dedicated administration environment
+                        built to manage the NotesMate platform,
+                        its academic resources and student services.
+
+                    </p>
+
+
+                    <!-- ADMIN ARCHITECTURE FEATURES -->
+
+                    <div class="security-features">
+
+
+                        <article class="security-feature">
+
+                            <div class="feature-icon">
+
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                                    <circle cx="12" cy="8" r="4" />
+
+                                    <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+
+                                    <path d="m17 4 2 2 3-3" />
+
+                                </svg>
+
+                            </div>
+
+                            <div>
+
+                                <h2>
+                                    Identity Verification
+                                </h2>
+
+                                <p>
+                                    Google-based administrator identity.
+                                </p>
+
+                            </div>
+
+                            <span class="feature-index">01</span>
+
+                        </article>
+
+
+                        <article class="security-feature">
+
+                            <div class="feature-icon">
+
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                                    <path d="m12 3 8 4v5c0 5-4 8-8 10-4-2-8-5-8-10V7l8-4Z" />
+
+                                    <path d="m9 12 2 2 4-4" />
+
+                                </svg>
+
+                            </div>
+
+                            <div>
+
+                                <h2>
+                                    Privileged Permissions
+                                </h2>
+
+                                <p>
+                                    Server-verified owner access.
+                                </p>
+
+                            </div>
+
+                            <span class="feature-index">02</span>
+
+                        </article>
+
+
+                        <article class="security-feature">
+
+                            <div class="feature-icon">
+
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                                    <rect x="5" y="10" width="14" height="11" rx="2" />
+
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+
+                                    <circle cx="12" cy="15" r="1" />
+
+                                    <path d="M12 16v2" />
+
+                                </svg>
+
+                            </div>
+
+                            <div>
+
+                                <h2>
+                                    Isolated Admin Session
+                                </h2>
+
+                                <p>
+                                    Separate from student authentication.
+                                </p>
+
+                            </div>
+
+                            <span class="feature-index">03</span>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="architecture-note">
+
+                        <span class="terminal-symbol">&gt;_</span>
+
+                        <span>
+                            Isolated administrator authentication architecture
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 RIGHT AUTHENTICATION PANEL
+            ================================== -->
+
+            <section class="authentication-section" aria-label="Administrator authentication">
+
+
+                <div class="authentication-card">
+
+                    <!-- DECORATIVE CARD CORNERS -->
+
+                    <span class="card-corner corner-tl" aria-hidden="true"></span>
+
+                    <span class="card-corner corner-tr" aria-hidden="true"></span>
+
+                    <span class="card-corner corner-bl" aria-hidden="true"></span>
+
+                    <span class="card-corner corner-br" aria-hidden="true"></span>
+
+
+                    <!-- CARD HEADER -->
+
+                    <div class="card-topbar">
+
+                        <div class="card-label">
+
+                            <span class="tiny-dot"></span>
+
+                            AUTH GATEWAY
+
+                        </div>
+
+                        <span class="card-version">
+                            V.01
+                        </span>
+
+                    </div>
+
+
+                    <!-- =========================
+                         ANIMATED SECURITY SHIELD
+                    ========================== -->
+
+                    <div class="security-visual" aria-hidden="true">
+
+                        <div class="shield-halo"></div>
+
+                        <div class="orbit orbit-outer"></div>
+
+                        <div class="orbit orbit-middle">
+
+                            <span class="orbit-dot"></span>
+
+                        </div>
+
+                        <div class="orbit orbit-inner">
+
+                            <span class="orbit-dot"></span>
+
+                        </div>
+
+                        <div class="orbit orbit-dashed"></div>
+
+                        <div class="visual-line visual-left"></div>
+
+                        <div class="visual-line visual-right"></div>
+
+                        <div class="shield-core">
+
+                            <svg viewBox="0 0 100 110" fill="none">
+
+                                <defs>
+
+                                    <linearGradient id="shieldGradient" x1="0" y1="0" x2="1" y2="1">
+
+                                        <stop offset="0%" stop-color="#f87171" />
+
+                                        <stop offset="100%" stop-color="#991b1b" />
+
+                                    </linearGradient>
+
+                                </defs>
+
+                                <path class="shield-outline"
+                                    d="M50 8 87 24v30c0 22-15 38-37 48C28 92 13 76 13 54V24L50 8Z" fill="#240d14"
+                                    stroke="url(#shieldGradient)" stroke-width="2" />
+
+                                <path d="M50 17 78 29v25c0 17-12 30-28 39-16-9-28-22-28-39V29L50 17Z" stroke="#7f1d1d"
+                                    stroke-width="1" />
+
+                                <rect x="35" y="48" width="30" height="24" rx="5" stroke="#f87171" stroke-width="2" />
+
+                                <path d="M40 48v-9a10 10 0 0 1 20 0v9" stroke="#f87171" stroke-width="2"
+                                    stroke-linecap="round" />
+
+                                <circle cx="50" cy="58" r="3" fill="#f87171" />
+
+                                <path d="M50 61v5" stroke="#f87171" stroke-width="2" stroke-linecap="round" />
+
+                            </svg>
+
+                        </div>
+
+                        <div class="shield-scan"></div>
+
+                    </div>
+
+
+                    <!-- AUTHENTICATION CONTENT -->
+
+                    <div class="auth-content">
+
+                        <div class="auth-tag">
+
+                            <span class="tag-line"></span>
+
+                            AUTHORISED PERSONNEL ONLY
+
+                            <span class="tag-line"></span>
+
+                        </div>
+
+                        <h2>
+                            Administrator Access
+                        </h2>
+
+                        <p class="auth-description">
+
+                            Authenticate using your authorised
+                            Google account to access the
+                            administration environment.
+
+                        </p>
+
+
+                        <!-- GOOGLE AUTH BUTTON -->
+
+                        <button id="adminLoginBtn" class="google-auth-button" type="button"
+                            aria-describedby="authStatus" disabled>
+
+                            <span class="google-icon" aria-hidden="true">
+
+                                <svg viewBox="0 0 48 48">
+
+                                    <path fill="#EA4335"
+                                        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" />
+
+                                    <path fill="#4285F4"
+                                        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.22 5.48-4.74 7.18l7.72 5.99c4.51-4.18 7.06-10.36 7.06-17.64Z" />
+
+                                    <path fill="#FBBC05"
+                                        d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.78-4.59l-7.98-6.19A23.87 23.87 0 0 0 0 24c0 3.87.92 7.53 2.56 10.78l7.97-6.19Z" />
+
+                                    <path fill="#34A853"
+                                        d="M24 48c6.48 0 11.93-2.13 15.91-5.81l-7.72-5.99c-2.15 1.45-4.92 2.3-8.19 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" />
+
+                                </svg>
+
+                            </span>
+
+                            <span class="auth-button-copy">
+
+                                <strong id="adminLoginLabel">
+
+                                    Authenticate with Google
+
+                                </strong>
+
+                                <small>
+                                    Authorised account required
+                                </small>
+
+                            </span>
+
+                            <span class="button-arrow" aria-hidden="true">↗</span>
+
+                        </button>
+
+
+                        <!-- AUTHENTICATION STATUS -->
+
+                        <div id="authStatus" class="auth-status" data-state="idle" role="status" aria-live="polite">
+
+                            <span class="auth-status-dot" aria-hidden="true"></span>
+
+                            <span id="authStatusText">
+
+                                Initialising administrator authentication...
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- AUTHENTICATION LOADING -->
+
+                        <div id="authProgress" class="auth-progress" role="status" hidden>
+
+                            <span class="auth-spinner" aria-hidden="true"></span>
+
+                            <span id="authProgressText">
+
+                                Verifying administrator access...
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- AUTHENTICATION ERROR -->
+
+                        <div id="authError" class="auth-error" role="alert" hidden>
+
+                            <strong>
+                                Authentication unavailable
+                            </strong>
+
+                            <p id="authErrorText"></p>
+
+                        </div>
+
+
+                        <!-- RECOVERY ACTIONS -->
+
+                        <div id="authRecovery" class="auth-recovery" hidden>
+
+                            <button id="adminRetryBtn" class="secondary-button" type="button" disabled>
+
+                                Retry Verification ↻
+
+                            </button>
+
+                            <button id="adminCancelBtn" class="secondary-button" type="button" disabled>
+
+                                Cancel Authentication
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- SECURITY NOTICE -->
+
+                        <div class="auth-divider">
+
+                            <span></span>
+
+                            <small>ACCESS POLICY</small>
+
+                            <span></span>
+
+                        </div>
+
+                        <div class="security-notice">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                                <circle cx="12" cy="12" r="9" />
+
+                                <path d="M12 11v5" />
+
+                                <circle cx="12" cy="7.5" r=".5" />
+
+                            </svg>
+
+                            <p>
+
+                                This interface is reserved for
+                                authorised NotesMate administrators.
+                                Access is subject to identity and
+                                permission verification.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARD BOTTOM INFORMATION -->
+
+                <div class="gateway-footer">
+
+                    <span>
+
+                        <span class="gateway-dot"></span>
+
+                        NOTESMATE ADMIN CORE
+
+                    </span>
+
+                    <span>
+                        BUILD 02.03.1
+                    </span>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =====================================
+             ADMIN PORTAL FOOTER
+        ====================================== -->
+
+        <footer class="admin-footer">
+
+            <div>
+
+                <span class="footer-brand">
+
+                    Notes<span>Mate</span>
+
+                </span>
+
+                <small>
+
+                    Administration Environment
+
+                </small>
+
+            </div>
+
+            <div class="footer-center">
+
+                DEVELOPMENT BUILD
+
+                <span>·</span>
+
+                RESTRICTED ADMIN ACCESS
+
+            </div>
+
+            <a href="index.html" class="return-link">
+
+                ← Student Portal
+
+            </a>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =========================================
+         PROTECTED DASHBOARD SHELL
+
+         No private data is included in this HTML.
+         Future admin functionality must be verified
+         by Firebase Security Rules and backend logic.
+    ========================================== -->
+
+    <main id="adminDashboard" class="admin-dashboard" hidden inert>
+
+        <!-- =====================================================
+     NOTESMATE — ADMIN SIDEBAR
+     PHASE 3.1
+====================================================== -->
+
+        <aside id="nmAdminSidebar" class="nm-admin-sidebar">
+
+            <div class="nm-sidebar-brand">
+
+                <div class="nm-brand-symbol">
+
+                    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M24 5 40 12v12c0 9-7 15-16 19C15 39 8 33 8 24V12L24 5Z" />
+
+                        <path d="m17 24 5 5 10-11" />
+
+                    </svg>
+
+                </div>
+
+                <div>
+                    <strong>NOTES<span>MATE</span></strong>
+                    <small>COMMAND CENTER</small>
+                </div>
+
+            </div>
+
+            <nav id="nmAdminNavigation" class="nm-admin-navigation" aria-label="Administrator navigation">
+
+                <!-- OVERVIEW -->
+
+                <div class="nm-nav-group">
+
+                    <div class="nm-nav-label">OVERVIEW</div>
+
+                    <button type="button" class="nm-nav-link is-active" data-admin-page="dashboard" aria-current="page">
+
+                        <span class="nm-nav-icon">◈</span>
+                        <span>Dashboard</span>
+
+                    </button>
+
+                    <button type="button" class="nm-nav-link" data-admin-page="analytics">
+
+                        <span class="nm-nav-icon">▥</span>
+                        <span>Live Analytics</span>
+
+                    </button>
+
+                </div>
+
+                <!-- ACADEMIC MANAGEMENT -->
+
+                <div class="nm-nav-group">
+
+                    <div class="nm-nav-label">ACADEMIC MANAGEMENT</div>
+
+                    <button type="button" class="nm-nav-link" data-admin-page="subjects">
+                        <span class="nm-nav-icon">▤</span>
+                        <span>Subjects &amp; Units</span>
+                    </button>
+
+                    <button type="button" class="nm-nav-link" data-admin-page="upload">
+
+                        <span class="nm-nav-icon">↑</span>
+                        <span>Content Upload Studio</span>
+
+                    </button>
+
+                    <button type="button" class="nm-nav-link" data-admin-page="library">
+
+                        <span class="nm-nav-icon">▧</span>
+                        <span>Content Library</span>
+
+                    </button>
+
+                    <button type="button" class="nm-nav-link" data-admin-page="notifications">
+
+                        <span class="nm-nav-icon">◉</span>
+                        <span>Notifications</span>
+
+                    </button>
+
+                </div>
+
+                <!-- BUSINESS MANAGEMENT -->
+
+                <div class="nm-nav-group">
+
+                    <div class="nm-nav-label">BUSINESS MANAGEMENT</div>
+
+                    <button type="button" class="nm-nav-link" data-admin-page="students">
+
+                        <span class="nm-nav-icon">♙</span>
+                        <span>Student Management</span>
+
+                    </button>
+
+                    <button type="button" class="nm-nav-link" data-admin-page="memberships">
+
+                        <span class="nm-nav-icon">♔</span>
+                        <span>Premium Memberships</span>
+
+                    </button>
+
+                    <button type="button" class="nm-nav-link" data-admin-page="orders">
+
+                        <span class="nm-nav-icon">▣</span>
+                        <span>Service Orders</span>
+
+                    </button>
+
+                </div>
+
+                <!-- SYSTEM MANAGEMENT -->
+
+                <div class="nm-nav-group">
+
+                    <div class="nm-nav-label">SYSTEM MANAGEMENT</div>
+
+                    <button type="button" class="nm-nav-link" data-admin-page="drafts">
+
+                        <span class="nm-nav-icon">✎</span>
+                        <span>Draft Recovery</span>
+
+                    </button>
+
+                    <button type="button" class="nm-nav-link" data-admin-page="security">
+
+                        <span class="nm-nav-icon">◈</span>
+                        <span>Security Center</span>
+
+                    </button>
+
+                    <button type="button" class="nm-nav-link" data-admin-page="settings">
+
+                        <span class="nm-nav-icon">⚙</span>
+                        <span>Settings</span>
+
+                    </button>
+
+                </div>
+
+            </nav>
+
+            <div class="nm-sidebar-footer">
+
+                <div class="nm-owner-profile">
+
+                    <div class="nm-owner-avatar">A</div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>OWNER WORKSPACE</small>
+                    </div>
+
+                </div>
+
+                <div class="nm-sidebar-version">
+                    NOTESMATE CORE / BUILD 3.2
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- MOBILE SIDEBAR BACKDROP -->
+
+        <button id="nmSidebarBackdrop" class="nm-sidebar-backdrop" type="button" aria-label="Close navigation" hidden>
+        </button>
+
+        <!-- MAIN DASHBOARD CONTENT -->
+
+        <div class="nm-admin-main">
+
+            <!-- MOBILE NAVIGATION BUTTON -->
+
+            <button id="nmSidebarToggle" class="nm-sidebar-toggle" type="button" aria-controls="nmAdminSidebar"
+                aria-expanded="false">
+
+                <span aria-hidden="true">☰</span>
+                Navigation
+
+            </button>
+
+
+
+            <header class="dashboard-header">
+
+                <div class="dashboard-heading">
+
+                    <div class="eyebrow">
+
+                        <span class="dashboard-eyebrow-line"></span>
+
+                        NOTESMATE ADMINISTRATION
+
+                    </div>
+
+                    <h1>Administrator Console</h1>
+
+                    <p class="dashboard-description">
+
+                        Manage, monitor and control your platform.
+
+                    </p>
+
+                </div>
+
+
+                <div class="admin-session-controls">
+
+                    <!-- SESSION TIMER -->
+
+                    <div class="session-clock">
+
+                        <div class="session-timer-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                                <circle cx="12" cy="13" r="8" />
+
+                                <path d="M12 9v4l3 2" />
+
+                                <path d="M9 2h6" />
+
+                                <path d="M12 2v3" />
+
+                            </svg>
+
+                        </div>
+
+                        <div class="session-clock-copy">
+
+                            <small>INACTIVITY LIMIT</small>
+
+                            <strong id="adminSessionClock">
+
+                                --:--
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REFRESH BUTTON -->
+
+                    <button id="adminRefreshBtn" class="secondary-button dashboard-refresh-button" type="button"
+                        disabled>
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                            <path d="M20 7v5h-5" />
+
+                            <path d="M20 12a8 8 0 1 0-2.4 5.7" />
+
+                        </svg>
+
+                        <span>Refresh</span>
+
+                    </button>
+
+
+                    <!-- SIGN OUT BUTTON -->
+
+                    <button id="adminLogoutBtn" class="secondary-button dashboard-logout-button" type="button" disabled>
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                            <path d="M10 17l5-5-5-5" />
+
+                            <path d="M15 12H3" />
+
+                            <path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" />
+
+                        </svg>
+
+                        <span>Sign Out</span>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =====================================================
+     ADMINISTRATOR SESSION IDENTITY
+====================================================== -->
+
+            <div class="nm-session-identity">
+
+                <span class="nm-identity-indicator" aria-hidden="true"></span>
+
+                <div>
+                    <p id="adminIdentity"></p>
+                    <p id="adminSessionStatus" role="status"></p>
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+     DASHBOARD OVERVIEW
+====================================================== -->
+
+            <section id="nmPageDashboard" class="nm-admin-page" data-admin-view="dashboard">
+
+                <div class="nm-page-heading">
+
+                    <div class="nm-page-eyebrow">
+                        PLATFORM INTELLIGENCE
+                    </div>
+
+                    <h2>Platform Overview</h2>
+
+                    <p>
+                        Manage academic resources, students and
+                        platform operations from one workspace.
+                    </p>
+
+                </div>
+
+
+                <!-- PLATFORM STATISTICS -->
+
+                <div class="nm-stat-grid">
+
+                    <article class="nm-stat-card">
+
+                        <div class="nm-stat-icon">♙</div>
+
+                        <span>REGISTERED STUDENTS</span>
+
+                        <strong id="nmTotalStudents">—</strong>
+
+                        <small>Data not connected</small>
+
+                    </article>
+
+                    <article class="nm-stat-card">
+
+                        <div class="nm-stat-icon">▤</div>
+
+                        <span>PUBLISHED CONTENT</span>
+
+                        <strong id="nmTotalContent">—</strong>
+
+                        <small>Data not connected</small>
+
+                    </article>
+
+                    <article class="nm-stat-card">
+
+                        <div class="nm-stat-icon">♔</div>
+
+                        <span>PREMIUM MEMBERS</span>
+
+                        <strong id="nmTotalPremium">—</strong>
+
+                        <small>Data not connected</small>
+
+                    </article>
+
+                    <article class="nm-stat-card">
+
+                        <div class="nm-stat-icon">▣</div>
+
+                        <span>SERVICE ORDERS</span>
+
+                        <strong id="nmTotalOrders">—</strong>
+
+                        <small>Data not connected</small>
+
+                    </article>
+
+                </div>
+
+
+                <!-- OVERVIEW GRID -->
+
+                <div class="nm-overview-grid">
+
+                    <article class="nm-dashboard-card">
+
+                        <div class="nm-card-heading">
+
+                            <h3>Academic Content Overview</h3>
+
+                            <p>
+                                Content distribution across all categories.
+                            </p>
+
+                        </div>
+
+                        <div class="nm-content-stats">
+
+                            <div class="nm-content-stat">
+                                <span>Digital Notes</span>
+                                <div class="nm-stat-track"></div>
+                                <strong id="nmNotesCount">—</strong>
+                            </div>
+
+                            <div class="nm-content-stat">
+                                <span>Previous Year Questions</span>
+                                <div class="nm-stat-track"></div>
+                                <strong id="nmPyqCount">—</strong>
+                            </div>
+
+                            <div class="nm-content-stat">
+                                <span>MST Papers</span>
+                                <div class="nm-stat-track"></div>
+                                <strong id="nmMstCount">—</strong>
+                            </div>
+
+                            <div class="nm-content-stat">
+                                <span>End-Sem Papers</span>
+                                <div class="nm-stat-track"></div>
+                                <strong id="nmEndSemCount">—</strong>
+                            </div>
+
+                            <div class="nm-content-stat">
+                                <span>Practicals & Viva</span>
+                                <div class="nm-stat-track"></div>
+                                <strong id="nmPracticalCount">—</strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <article class="nm-dashboard-card">
+
+                        <div class="nm-card-heading">
+                            <h3>Quick Actions</h3>
+                            <p>Access frequently used workspaces.</p>
+                        </div>
+
+                        <div class="nm-quick-actions">
+
+                            <button type="button" class="nm-quick-action nm-quick-primary" data-admin-target="upload">
+
+                                <span>＋</span>
+                                Upload New Content
+
+                            </button>
+
+                            <button type="button" class="nm-quick-action" data-admin-target="notifications">
+
+                                <span>◉</span>
+                                Send Notification
+
+                            </button>
+
+                            <button type="button" class="nm-quick-action" data-admin-target="students">
+
+                                <span>♙</span>
+                                Manage Students
+
+                            </button>
+
+                            <button type="button" class="nm-quick-action" data-admin-target="memberships">
+
+                                <span>♔</span>
+                                Manage Memberships
+
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- RECENT CONTENT -->
+
+                <article class="nm-dashboard-card">
+
+                    <div class="nm-card-heading">
+
+                        <h3>Recently Published Content</h3>
+
+                        <p>
+                            Your latest academic publications.
+                        </p>
+
+                    </div>
+
+                    <div class="nm-table-scroll">
+
+                        <table class="nm-admin-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Content Title</th>
+                                    <th>Course</th>
+                                    <th>Semester</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="nmRecentContent">
+
+                                <tr>
+
+                                    <td colspan="5" class="nm-table-empty">
+
+                                        Content data is not connected yet.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =====================================================
+     DYNAMIC MODULE WORKSPACE
+====================================================== -->
+
+            <section id="nmModuleWorkspace" class="nm-admin-page" hidden>
+
+                <div class="nm-page-heading">
+
+                    <div class="nm-page-eyebrow">
+                        MANAGEMENT WORKSPACE
+                    </div>
+
+                    <h2 id="nmModuleTitle"></h2>
+
+                    <p id="nmModuleDescription"></p>
+
+                </div>
+
+                <div id="nmModuleContent" class="nm-module-content">
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+     EXISTING DRAFT RECOVERY WORKSPACE
+====================================================== -->
+
+            <section id="nmPageDrafts" class="nm-admin-page" data-admin-view="drafts" hidden>
+
+
+                <section id="adminDraftWorkspace" class="admin-draft-workspace">
+
+                    <!-- STUDIO HEADER -->
+
+                    <div class="draft-workspace-header">
+
+                        <div class="draft-heading-group">
+
+                            <div class="draft-studio-icon">
+
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+
+                                    <path d="M14 2v6h6" />
+
+                                    <path d="M8 13h8M8 17h6" />
+
+                                </svg>
+
+                            </div>
+
+                            <div>
+
+                                <div class="eyebrow">
+
+                                    CONTENT WORKSPACE / PREVIEW
+
+                                </div>
+
+                                <h2>Draft Recovery Studio</h2>
+
+                                <p>
+
+                                    Prepare academic content with
+                                    automatic draft recovery.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LIVE DRAFT STATUS -->
+
+                    <div class="draft-status-row">
+
+                        <div id="adminDraftStatus" class="admin-draft-status" data-state="idle" role="status">
+
+                            No unpublished changes
+
+                        </div>
+
+                        <div class="draft-autosave-label">
+
+                            <span></span>
+
+                            AUTO-SAVE ENABLED
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EDITOR FIELDS -->
+
+                    <div class="admin-editor-fields">
+
+                        <label for="adminDraftTitle">
+
+                            CONTENT TITLE
+
+                        </label>
+
+                        <input id="adminDraftTitle" type="text" maxlength="200" autocomplete="off"
+                            placeholder="e.g. Cell Biology — Unit 1">
+
+
+                        <label for="adminDraftContent">
+
+                            CONTENT BODY
+
+                        </label>
+
+                        <textarea id="adminDraftContent" rows="10" maxlength="20000" autocomplete="off"
+                            placeholder="Start writing your academic content..."></textarea>
+
+
+                        <div class="editor-information">
+
+                            <span>
+
+                                Maximum 20,000 characters
+
+                            </span>
+
+                            <span>
+
+                                ◈ Same-tab draft recovery
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EDITOR ACTIONS -->
+
+                    <div class="draft-workspace-actions">
+
+                        <button id="adminSaveDraftBtn" class="admin-primary-action" type="button">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2Z" />
+
+                                <path d="M7 3v6h10V3" />
+
+                                <path d="M7 21v-8h10v8" />
+
+                            </svg>
+
+                            Save Draft
+
+                        </button>
+
+
+                        <button id="adminDiscardDraftBtn" class="secondary-button" type="button">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                                <path d="M3 6h18" />
+
+                                <path d="M9 6V3h6v3" />
+
+                                <path d="M5 6l1 15h12l1-15" />
+
+                                <path d="M10 10v7M14 10v7" />
+
+                            </svg>
+
+                            Clear Draft
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- PRIVACY NOTICE -->
+
+                    <div class="draft-privacy-note">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                            <circle cx="12" cy="12" r="9" />
+
+                            <path d="M12 11v5" />
+
+                            <circle cx="12" cy="7.5" r=".5" />
+
+                        </svg>
+
+                        <p>
+
+                            Temporary draft storage only.
+                            Content is not published to Firebase.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+
+
+
+            </section>
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         ADMIN AUTHENTICATION MODULE
+
+         Will be connected in Phase 2.3.
+         Do not enable authentication buttons yet.
+    ========================================== -->
+
+    <!-- NotesMate Admin Authentication Controller -->
+
+    <!-- =====================================================
+     NOTESMATE — ADVANCED SESSION PROTECTION POPUP
+====================================================== -->
+
+    <dialog id="adminActionDialog" class="admin-action-dialog" aria-labelledby="adminDialogTitle"
+        aria-describedby="adminDialogMessage">
+
+        <div class="admin-dialog-topbar">
+
+            <span>NOTESMATE / SECURITY CORE</span>
+
+            <button id="adminDialogClose" class="admin-dialog-close" type="button" aria-label="Close confirmation">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div class="admin-dialog-visual">
+
+            <div class="admin-dialog-ring ring-outer"></div>
+
+            <div class="admin-dialog-ring ring-inner"></div>
+
+            <div class="admin-dialog-icon" id="adminDialogIcon" aria-hidden="true">
+
+                ↻
+
+            </div>
+
+        </div>
+
+        <div class="admin-dialog-eyebrow" id="adminDialogEyebrow">
+
+            SESSION PROTECTION
+
+        </div>
+
+        <h2 id="adminDialogTitle">
+
+            Confirm action
+
+        </h2>
+
+        <p id="adminDialogMessage"></p>
+
+        <div id="adminDialogCountdown" class="admin-dialog-countdown" hidden>
+
+            <strong id="adminCountdownValue">
+
+                01:00
+
+            </strong>
+
+            <small>SESSION TIME REMAINING</small>
+
+            <div class="admin-countdown-track">
+
+                <div id="adminCountdownBar"></div>
+
+            </div>
+
+        </div>
+
+        <div id="adminDialogNote" class="admin-dialog-note" hidden>
+
+        </div>
+
+        <div class="admin-dialog-actions">
+
+            <button id="adminDialogConfirm" class="admin-primary-action" type="button">
+
+                Confirm ↗
+
+            </button>
+
+            <button id="adminDialogCancel" class="secondary-button" type="button">
+
+                Cancel
+
+            </button>
+
+        </div>
+
+        <div class="admin-dialog-footer">
+
+            ADMIN SESSION MANAGEMENT
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================================
+     NOTESMATE — PREMIUM SIGN-OUT SCREEN
+     PHASE 2.3.3
+====================================================== -->
+
+    <div id="adminSignoutLoader" class="admin-signout-loader" role="status" aria-live="polite" aria-busy="false" hidden>
+
+        <div class="signout-background-grid" aria-hidden="true"></div>
+
+        <div class="signout-ambient-glow" aria-hidden="true"></div>
+
+        <div class="signout-content">
+
+            <div class="signout-top-label">
+
+                <span></span>
+
+                PRIVILEGED SESSION TERMINATION
+
+                <span></span>
+
+            </div>
+
+            <!-- ANIMATED SECURITY VISUAL -->
+
+            <div class="signout-visual" aria-hidden="true">
+
+                <div class="signout-orbit signout-orbit-one"></div>
+
+                <div class="signout-orbit signout-orbit-two">
+
+                    <i></i>
+
+                </div>
+
+                <div class="signout-orbit signout-orbit-three">
+
+                    <i></i>
+
+                </div>
+
+                <div class="signout-shield">
+
+                    <svg viewBox="0 0 100 110" fill="none">
+
+                        <path d="M50 8 87 24v30c0 22-15 38-37 48C28 92 13 76 13 54V24L50 8Z" fill="#240d14"
+                            stroke="#ef4444" stroke-width="2" />
+
+                        <path d="M50 17 78 29v25c0 17-12 30-28 39-16-9-28-22-28-39V29L50 17Z" stroke="#7f1d1d"
+                            stroke-width="1" />
+
+                        <rect x="35" y="48" width="30" height="24" rx="5" stroke="#f87171" stroke-width="2" />
+
+                        <path d="M40 48v-9a10 10 0 0 1 20 0v9" stroke="#f87171" stroke-width="2"
+                            stroke-linecap="round" />
+
+                        <circle cx="50" cy="58" r="3" fill="#f87171" />
+
+                        <path d="M50 61v5" stroke="#f87171" stroke-width="2" stroke-linecap="round" />
+
+                    </svg>
+
+                </div>
+
+                <div class="signout-scan"></div>
+
+            </div>
+
+
+            <!-- NOTESMATE BRAND -->
+
+            <div class="signout-brand">
+
+                NOTES<span>MATE</span>
+
+            </div>
+
+            <div class="signout-subtitle">
+
+                ADMINISTRATION SYSTEM
+
+            </div>
+
+
+            <!-- LIVE STATUS -->
+
+            <h1 id="adminSignoutTitle">
+
+                Signing out securely...
+
+            </h1>
+
+            <p id="adminSignoutMessage">
+
+                Closing your administrator session.
+
+            </p>
+
+
+            <!-- ANIMATED PROGRESS BAR -->
+
+            <div class="signout-progress-track" aria-hidden="true">
+
+                <div class="signout-progress-bar"></div>
+
+            </div>
+
+
+            <div class="signout-security-label">
+
+                <span class="signout-status-dot"></span>
+
+                <span id="adminSignoutStatus">
+
+                    SECURING YOUR WORKSPACE
+
+                </span>
+
+            </div>
+
+
+            <div class="signout-footer">
+
+                <span>NOTESMATE / ADMIN CORE</span>
+
+                <span>BUILD 02.03.3</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Animated notification system -->
+
+    <div id="adminToastRegion" class="admin-toast-region" aria-live="polite" aria-atomic="false">
+
+    </div>
+
+    <!-- Main Admin Authentication -->
+
+    <!-- Independent Boot Controller -->
+
+    <script src="./admin-boot.js"></script>
+
+    <!-- Main Admin Authentication Controller -->
+
+    <script id="adminAuthScript" type="module" src="./admin-auth.js">
+    </script>
+
+    <!-- Admin Dashboard Controller -->
+
+    <script type="module" src="./admin.js">
+    </script>
+    <script type="module" src="./admin-dashboard-data.js"></script>
+    <script type="module" src="./admin-academic.js?v=32"></script>
+    <script type="module" src="./admin-content.js"></script>
+    <script type="module" src="./admin-library.js"></script>
+
+</body>
+
+</html>

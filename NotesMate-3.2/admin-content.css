@@ -1,0 +1,1329 @@
+/* =====================================================
+   NOTESMATE — PREMIUM CONTENT UPLOAD STUDIO
+   Crimson Red + Obsidian Black
+===================================================== */
+
+.cu-root {
+
+    --cu-red: #dc2626;
+    --cu-light: #f87171;
+    --cu-muted: #9ca3af;
+    --cu-border: #39252e;
+    --cu-ease: cubic-bezier(.22, 1, .36, 1);
+
+    display: grid;
+    gap: 22px;
+    min-width: 0;
+
+}
+
+.cu-root [hidden] {
+
+    display: none !important;
+
+}
+
+
+/* 01. PREMIUM HERO BANNER */
+
+.cu-hero {
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    padding: clamp(20px, 3vw, 35px);
+
+    border: 1px solid #54232b;
+    border-radius: 19px;
+
+    background:
+        radial-gradient(ellipse at top right,
+            #7f1d1d25,
+            transparent 65%),
+        linear-gradient(135deg,
+            #211219,
+            #111217);
+
+    overflow: hidden;
+
+}
+
+.cu-hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 10%;
+    right: 10%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            #f87171,
+            transparent);
+
+}
+
+.cu-hero>.cu-icon {
+
+    width: 68px;
+    height: 68px;
+
+    border-radius: 18px;
+    border: 1px solid #7f1d1d;
+
+    background: #35131d;
+
+    box-shadow:
+        0 0 25px #dc262618;
+
+}
+
+.cu-hero h3 {
+
+    margin: 10px 0;
+
+    font-size: clamp(24px, 3vw, 34px);
+
+    letter-spacing: -1px;
+
+}
+
+.cu-hero p {
+
+    margin: 0;
+
+    color: var(--cu-muted);
+
+    font-size: 13px;
+
+}
+
+.cu-icon {
+
+    display: inline-grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    color: var(--cu-light);
+
+}
+
+.cu-icon svg {
+
+    display: block;
+
+}
+
+.cu-label {
+
+    color: #f87171;
+
+    font: 600 10px Consolas, monospace;
+
+    letter-spacing: 1.2px;
+
+    line-height: 1.7;
+
+}
+
+.cu-muted {
+
+    color: var(--cu-muted);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cu-preview-notice {
+
+    padding: 13px 16px;
+
+    border: 1px solid #854d0e;
+    border-radius: 10px;
+
+    background: #261e13;
+
+    color: #fbbf24;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+
+/* 02. ANIMATED STEP INDICATOR */
+
+.cu-progress {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+
+    padding: 22px;
+
+    border: 1px solid var(--cu-border);
+    border-radius: 16px;
+
+    background: #111217;
+
+}
+
+.cu-step {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #85858f;
+
+}
+
+.cu-step-number {
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid #34343e;
+    border-radius: 50%;
+
+    background: #24242c;
+
+    color: #9ca3af;
+
+    font-weight: 700;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        transform .3s ease;
+
+}
+
+.cu-step.is-active .cu-step-number {
+
+    background:
+        linear-gradient(135deg,
+            #dc2626,
+            #991b1b);
+
+    color: white;
+
+    border-color: #ef4444;
+
+}
+
+.cu-step[aria-current="step"] .cu-step-number {
+
+    box-shadow:
+        0 0 18px #dc262644;
+
+    animation: cuStepPop .4s var(--cu-ease);
+
+}
+
+.cu-step.is-active small {
+
+    color: #fca5a5;
+
+}
+
+.cu-step small {
+
+    font-size: 11px;
+
+    text-align: center;
+
+}
+
+
+/* 03. WIZARD STAGE */
+
+.cu-stage,
+.cu-history {
+
+    display: grid;
+    gap: 22px;
+
+    min-width: 0;
+
+    padding: clamp(18px, 3vw, 30px);
+
+    border: 1px solid var(--cu-border);
+
+    border-radius: 18px;
+
+    background: #111217;
+
+    scroll-margin-top: 20px;
+
+}
+
+.cu-stage h3,
+.cu-history h3 {
+
+    margin: 0;
+
+}
+
+.cu-stage-title {
+
+    font-size: clamp(22px, 3vw, 30px);
+
+    letter-spacing: -.8px;
+
+}
+
+.cu-stage>p,
+.cu-history>p {
+
+    margin: 0;
+
+}
+
+.cu-enter {
+
+    animation:
+        cuWorkspaceEntrance .45s var(--cu-ease) both;
+
+}
+
+
+/* 04. COURSE / SEMESTER / SUBJECT FIELDS */
+
+.cu-fields-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+}
+
+.cu-field {
+
+    display: grid;
+
+    gap: 10px;
+
+    min-width: 0;
+
+}
+
+.cu-input {
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    min-height: 49px;
+
+    padding: 13px 15px;
+
+    border: 1px solid #34343e;
+    border-radius: 11px;
+
+    background: #18191f;
+
+    color: #f8fafc;
+
+    font: inherit;
+    font-size: 13px;
+
+    color-scheme: dark;
+
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease;
+
+}
+
+.cu-input:focus {
+
+    outline: none;
+
+    border-color: #f87171;
+
+    box-shadow:
+        0 0 0 3px #dc262619;
+
+}
+
+.cu-input::placeholder {
+
+    color: #85858f;
+
+}
+
+
+/* 05. FIVE PREMIUM CATEGORY CARDS */
+
+.cu-category-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+}
+
+.cu-category {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    min-height: 155px;
+
+    min-width: 0;
+
+    padding: 22px;
+
+    border: 1px solid #48232d;
+    border-radius: 15px;
+
+    background:
+        radial-gradient(ellipse at top right,
+            #7f1d1d22,
+            transparent 70%),
+        #17151c;
+
+    color: #f8fafc;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition:
+        transform .3s var(--cu-ease),
+        border-color .25s ease,
+        box-shadow .25s ease;
+
+    animation:
+        cuCardEntrance .45s var(--cu-ease) backwards;
+
+}
+
+.cu-category:nth-child(2) {
+
+    animation-delay: .06s;
+
+}
+
+.cu-category:nth-child(3) {
+
+    animation-delay: .12s;
+
+}
+
+.cu-category:nth-child(4) {
+
+    animation-delay: .18s;
+
+}
+
+.cu-category:nth-child(5) {
+
+    animation-delay: .24s;
+
+    grid-column: 1 / -1;
+
+}
+
+.cu-category>.cu-icon {
+
+    width: 51px;
+    height: 51px;
+
+    border: 1px solid #7f1d1d;
+    border-radius: 13px;
+
+    background: #35131d;
+
+    transition:
+        transform .3s var(--cu-ease);
+
+}
+
+.cu-category strong {
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cu-category small {
+
+    color: #9ca3af;
+
+    font-size: 11px;
+
+}
+
+.cu-arrow {
+
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    color: #f87171;
+
+    font-size: 23px;
+
+    transition: transform .25s ease;
+
+}
+
+
+/* 06. PREMIUM BUTTONS */
+
+.cu-actions {
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+
+    gap: 12px;
+
+}
+
+.cu-btn {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 45px;
+
+    padding: 12px 19px;
+
+    border: 1px solid #54232b;
+    border-radius: 10px;
+
+    background: #211219;
+
+    color: #fca5a5;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        transform .25s var(--cu-ease),
+        background .25s ease,
+        border-color .25s ease;
+
+}
+
+.cu-primary {
+
+    background:
+        linear-gradient(135deg,
+            #dc2626,
+            #991b1b);
+
+    color: white;
+
+    border-color: #b91c1c;
+
+}
+
+.cu-btn:disabled {
+
+    opacity: .45;
+
+    cursor: not-allowed;
+
+}
+
+.cu-btn:not(:disabled):active,
+.cu-category:active {
+
+    transform: scale(.98);
+
+}
+
+.cu-btn:focus-visible,
+.cu-category:focus-visible {
+
+    outline: 2px solid #f87171;
+
+    outline-offset: 3px;
+
+}
+
+
+/* 07. PDF DRAG AND DROP UPLOAD AREA */
+
+.cu-dropzone {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    min-height: 290px;
+
+    padding: 30px 20px;
+
+    border: 2px dashed #7f1d1d;
+    border-radius: 17px;
+
+    background:
+        radial-gradient(ellipse at center,
+            #49152222,
+            transparent 70%),
+        #161219;
+
+    text-align: center;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease;
+
+}
+
+.cu-dropzone>.cu-icon {
+
+    width: 78px;
+    height: 78px;
+
+    border-radius: 22px;
+
+    border: 1px solid #54232b;
+
+    background: #35131d;
+
+}
+
+.cu-dropzone h3 {
+
+    margin: 0;
+
+    font-size: 18px;
+
+}
+
+.cu-dropzone p {
+
+    margin: 0;
+
+}
+
+.cu-dropzone.is-dragging {
+
+    border-color: #f87171;
+
+    background: #35131d;
+
+}
+
+.cu-dropzone[data-state="checking"]>.cu-icon {
+
+    animation: cuChecking 1s ease infinite;
+
+}
+
+.cu-dropzone[data-state="success"] {
+
+    border-color: #22c55e;
+
+    background: #102019;
+
+}
+
+.cu-dropzone[data-state="success"]>.cu-icon {
+
+    color: #86efac;
+
+    background: #153322;
+
+    border-color: #22c55e44;
+
+}
+
+.cu-file-status {
+
+    max-width: 100%;
+
+    color: #9ca3af;
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cu-dropzone[data-state="success"] .cu-file-status {
+
+    color: #86efac;
+
+}
+
+.cu-dropzone[data-state="error"] {
+
+    border-color: #ef4444;
+
+}
+
+.cu-dropzone[data-state="error"] .cu-file-status,
+
+.cu-feedback {
+
+    color: #fca5a5;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* 08. FINAL REVIEW INTERFACE */
+
+.cu-review {
+
+    display: grid;
+
+    border: 1px solid #39252e;
+    border-radius: 13px;
+
+    background: #17151c;
+
+    overflow: hidden;
+
+}
+
+.cu-review-row {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(75px, 1fr) minmax(0, 2fr);
+
+    gap: 20px;
+
+    padding: 16px;
+
+    border-bottom: 1px solid #30252d;
+
+}
+
+.cu-review-row:last-child {
+
+    border-bottom: none;
+
+}
+
+.cu-review-row small {
+
+    color: #9ca3af;
+
+    font-size: 12px;
+
+}
+
+.cu-review-row strong {
+
+    font-size: 13px;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 09. CONTENT HISTORY */
+
+.cu-history-list {
+
+    display: grid;
+    gap: 13px;
+
+}
+
+.cu-group {
+
+    padding: 16px;
+
+    border: 1px solid #54232b;
+    border-radius: 10px;
+
+    background: #211219;
+
+    color: #fca5a5;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    font-weight: 600;
+
+}
+
+.cu-record {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 17px;
+
+    min-width: 0;
+
+    border: 1px solid #34343e;
+    border-radius: 12px;
+
+    background: #191a21;
+
+    transition:
+        border-color .25s ease;
+
+}
+
+.cu-record>.cu-icon {
+
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid #54232b;
+
+    border-radius: 12px;
+
+    background: #301219;
+
+}
+
+.cu-record-copy {
+
+    flex: 1;
+
+    min-width: 100px;
+
+}
+
+.cu-record-copy h4 {
+
+    margin: 8px 0 6px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.cu-record-copy p {
+
+    margin: 0 0 9px;
+
+}
+
+.cu-local-tag {
+
+    display: inline-block;
+
+    padding: 5px 8px;
+
+    border: 1px solid #854d0e;
+    border-radius: 5px;
+
+    color: #fbbf24;
+
+    background: #261e13;
+
+    font: 9px Consolas, monospace;
+
+}
+
+.cu-record-actions {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+.cu-empty {
+
+    display: grid;
+    place-items: center;
+
+    min-height: 130px;
+
+    padding: 20px;
+
+    border: 1px dashed #39252e;
+    border-radius: 12px;
+
+    color: #9ca3af;
+
+    font-size: 13px;
+
+    text-align: center;
+
+}
+
+
+/* 10. PREMIUM CONFIRMATION POPUP */
+
+.cu-dialog {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: min(470px, calc(100% - 26px));
+
+    max-height: calc(100dvh - 30px);
+
+    margin: auto;
+
+    padding: 27px;
+
+    overflow-y: auto;
+
+    border: 1px solid #7f1d1d;
+    border-radius: 20px;
+
+    background:
+        radial-gradient(ellipse at top,
+            #49152244,
+            transparent 60%),
+        #14151b;
+
+    color: #f8fafc;
+
+    box-shadow:
+        0 25px 80px #00000099;
+
+}
+
+.cu-dialog[open] {
+
+    display: grid;
+    gap: 18px;
+
+    animation:
+        cuDialogEntrance .35s var(--cu-ease) both;
+
+}
+
+.cu-dialog::backdrop {
+
+    background: #050509d9;
+
+}
+
+.cu-dialog h3,
+.cu-dialog p {
+
+    margin: 0;
+
+}
+
+.cu-dialog .cu-actions>button {
+
+    flex: 1 1 120px;
+
+}
+
+
+/* 11. THREE SECOND SUCCESS NOTIFICATION */
+
+.cu-toast {
+
+    padding: 16px;
+
+    border: 1px solid #22c55e44;
+    border-radius: 12px;
+
+    background: #102019;
+
+    color: #86efac;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    animation:
+        cuToastLifetime 3s ease both;
+
+}
+
+@keyframes cuToastLifetime {
+
+    0% {
+
+        opacity: 0;
+        transform: translateY(8px);
+
+    }
+
+    10%,
+    90% {
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+
+    100% {
+
+        opacity: 0;
+        transform: translateY(-5px);
+
+    }
+
+}
+
+
+/* 12. DESKTOP HOVER INTERACTIONS */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .cu-category:hover {
+
+        transform: translateY(-5px);
+
+        border-color: #ef4444;
+
+        box-shadow:
+            0 12px 30px #dc262615;
+
+    }
+
+    .cu-category:hover>.cu-icon {
+
+        transform: scale(1.08);
+
+    }
+
+    .cu-category:hover .cu-arrow {
+
+        transform: translate(3px, -3px);
+
+    }
+
+    .cu-btn:not(:disabled):hover {
+
+        transform: translateY(-2px);
+
+        border-color: #f87171;
+
+        background: #35131d;
+
+    }
+
+    .cu-primary:not(:disabled):hover {
+
+        background:
+            linear-gradient(135deg,
+                #ef4444,
+                #b91c1c);
+
+    }
+
+    .cu-record:hover {
+
+        border-color: #7f1d1d;
+
+    }
+
+}
+
+
+/* 13. SMOOTH ANIMATIONS */
+
+@keyframes cuWorkspaceEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(15px) scale(.99);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes cuCardEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(16px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@keyframes cuStepPop {
+
+    from {
+
+        transform: scale(.85);
+
+    }
+
+    to {
+
+        transform: scale(1);
+
+    }
+
+}
+
+@keyframes cuChecking {
+
+    0%,
+    100% {
+
+        opacity: .6;
+
+        transform: scale(.95);
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform: scale(1.04);
+
+    }
+
+}
+
+@keyframes cuDialogEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(12px) scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0) scale(1);
+
+    }
+
+}
+
+
+/* 14. MOBILE / IPHONE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .cu-root {
+
+        gap: 14px;
+
+    }
+
+    .cu-hero {
+
+        gap: 12px;
+
+        align-items: flex-start;
+
+        padding: 18px;
+
+    }
+
+    .cu-hero>.cu-icon {
+
+        width: 47px;
+        height: 47px;
+
+        border-radius: 12px;
+
+    }
+
+    .cu-hero>.cu-icon svg {
+
+        width: 26px;
+        height: 26px;
+
+    }
+
+    .cu-hero h3 {
+
+        font-size: 23px;
+
+    }
+
+    .cu-progress {
+
+        padding: 15px 9px;
+
+        gap: 5px;
+
+    }
+
+    .cu-step-number {
+
+        width: 31px;
+        height: 31px;
+
+        font-size: 12px;
+
+    }
+
+    .cu-step small {
+
+        font-size: 10px;
+
+    }
+
+    .cu-fields-grid,
+    .cu-category-grid {
+
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 12px;
+
+    }
+
+    .cu-category {
+
+        min-height: 140px;
+
+        padding: 17px;
+
+    }
+
+    .cu-input {
+
+        font-size: 16px;
+
+    }
+
+    .cu-actions>button {
+
+        flex: 1 1 125px;
+
+    }
+
+    .cu-dropzone {
+
+        min-height: 260px;
+
+        padding: 22px 12px;
+
+    }
+
+    .cu-record-actions {
+
+        width: 100%;
+
+    }
+
+    .cu-record-actions>button {
+
+        flex: 1;
+
+    }
+
+    .cu-review-row {
+
+        padding: 12px;
+
+        gap: 10px;
+
+    }
+
+}
+
+
+/* 15. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cu-root *,
+    .cu-root *::before,
+    .cu-root *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+
+/* END — CONTENT UPLOAD STUDIO */

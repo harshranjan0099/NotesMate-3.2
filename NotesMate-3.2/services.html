@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d20">
+
+  <meta name="description"
+    content="NotesMate writing, transcription, formatting and study support. Explore services, estimate your price and request a quote.">
+
+  <meta name="robots" content="noindex, nofollow">
+
+  <meta name="referrer" content="no-referrer">
+
+  <title>NotesMate — Service Orders</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Critical loading screen styles -->
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      background: #090d20;
+      color: #f2f4ff;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    #serviceLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(ellipse at center,
+          #30204f,
+          #090d20 75%);
+      color: #ffffff;
+      overflow: auto;
+    }
+
+    #serviceLoader.sl-exit {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity .35s,
+        visibility .35s;
+    }
+
+    #serviceLoader .sl-recovery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    #serviceLoader .sl-recovery a,
+    #serviceLoader .sl-recovery button {
+      font: inherit;
+      color: #ffffff;
+      background: #242b47;
+      border: 1px solid #b49aff;
+      border-radius: 12px;
+      padding: 12px 18px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    #serviceLoader .sl-recovery a:focus-visible,
+    #serviceLoader .sl-recovery button:focus-visible {
+      outline: 2px solid #67e8f9;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #serviceLoader.sl-exit {
+        transition: none;
+      }
+
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- =====================================
+         SERVICE ORDERS LOADING SCREEN
+    ====================================== -->
+
+  <div id="serviceLoader" aria-label="Service Orders loading">
+
+    <div class="sl-orbit" aria-hidden="true">
+
+      <div class="sl-ring"></div>
+
+      <div class="sl-icon">
+
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <rect x="7" y="5" width="27" height="36" rx="5" />
+
+          <path d="M14 14h13
+                             M14 21h10
+                             M14 28h6" />
+
+          <g class="sl-pen">
+
+            <path d="m22 35 16-18 6 5-16 18-8 2z" fill="#211b40" />
+
+            <path d="m34 21 6 5" stroke="#67e8f9" />
+
+          </g>
+
+        </svg>
+
+      </div>
+
+    </div>
+
+    <h1>SERVICE <span>ORDERS</span></h1>
+
+    <div class="sl-tag">
+      NOTESMATE
+    </div>
+
+    <p id="serviceLoadMessage" role="status" aria-live="polite">
+
+      Preparing your personalised writing experience...
+
+    </p>
+
+    <div class="sl-track" aria-hidden="true">
+      <div class="sl-bar"></div>
+    </div>
+
+    <small>
+      NEAT NOTES · BETTER LEARNING
+    </small>
+
+    <!-- Loading error recovery -->
+
+    <div id="serviceRecovery" class="sl-recovery" hidden>
+
+      <button id="retryService" type="button">
+        Try again ↻
+      </button>
+
+      <a href="index.html#dashboard">
+        Back to workspace
+      </a>
+
+    </div>
+
+    <noscript>
+
+      <p>
+        JavaScript is required to verify your account.
+        Enable it and reload this page.
+      </p>
+
+      <a href="index.html#dashboard">
+        Back to workspace
+      </a>
+
+    </noscript>
+
+  </div>
+
+
+  <!-- =====================================
+         PROTECTED SERVICE PAGE
+    ====================================== -->
+
+  <div id="servicePage" hidden>
+
+    <a class="skip-link" href="#mainContent">
+      Skip to content
+    </a>
+
+
+    <!-- Announcement -->
+
+    <div class="announcement">
+
+      <span class="status-dot"></span>
+
+      Built for students at Chandigarh University
+
+      <span>·</span>
+
+      Open to everyone
+
+    </div>
+
+
+    <!-- =====================================
+             PREMIUM NAVIGATION HEADER
+        ====================================== -->
+
+    <header class="site-header">
+
+      <a class="brand" href="index.html#dashboard" aria-label="NotesMate student workspace">
+
+        <span class="brand-mark">N.</span>
+
+        <span>
+
+          Notes<span class="brand-blue">Mate</span>
+
+          <small class="brand-sub">
+            SERVICE STUDIO
+          </small>
+
+        </span>
+
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="nav"
+        aria-expanded="false">
+
+        ☰
+
+      </button>
+
+      <nav class="nav" id="nav" aria-label="Service navigation">
+
+        <a class="nav-back" href="index.html#dashboard">
+
+          ← Study Hub
+
+        </a>
+
+        <a href="#services">
+          Services
+        </a>
+
+        <a href="#how-it-works">
+          How it works
+        </a>
+
+        <a href="#pricing">
+          Pricing
+        </a>
+
+        <a href="#faq">
+          FAQs
+        </a>
+
+        <a class="nav-cta" href="#order">
+
+          Place an order <span>↗</span>
+
+        </a>
+
+      </nav>
+
+    </header>
+
+
+    <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+    <main id="mainContent">
+
+
+      <!-- =====================================
+                 PREMIUM HERO SECTION
+            ====================================== -->
+
+      <section class="hero section-wrap" id="home">
+
+        <div class="hero-copy">
+
+          <div class="eyebrow">
+
+            <span class="eyebrow-dot"></span>
+
+            YOUR PERSONAL WRITING STUDIO
+
+          </div>
+
+          <h1>
+
+            Neat notes.<br>
+
+            <span>Better learning.</span>
+
+          </h1>
+
+          <p class="hero-text">
+
+            From organised class notes to polished
+            documents and experiment-file transcription,
+            get writing support tailored to your own
+            study materials.
+
+          </p>
+
+          <div class="hero-actions">
+
+            <a class="btn btn-primary" href="#services">
+
+              Explore services <span>↗</span>
+
+            </a>
+
+            <a class="btn btn-quiet" href="#how-it-works">
+
+              How it works <span>↓</span>
+
+            </a>
+
+          </div>
+
+          <div class="hero-proof">
+
+            <div class="proof-icon">✦</div>
+
+            <div>
+
+              <strong>
+                Simple ordering. Clear expectations.
+              </strong>
+
+              <small>
+                Transparent estimates · Direct WhatsApp support
+              </small>
+
+            </div>
+
+          </div>
+
+          <div class="hero-metrics" aria-label="Service highlights">
+
+            <div>
+
+              <strong>04</strong>
+
+              <span>Available services</span>
+
+            </div>
+
+            <div>
+
+              <strong>02</strong>
+
+              <span>Writing formats</span>
+
+            </div>
+
+            <div>
+
+              <strong>01</strong>
+
+              <span>Simple order form</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Animated document illustration -->
+
+        <div class="hero-art" aria-hidden="true">
+
+          <div class="art-glow"></div>
+
+          <div class="art-orbit orbit-one"></div>
+
+          <div class="art-orbit orbit-two"></div>
+
+          <div class="art-orbit orbit-three"></div>
+
+          <div class="floating-tag tag-top">
+
+            <span class="tag-icon">✓</span>
+
+            Neat &amp; organised
+
+          </div>
+
+          <div class="paper paper-back">
+
+            <div class="paper-line short"></div>
+            <div class="paper-line"></div>
+            <div class="paper-line"></div>
+            <div class="paper-line medium"></div>
+            <div class="paper-highlight"></div>
+            <div class="paper-line"></div>
+
+          </div>
+
+          <div class="paper paper-front">
+
+            <div class="paper-head">
+
+              <span class="paper-dot"></span>
+              <span class="paper-dot"></span>
+              <span class="paper-dot"></span>
+
+              <b>NOTESMATE STUDIO</b>
+
+            </div>
+
+            <div class="paper-title">
+
+              A little structure.<br>
+
+              A better way to learn.
+
+            </div>
+
+            <div class="paper-subtitle">
+
+              YOUR STUDY MATERIAL, REIMAGINED.
+
+            </div>
+
+            <div class="paper-rule"></div>
+
+            <div class="paper-section">
+
+              01 / HANDWRITTEN NOTES
+
+            </div>
+
+            <div class="paper-line"></div>
+            <div class="paper-line medium"></div>
+            <div class="paper-line short"></div>
+
+            <div class="paper-section second">
+
+              02 / DIGITAL DOCUMENTS
+
+            </div>
+
+            <div class="paper-line"></div>
+            <div class="paper-line medium"></div>
+            <div class="paper-highlight"></div>
+
+          </div>
+
+          <div class="floating-tag tag-bottom">
+
+            <span>✎</span>
+
+            Online + Offline
+
+          </div>
+
+          <div class="mini-sticker">NM.</div>
+
+          <span class="hero-spark spark-one">✧</span>
+
+          <span class="hero-spark spark-two">✦</span>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+                 TRUST STRIP
+            ====================================== -->
+
+      <section class="trust-strip section-wrap working-process" aria-label="Why NotesMate">
+
+        <div>
+
+          <span class="trust-icon" aria-hidden="true">⌘</span>
+
+          <strong>Two ways to work</strong>
+
+          <span>Typed or handwritten</span>
+
+        </div>
+
+        <div>
+
+          <span class="trust-icon" aria-hidden="true">₹</span>
+
+          <strong>Transparent pricing</strong>
+
+          <span>See your estimate first</span>
+
+        </div>
+
+        <div>
+
+          <span class="trust-icon" aria-hidden="true">↗</span>
+
+          <strong>Easy ordering</strong>
+
+          <span>Confirm directly on WhatsApp</span>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+                 PREMIUM SERVICE CARDS
+            ====================================== -->
+
+      <section class="section section-wrap" id="services">
+
+        <div class="section-heading">
+
+          <div>
+
+            <div class="eyebrow">
+              01 / THE SERVICE COLLECTION
+            </div>
+
+            <h2>Choose what <em>you need.</em></h2>
+
+          </div>
+
+          <p>
+            Four available services. Pick the right
+            support for your study routine.
+          </p>
+
+        </div>
+
+        <div class="service-grid">
+
+
+          <!-- Assignment Writing -->
+
+          <article class="service-card" style="--accent:#b49aff">
+
+            <div class="card-top">
+
+              <div class="service-icon" aria-hidden="true">▤</div>
+
+              <span class="card-kicker">
+                01 / ASSIGNMENTS
+              </span>
+
+            </div>
+
+            <h3>Assignment Writing Support</h3>
+
+            <p class="service-subtitle">
+
+              Online or offline
+
+            </p>
+
+            <p>
+              Formatting, transcription and guidance
+              based on your own work.
+            </p>
+
+            <ul class="service-points">
+
+              <li>
+                Neat presentation and accurate typing
+              </li>
+
+              <li>
+                ₹5 extra per diagram
+              </li>
+
+              <li>
+                ₹99 additional charge for urgent
+                assignment requests, subject to availability
+              </li>
+
+            </ul>
+
+            <div class="price-box">
+
+              <span class="current-price">
+                ₹249
+              </span>
+
+              <span class="price-unit">
+                / assignment
+              </span>
+
+            </div>
+
+            <a href="#order" class="text-link" data-service-link="assignment">
+
+              Select service <span>↗</span>
+
+            </a>
+
+          </article>
+
+
+          <!-- Class Notes Writing -->
+
+          <article class="service-card featured-card" style="--accent:#67e8f9">
+
+            <div class="card-top">
+
+              <div class="service-icon" aria-hidden="true">◈</div>
+
+              <span class="card-kicker">
+
+                02 / CLASS NOTES
+
+              </span>
+
+            </div>
+
+            <h3>Class Notes Writing</h3>
+
+            <p class="service-subtitle">
+
+              Digital or handwritten
+
+            </p>
+
+            <p>
+
+              Organised class notes, chapter summaries
+              and key points from your supplied material.
+
+            </p>
+
+            <ul class="service-points">
+
+              <li>
+                Subject-wise, unit-wise organisation
+              </li>
+
+              <li>
+                Provide your own notebook for
+                notebook-based handwritten work
+              </li>
+
+              <li>
+                One complete unit per base price
+              </li>
+
+            </ul>
+
+            <div class="price-box">
+
+              <span class="current-price">
+                ₹149
+              </span>
+
+              <span class="price-unit">
+                / unit
+              </span>
+
+            </div>
+
+            <a href="#order" class="text-link" data-service-link="notes">
+
+              Select service <span>↗</span>
+
+            </a>
+
+          </article>
+
+
+          <!-- Custom Notes Writing -->
+
+          <article class="service-card" style="--accent:#f9cb74">
+
+            <div class="card-top">
+
+              <div class="service-icon" aria-hidden="true">✎</div>
+
+              <span class="card-kicker">
+
+                03 / CUSTOM WRITING
+
+              </span>
+
+            </div>
+
+            <h3>Custom Notes Writing</h3>
+
+            <p class="service-subtitle">
+
+              Personalised page-based support
+
+            </p>
+
+            <p>
+
+              Clear, organised transcription and notes
+              according to your supplied material.
+
+            </p>
+
+            <ul class="service-points">
+
+              <li>
+                Handwritten work on separate sheets,
+                not notebooks
+              </li>
+
+              <li>
+                Minimum 5 pages, maximum 50 pages per request
+              </li>
+
+              <li>
+                Confirm the format before ordering
+              </li>
+
+            </ul>
+
+            <div class="price-box">
+
+              <span class="current-price">
+                ₹7
+              </span>
+
+              <span class="price-unit">
+                / page
+              </span>
+
+            </div>
+
+            <a href="#order" class="text-link" data-service-link="custom">
+
+              Select service <span>↗</span>
+
+            </a>
+
+          </article>
+
+
+          <!-- Lab File Writing -->
+
+          <article class="service-card" style="--accent:#63e6b5">
+
+            <div class="card-top">
+
+              <div class="service-icon" aria-hidden="true">⚗</div>
+
+              <span class="card-kicker">
+
+                04 / EXPERIMENT FILES
+
+              </span>
+
+            </div>
+
+            <h3>Lab File Writing Support</h3>
+
+            <p class="service-subtitle">
+
+              Experiment documentation
+
+            </p>
+
+            <p>
+
+              Formatting and transcription of your own
+              experiment observations and results.
+
+            </p>
+
+            <ul class="service-points">
+
+              <li>
+                Provide your file and experiment material
+              </li>
+
+              <li>
+                Clear formatting and presentation
+              </li>
+
+              <li>
+                Agree on a suitable handover date
+              </li>
+
+            </ul>
+
+            <div class="price-box">
+
+              <span class="current-price">
+                ₹19
+              </span>
+
+              <span class="price-unit">
+                / experiment
+              </span>
+
+            </div>
+
+            <a href="#order" class="text-link" data-service-link="qa">
+
+              Select service <span>↗</span>
+
+            </a>
+
+          </article>
+
+        </div>
+
+
+        <!-- Coming Soon Service -->
+
+        <article class="service-card coming-soon" style="--accent:#f6a3d4">
+
+          <div class="service-icon" aria-hidden="true">▥</div>
+
+          <div>
+
+            <div class="card-kicker">
+
+              05 / PRESENTATIONS
+
+            </div>
+
+            <h3>Professional PPT Making</h3>
+
+            <p>
+
+              Attractive, organised presentations based
+              on your own academic project material.
+
+            </p>
+
+          </div>
+
+          <span class="coming-soon-label">
+
+            Coming soon
+
+          </span>
+
+        </article>
+
+        <p class="small-note">
+
+          Academic integrity matters. NotesMate supports
+          learning, formatting and transcription of your
+          own work. We do not complete graded work for
+          submission on someone else's behalf.
+
+        </p>
+
+      </section>
+
+
+      <!-- =====================================
+                 ONLINE AND OFFLINE FORMATS
+            ====================================== -->
+
+      <section class="mode-section" id="formats">
+
+        <div class="section-wrap">
+
+          <div class="section-heading light-heading">
+
+            <div>
+
+              <div class="eyebrow">
+
+                02 / YOUR PREFERRED FORMAT
+
+              </div>
+
+              <h2>Made your <em>way.</em></h2>
+
+            </div>
+
+            <p>
+
+              Choose your format and understand payment
+              terms before requesting a quote.
+
+            </p>
+
+          </div>
+
+          <div class="mode-grid">
+
+
+            <!-- Online -->
+
+            <article class="mode-card" style="--accent:#67e8f9">
+
+              <div class="mode-top">
+
+                <span class="mode-icon" aria-hidden="true">⌨</span>
+
+                <span class="mode-label">
+
+                  01 / DIGITAL
+
+                </span>
+
+              </div>
+
+              <h3>Online writing</h3>
+
+              <p>
+
+                Typed documents and digital resources
+                delivered as agreed.
+
+              </p>
+
+              <ul>
+
+                <li>
+                  PDF or Word delivery, as agreed
+                </li>
+
+                <li>
+                  Clean headings, spacing and alignment
+                </li>
+
+                <li>
+                  Accurate typing of supplied content
+                </li>
+
+                <li>
+                  Custom format and agreed deadline
+                </li>
+
+              </ul>
+
+              <div class="payment-pill">
+
+                100% advance after quote confirmation
+
+              </div>
+
+            </article>
+
+
+            <!-- Offline -->
+
+            <article class="mode-card" style="--accent:#b49aff">
+
+              <div class="mode-top">
+
+                <span class="mode-icon" aria-hidden="true">✍</span>
+
+                <span class="mode-label">
+
+                  02 / PHYSICAL
+
+                </span>
+
+              </div>
+
+              <h3>Offline handwritten</h3>
+
+              <p>
+
+                Handwritten transcription with a
+                mutually arranged handover.
+
+              </p>
+
+              <ul>
+
+                <li>
+                  Neat, readable handwriting
+                </li>
+
+                <li>
+                  Quality sheets or your supplied notebook/file
+                </li>
+
+                <li>
+                  Work in your requested format
+                </li>
+
+                <li>
+                  Careful packing and agreed delivery
+                </li>
+
+              </ul>
+
+              <div class="payment-pill">
+
+                50% advance · 50% at handover
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+                 HOW IT WORKS
+            ====================================== -->
+
+      <section class="section section-wrap" id="how-it-works">
+
+        <div class="section-heading">
+
+          <div>
+
+            <div class="eyebrow">
+
+              03 / THE PROCESS
+
+            </div>
+
+            <h2>
+
+              From selection <em>to delivery.</em>
+
+            </h2>
+
+          </div>
+
+          <p>
+
+            Four simple steps. No complicated checkout.
+
+          </p>
+
+        </div>
+
+        <div class="steps">
+
+          <article class="step">
+
+            <span>01</span>
+
+            <h3>Choose a service</h3>
+
+            <p>
+
+              Find the writing support that matches your needs.
+
+            </p>
+
+          </article>
+
+          <article class="step">
+
+            <span>02</span>
+
+            <h3>Share your details</h3>
+
+            <p>
+
+              Choose format, quantity, subject and deadline.
+
+            </p>
+
+          </article>
+
+          <article class="step">
+
+            <span>03</span>
+
+            <h3>Review the estimate</h3>
+
+            <p>
+
+              See the estimated total and payment split.
+
+            </p>
+
+          </article>
+
+          <article class="step">
+
+            <span>04</span>
+
+            <h3>Confirm on WhatsApp</h3>
+
+            <p>
+
+              Send your summary, share references
+              and agree on the final quote.
+
+            </p>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+                 PRICING AND ORDER CALCULATOR
+            ====================================== -->
+
+      <section class="pricing-section" id="pricing">
+
+        <div class="section-wrap pricing-layout">
+
+          <div class="pricing-copy">
+
+            <div class="eyebrow">
+
+              04 / TRANSPARENT PRICING
+
+            </div>
+
+            <h2>
+
+              Know your estimate.<br>
+
+              <em>Before you order.</em>
+
+            </h2>
+
+            <p class="pricing-intro">
+
+              Final pricing and availability are confirmed
+              after reviewing your materials,
+              requirements and deadline.
+
+            </p>
+
+            <div class="rate-list">
+
+              <div>
+
+                <span>Assignment writing support</span>
+
+                <strong>₹249 / assignment</strong>
+
+              </div>
+
+              <div>
+
+                <span>Class notes</span>
+
+                <strong>₹149 / unit</strong>
+
+              </div>
+
+              <div>
+
+                <span>Custom writing</span>
+
+                <strong>₹7 / page</strong>
+
+              </div>
+
+              <div>
+
+                <span>Lab file support</span>
+
+                <strong>₹19 / experiment</strong>
+
+              </div>
+
+              <div>
+
+                <span>Assignment diagrams</span>
+
+                <strong>+ ₹5 / diagram</strong>
+
+              </div>
+
+              <div>
+
+                <span>Urgent assignment</span>
+
+                <strong>+ ₹99 / request</strong>
+
+              </div>
+
+            </div>
+
+            <small>
+
+              Courier or additional scope charges,
+              if applicable, are confirmed separately.
+              No payment is collected on this page.
+
+            </small>
+
+          </div>
+
+
+          <!-- Premium Order Calculator -->
+
+          <div class="calculator-card" id="order">
+
+            <div class="calc-heading">
+
+              <div>
+
+                <span class="calc-label">
+
+                  YOUR PERSONALISED ESTIMATE
+
+                </span>
+
+                <h3>Build your order.</h3>
+
+              </div>
+
+              <span class="calc-spark" aria-hidden="true">✦</span>
+
+            </div>
+
+            <form id="orderForm" autocomplete="off" method="post" inert>
+
+
+              <!-- Service Selection -->
+
+              <label for="service">
+
+                What do you need?
+
+              </label>
+
+              <select id="service" name="service" required>
+
+                <option value="assignment">
+
+                  Assignment Writing
+
+                </option>
+
+                <option value="notes">
+
+                  Notes Writing
+
+                </option>
+
+                <option value="custom">
+
+                  Custom Notes Writing
+
+                </option>
+
+                <option value="qa">
+
+                  Lab File Writing
+
+                </option>
+
+              </select>
+
+
+              <!-- Custom Animated Dropdown -->
+
+              <div id="servicePicker" class="order-picker" hidden>
+
+                <button id="serviceTrigger" class="order-trigger" type="button" aria-expanded="false"
+                  aria-controls="serviceOptions">
+
+                  <span id="serviceValue">
+
+                    Assignment Writing
+
+                  </span>
+
+                  <span class="picker-arrow" aria-hidden="true">⌄</span>
+
+                </button>
+
+                <div id="serviceOptions" class="order-options" hidden>
+
+                </div>
+
+              </div>
+
+
+              <!-- Animated Format Selection -->
+
+              <fieldset class="format-fieldset">
+
+                <legend>
+
+                  Choose your writing format
+
+                </legend>
+
+                <div class="choice-row">
+
+                  <label class="choice">
+
+                    <input type="radio" name="mode" value="Online - typed" checked required>
+
+                    <span>
+
+                      <b aria-hidden="true">⌨</b>
+
+                      <strong>Online</strong>
+
+                      <small>
+                        Digital · 100% advance
+                      </small>
+
+                    </span>
+
+                  </label>
+
+                  <label class="choice">
+
+                    <input type="radio" name="mode" value="Offline - handwritten" required>
+
+                    <span>
+
+                      <b aria-hidden="true">✎</b>
+
+                      <strong>Offline</strong>
+
+                      <small>
+                        Physical · 50% advance
+                      </small>
+
+                    </span>
+
+                  </label>
+
+                </div>
+
+              </fieldset>
+
+
+              <!-- Custom Notes Page Count -->
+
+              <div id="pagesWrap" hidden>
+
+                <label for="pages">
+
+                  Number of pages (5–50)
+
+                </label>
+
+                <div class="page-input">
+
+                  <input id="pages" name="pages" type="number" min="5" max="50" step="1" placeholder="Enter pages"
+                    disabled>
+
+                  <span>pages</span>
+
+                </div>
+
+              </div>
+
+
+              <!-- Quantity Selection -->
+
+              <div id="quantityWrap">
+
+                <label for="quantity" id="quantityLabel">
+
+                  Number of assignments
+
+                </label>
+
+                <input id="quantity" name="quantity" type="number" min="1" max="50" step="1" value="1" required>
+
+              </div>
+
+
+              <!-- Assignment Additional Charges -->
+
+              <div id="assignmentExtras" class="extras-box">
+
+                <label for="diagrams">
+
+                  Additional diagrams (₹5 each)
+
+                </label>
+
+                <input id="diagrams" name="diagrams" type="number" min="0" max="100" step="1" value="0">
+
+                <label class="urgent-choice">
+
+                  <input id="urgent" name="urgent" type="checkbox">
+
+                  <span>
+
+                    Urgent assignment request
+                    (+ ₹99, subject to availability)
+
+                  </span>
+
+                </label>
+
+              </div>
+
+
+              <!-- Subject and Deadline -->
+
+              <div class="form-two">
+
+                <div>
+
+                  <label for="subject">
+
+                    Subject / topic
+
+                  </label>
+
+                  <input id="subject" name="subject" type="text" maxlength="120" placeholder="e.g. Cell Biology"
+                    required>
+
+                </div>
+
+                <div>
+
+                  <label for="deadline">
+
+                    Required by
+
+                  </label>
+
+                  <input id="deadline" name="deadline" type="date" required>
+
+                </div>
+
+              </div>
+
+
+              <!-- Additional Instructions -->
+
+              <label for="details">
+
+                Additional details
+
+                <span class="optional">
+
+                  (optional)
+
+                </span>
+
+              </label>
+
+              <textarea id="details" name="details" rows="4" maxlength="1000"
+                placeholder="Share formatting instructions or handover preferences. Do not enter passwords or payment details."></textarea>
+
+
+              <!-- Live Price Estimate -->
+
+              <div class="estimate-box" aria-live="polite">
+
+                <div>
+
+                  <span>Estimated total</span>
+
+                  <strong id="totalPrice">
+
+                    ₹249
+
+                  </strong>
+
+                </div>
+
+                <p id="priceExplanation">
+
+                  1 assignment × ₹249.
+
+                </p>
+
+                <div class="payment-summary" id="paymentSummary">
+
+                  Online: 100% advance after
+                  quote confirmation · ₹249
+
+                </div>
+
+              </div>
+
+
+              <!-- WhatsApp Submit Button -->
+
+              <button class="btn btn-primary btn-full" id="submitOrder" type="submit" disabled>
+
+                Continue to WhatsApp <span>↗</span>
+
+              </button>
+
+              <p class="form-footnote">
+
+                This prepares a quote request, not a
+                confirmed order. Review and send it
+                in WhatsApp before making any payment.
+
+              </p>
+
+
+              <!-- Form Success and Error Message -->
+
+              <div class="form-message" id="formMessage" role="status" aria-live="polite">
+
+              </div>
+
+
+              <!-- WhatsApp Recovery Options -->
+
+              <div id="orderRecovery" class="order-recovery" hidden>
+
+                <a id="openWhatsApp" class="btn btn-quiet" target="_blank" rel="noopener noreferrer">
+
+                  Open WhatsApp ↗
+
+                </a>
+
+                <button id="copyOrder" class="btn btn-quiet" type="button">
+
+                  Copy order summary
+
+                </button>
+
+              </div>
+
+
+              <!-- Clear Form Button -->
+
+              <button id="clearDraft" class="draft-reset" type="button">
+
+                Clear form
+
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+                 FREQUENTLY ASKED QUESTIONS
+            ====================================== -->
+
+      <section class="section section-wrap faq-section" id="faq">
+
+        <div class="section-heading">
+
+          <div>
+
+            <div class="eyebrow">
+
+              05 / GOOD TO KNOW
+
+            </div>
+
+            <h2>
+
+              Frequently asked <em>questions.</em>
+
+            </h2>
+
+          </div>
+
+          <p>
+
+            Everything to know before requesting a quote.
+
+          </p>
+
+        </div>
+
+        <div class="faq-list">
+
+          <details>
+
+            <summary>
+
+              Is NotesMate only for Chandigarh
+              University students?
+
+            </summary>
+
+            <div class="faq-answer">
+
+              <p>
+
+                No. Students from other colleges
+                can request services too. Physical
+                delivery outside campus may involve
+                courier charges.
+
+              </p>
+
+            </div>
+
+          </details>
+
+          <details>
+
+            <summary>
+
+              How does payment work?
+
+            </summary>
+
+            <div class="faq-answer">
+
+              <p>
+
+                Online orders require 100% advance
+                after final quote confirmation.
+                Offline orders require 50% advance
+                and 50% at handover. UPI payment
+                details are agreed directly.
+
+              </p>
+
+            </div>
+
+          </details>
+
+          <details>
+
+            <summary>
+
+              Is the estimate the final price?
+
+            </summary>
+
+            <div class="faq-answer">
+
+              <p>
+
+                No. Confirm the final quote,
+                availability and deadline in
+                WhatsApp before paying.
+
+              </p>
+
+            </div>
+
+          </details>
+
+          <details>
+
+            <summary>
+
+              Can I request urgent delivery?
+
+            </summary>
+
+            <div class="faq-answer">
+
+              <p>
+
+                Yes, subject to availability.
+                Urgent assignment requests carry
+                an additional ₹99 charge. Other
+                urgent requirements can be discussed
+                before confirmation.
+
+              </p>
+
+            </div>
+
+          </details>
+
+          <details>
+
+            <summary>
+
+              How do I share my reference files?
+
+            </summary>
+
+            <div class="faq-answer">
+
+              <p>
+
+                Attach your own notes, syllabus,
+                observations or reference documents
+                in WhatsApp after opening the
+                conversation.
+
+              </p>
+
+            </div>
+
+          </details>
+
+          <details>
+
+            <summary>
+
+              Can I get a refund after paying?
+
+            </summary>
+
+            <div class="faq-answer">
+
+              <p>
+
+                The current policy offers a refund
+                if work is not completed by the agreed
+                deadline. Confirm refund and
+                cancellation terms before paying;
+                applicable consumer rights are unaffected.
+
+              </p>
+
+            </div>
+
+          </details>
+
+          <details>
+
+            <summary>
+
+              Does continuing to WhatsApp confirm my order?
+
+            </summary>
+
+            <div class="faq-answer">
+
+              <p>
+
+                No. It prepares your request.
+                Send the message and wait for
+                confirmation of the final quote
+                and availability.
+
+              </p>
+
+            </div>
+
+          </details>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+                 FINAL CALL TO ACTION
+            ====================================== -->
+
+      <section class="final-cta section-wrap">
+
+        <div>
+
+          <div class="eyebrow">
+
+            READY WHEN YOU ARE
+
+          </div>
+
+          <h2>
+
+            Make your study routine<br>
+
+            <em>more manageable.</em>
+
+          </h2>
+
+          <p>
+
+            Choose a service and request a clear quote.
+
+          </p>
+
+        </div>
+
+        <a href="#order" class="btn btn-light">
+
+          Start your order <span>↗</span>
+
+        </a>
+
+      </section>
+
+    </main>
+
+
+    <!-- =====================================
+             PREMIUM FOOTER
+        ====================================== -->
+
+    <footer class="footer">
+
+      <div class="footer-main">
+
+        <div>
+
+          <a class="brand footer-brand" href="index.html#dashboard">
+
+            <span class="brand-mark">N.</span>
+
+            <span>
+
+              Notes<span class="brand-blue">Mate</span>
+
+            </span>
+
+          </a>
+
+          <p>Writing support for students.</p>
+
+        </div>
+
+        <a class="footer-back" href="index.html#dashboard">
+
+          ← Back to workspace
+
+        </a>
+
+        <div class="instagram-section">
+
+          <a href="https://www.instagram.com/harsh.rnjn/" target="_blank" rel="noopener noreferrer"
+            aria-label="Visit our Instagram">
+
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+
+              <circle cx="12" cy="12" r="4" />
+
+              <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" />
+
+            </svg>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <span>
+
+          © <span id="year"></span> NotesMate.
+          All rights reserved.
+
+        </span>
+
+        <span>
+
+          Built for students · Chandigarh University
+
+        </span>
+
+      </div>
+
+    </footer>
+
+  </div>
+
+
+  <!-- =====================================
+         FIREBASE AUTHENTICATION
+         SESSION AND ERROR RECOVERY
+    ====================================== -->
+
+  <!-- =====================================================
+     NOTESMATE — SECURE SERVICE SESSION
+     PHASE 1.6 SECURITY FOUNDATION
+===================================================== -->
+
+  <script>
+
+    (() => {
+
+      "use strict";
+
+      const page =
+        document.getElementById("servicePage");
+
+      const form =
+        document.getElementById("orderForm");
+
+      const submit =
+        document.getElementById("submitOrder");
+
+
+      /* Prevent accidental browser form submission */
+
+      window.nmServiceAccess = () => false;
+
+
+      form.setAttribute("inert", "");
+
+      submit.disabled = true;
+
+
+      form.addEventListener(
+
+        "submit",
+
+        event => {
+
+          event.preventDefault();
+
+          if (!window.nmServiceAccess()) {
+
+            event.stopImmediatePropagation();
+
+          }
+
+        },
+
+        true
+
+      );
+
+    })();
+
+  </script>
+
+
+  <!-- Existing calculator and Service Orders interactions -->
+
+  <script src="orders.js"></script>
+
+
+  <script>
+
+    (() => {
+
+      "use strict";
+
+
+      /* ==============================================
+         01. ELEMENT REFERENCES
+      ============================================== */
+
+      const loader =
+        document.getElementById("serviceLoader");
+
+      const page =
+        document.getElementById("servicePage");
+
+      const message =
+        document.getElementById("serviceLoadMessage");
+
+      const recovery =
+        document.getElementById("serviceRecovery");
+
+      const form =
+        document.getElementById("orderForm");
+
+      const submit =
+        document.getElementById("submitOrder");
+
+      const retry =
+        document.getElementById("retryService");
+
+
+      /* ==============================================
+         02. SECURITY CONFIGURATION
+      ============================================== */
+
+      const AUTH_TIMEOUT = 15000;
+
+      const validCourses = new Set([
+
+        "B.Sc. Biotechnology",
+
+        "B.Sc. Microbiology",
+
+        "B.E. Biotechnology",
+
+        "B.E. Computer Science and Engineering (CSE)",
+
+        "B.E. Aerospace Engineering"
+
+      ]);
+
+      const validSemesters = new Set([
+
+        "1",
+
+        "2",
+
+        "3",
+
+        "4"
+
+      ]);
+
+
+      /* ==============================================
+         03. AUTHENTICATION STATE
+      ============================================== */
+
+      let generation = 0;
+
+      let timer = null;
+
+      let unsubscribe = null;
+
+      let firebaseAuth = null;
+
+      let verifiedUser = null;
+
+      let blocked = false;
+
+      let leaving = false;
+
+
+      /* ==============================================
+         04. CURRENT SESSION VERIFICATION
+  
+         UI protection only.
+         Firestore Rules enforce database permissions.
+      ============================================== */
+
+      window.nmServiceAccess = (uid) => {
+
+        return Boolean(
+
+          !blocked &&
+
+          !leaving &&
+
+          verifiedUser &&
+
+          firebaseAuth &&
+
+          firebaseAuth.currentUser === verifiedUser &&
+
+          !page.hidden &&
+
+          (
+
+            uid === undefined ||
+
+            uid === verifiedUser.uid
+
+          )
+
+        );
+
+      };
+
+
+      /* ==============================================
+         05. LOCK PRIVATE PAGE AND CLEAR DATA
+      ============================================== */
+
+      function lockPage() {
+
+        verifiedUser = null;
+
+        page.hidden = true;
+
+        form.setAttribute("inert", "");
+
+        submit.disabled = true;
+
+
+        window.dispatchEvent(
+
+          new CustomEvent("nm-service-locked")
+
+        );
+
+
+        submit.disabled = true;
+
+      }
+
+
+      /* ==============================================
+         06. SAFE CONNECTION FAILURE
+      ============================================== */
+
+      function showError(text) {
+
+        generation++;
+
+        blocked = true;
+
+        clearTimeout(timer);
+
+        if (unsubscribe) {
+
+          unsubscribe();
+
+          unsubscribe = null;
+
+        }
+
+        lockPage();
+
+
+        loader.hidden = false;
+
+        loader.classList.remove("sl-exit");
+
+        message.textContent = text;
+
+        recovery.hidden = false;
+
+
+        const track =
+          loader.querySelector(".sl-track");
+
+        if (track) {
+
+          track.hidden = true;
+
+        }
+
+      }
+
+
+      /* ==============================================
+         07. TIMEOUT PROTECTION
+      ============================================== */
+
+      function startTimer(token) {
+
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+
+          if (
+
+            token !== generation ||
+
+            blocked ||
+
+            leaving
+
+          ) {
+
+            return;
+
+          }
+
+
+          showError(
+
+            "Connection is taking longer than expected. Check your internet connection and retry."
+
+          );
+
+        }, AUTH_TIMEOUT);
+
+      }
+
+
+      /* ==============================================
+         08. SAFE WORKSPACE REDIRECTION
+      ============================================== */
+
+      function redirect(hash) {
+
+        leaving = true;
+
+        generation++;
+
+        clearTimeout(timer);
+
+        lockPage();
+
+        if (unsubscribe) {
+
+          unsubscribe();
+
+          unsubscribe = null;
+
+        }
+
+        location.replace(
+
+          "./index.html" + hash
+
+        );
+
+      }
+
+
+      /* ==============================================
+         09. RETRY CONNECTION
+      ============================================== */
+
+      retry.addEventListener("click", () => {
+
+        retry.disabled = true;
+
+        retry.textContent = "Reconnecting...";
+
+        location.reload();
+
+      });
+
+
+      /* ==============================================
+         10. GUARD WHATSAPP RECOVERY ACTIONS
+      ============================================== */
+
+      document.addEventListener(
+
+        "click",
+
+        event => {
+
+          const button = event.target.closest(
+
+            "#openWhatsApp, #copyOrder, #submitOrder"
+
+          );
+
+          if (!button) return;
+
+          if (!window.nmServiceAccess()) {
+
+            event.preventDefault();
+
+            event.stopImmediatePropagation();
+
+            showError(
+
+              "Your account could not be verified. Please retry."
+
+            );
+
+            return;
+
+          }
+
+          if (
+
+            button.id === "openWhatsApp" &&
+
+            button.hasAttribute("href")
+
+          ) {
+
+            try {
+
+              const url = new URL(button.href);
+
+              if (
+
+                url.origin !== "https://wa.me" ||
+
+                url.pathname !== "/919801265656"
+
+              ) {
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+                button.removeAttribute("href");
+
+              }
+
+            } catch {
+
+              event.preventDefault();
+
+              button.removeAttribute("href");
+
+            }
+
+          }
+
+        },
+
+        true
+
+      );
+
+
+      /* ==============================================
+         11. START SECURE AUTHENTICATION
+      ============================================== */
+
+      async function initialiseServiceAuth() {
+
+        const initialToken = ++generation;
+
+        startTimer(initialToken);
+
+
+        /* Require successful calculator initialisation */
+
+        if (window.nmOrdersReady !== true) {
+
+          showError(
+
+            "The Service Orders application could not finish loading. Please retry."
+
+          );
+
+          return;
+
+        }
+
+
+        try {
+
+          const {
+
+            auth,
+
+            db,
+
+            doc,
+
+            getDocFromServer,
+
+            onAuthStateChanged
+
+          } = await import("./firebase-config.js");
+
+
+          /* Reject delayed Firebase imports */
+
+          if (
+
+            initialToken !== generation ||
+
+            blocked ||
+
+            leaving
+
+          ) {
+
+            return;
+
+          }
+
+          firebaseAuth = auth;
+
+
+          /* Restore and monitor Firebase login state */
+
+          unsubscribe = onAuthStateChanged(
+
+            auth,
+
+            async user => {
+
+              if (blocked || leaving) return;
+
+              const token = ++generation;
+
+
+              /* Remove previous account information */
+
+              lockPage();
+
+              loader.hidden = false;
+
+              loader.classList.remove("sl-exit");
+
+              recovery.hidden = true;
+
+
+              message.textContent =
+
+                "Verifying your student workspace...";
+
+
+              startTimer(token);
+
+
+              /* No active student account */
+
+              if (!user) {
+
+                redirect("#home");
+
+                return;
+
+              }
+
+
+              try {
+
+                /* Require verified identity */
+
+                if (!user.emailVerified) {
+
+                  showError(
+
+                    "A verified Google account is required."
+
+                  );
+
+                  return;
+
+                }
+
+
+                /* Fetch profile directly from server */
+
+                const snapshot =
+
+                  await getDocFromServer(
+
+                    doc(
+
+                      db,
+
+                      "users",
+
+                      user.uid
+
+                    )
+
+                  );
+
+
+                /* Reject stale responses */
+
+                if (
+
+                  blocked ||
+
+                  leaving ||
+
+                  token !== generation ||
+
+                  auth.currentUser !== user
+
+                ) {
+
+                  return;
+
+                }
+
+
+                /* Check student profile */
+
+                const data = snapshot.exists()
+
+                  ? snapshot.data()
+
+                  : null;
+
+
+                if (
+
+                  !data ||
+
+                  !validCourses.has(data.course) ||
+
+                  !validSemesters.has(data.sem)
+
+                ) {
+
+                  redirect("#dashboard");
+
+                  return;
+
+                }
+
+
+                clearTimeout(timer);
+
+
+                /* Establish verified page session */
+
+                verifiedUser = user;
+
+                page.hidden = false;
+
+                form.removeAttribute("inert");
+
+
+                window.dispatchEvent(
+
+                  new CustomEvent(
+
+                    "nm-service-ready",
+
+                    {
+
+                      detail: {
+
+                        uid: user.uid
+
+                      }
+
+                    }
+
+                  )
+
+                );
+
+
+                /* Restore existing loading animation */
+
+                loader.classList.add("sl-exit");
+
+
+                setTimeout(() => {
+
+                  if (
+
+                    token === generation &&
+
+                    !blocked &&
+
+                    !leaving
+
+                  ) {
+
+                    loader.hidden = true;
+
+                  }
+
+                }, 350);
+
+
+              } catch (error) {
+
+                if (
+
+                  token !== generation ||
+
+                  blocked ||
+
+                  leaving
+
+                ) {
+
+                  return;
+
+                }
+
+                showError(
+
+                  "Unable to verify your workspace. Please check your connection and retry."
+
+                );
+
+              }
+
+            }
+
+          );
+
+
+        } catch {
+
+          if (
+
+            initialToken !== generation ||
+
+            blocked ||
+
+            leaving
+
+          ) {
+
+            return;
+
+          }
+
+          showError(
+
+            "Unable to connect to NotesMate. Check your internet connection and retry."
+
+          );
+
+        }
+
+      }
+
+
+      /* ==============================================
+    12. BROWSER BACK AND FORWARD PROTECTION
+ ============================================== */
+
+      window.addEventListener(
+
+        "pagehide",
+
+        () => {
+
+          leaving = true;
+
+          generation++;
+
+          clearTimeout(timer);
+
+          /* Immediately remove private page access */
+
+          lockPage();
+
+          /* Stop monitoring the departing document */
+
+          if (unsubscribe) {
+
+            unsubscribe();
+
+            unsubscribe = null;
+
+          }
+
+        }
+
+      );
+
+
+      window.addEventListener(
+
+        "pageshow",
+
+        event => {
+
+          if (!event.persisted) return;
+
+          /* Never display a restored private page
+             without fresh verification */
+
+          leaving = true;
+
+          generation++;
+
+          clearTimeout(timer);
+
+          lockPage();
+
+          loader.hidden = false;
+
+          loader.classList.remove("sl-exit");
+
+          recovery.hidden = true;
+
+          message.textContent =
+            "Revalidating your secure session...";
+
+          /* Reload only when restored from bfcache */
+
+          location.reload();
+
+        }
+
+      );
+
+      /* ==============================================
+         13. ACCOUNT CHECK WHEN TAB RETURNS
+      ============================================== */
+
+      document.addEventListener(
+
+        "visibilitychange",
+
+        () => {
+
+          if (
+
+            document.visibilityState === "visible" &&
+
+            verifiedUser &&
+
+            !window.nmServiceAccess()
+
+          ) {
+
+            showError(
+
+              "Your session has changed. Please retry."
+
+            );
+
+          }
+
+        }
+
+      );
+
+
+      /* Start application */
+
+      /* ==============================================
+    START SERVICE APPLICATION SAFELY
+ ============================================== */
+
+      function startServiceApplication() {
+
+        if (leaving || blocked) return;
+
+        /* Clear any browser-restored order information
+           before account verification begins */
+
+        window.dispatchEvent(
+
+          new CustomEvent("nm-service-locked")
+
+        );
+
+        initialiseServiceAuth();
+
+      }
+
+
+      function startAfterHistoryRestoration() {
+
+        setTimeout(startServiceApplication, 0);
+
+      }
+
+
+      if (document.readyState === "complete") {
+
+        startAfterHistoryRestoration();
+
+      } else {
+
+        window.addEventListener(
+
+          "pageshow",
+
+          event => {
+
+            if (!event.persisted) {
+
+              startAfterHistoryRestoration();
+
+            }
+
+          },
+
+          { once: true }
+
+        );
+
+      }
+
+    })();
+
+  </script>
+
+</body>
+
+</html>

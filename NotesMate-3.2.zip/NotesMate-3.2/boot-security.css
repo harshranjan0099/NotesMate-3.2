@@ -1,0 +1,474 @@
+/* ======================================================
+   NOTESMATE — BOOT RECOVERY DESIGN
+   PHASE 1.5
+====================================================== */
+
+
+/* Respect hidden state throughout the application */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   RECOVERY CONTAINER
+========================================= */
+
+.nm-boot-recovery {
+
+    width: min(360px, 88vw);
+
+    margin: 18px auto 0;
+
+    padding: 22px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    color: #f8fafc;
+
+    background: linear-gradient(145deg,
+            #181c36,
+            #101327);
+
+    border: 1px solid rgba(167, 139, 250, 0.22);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    animation: nmBootRecoveryIn 0.4s ease both;
+
+}
+
+
+/* =========================================
+   RECOVERY ANIMATION
+========================================= */
+
+@keyframes nmBootRecoveryIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px) scale(0.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+
+/* =========================================
+   CONNECTION ERROR ICON
+========================================= */
+
+.nm-boot-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 58px;
+
+    height: 58px;
+
+    margin: 0 auto 15px;
+
+    color: #fb7185;
+
+    background: rgba(251, 113, 133, 0.09);
+
+    border: 1px solid rgba(251, 113, 133, 0.25);
+
+    border-radius: 18px;
+
+}
+
+
+.nm-boot-icon svg {
+
+    width: 28px;
+
+    height: 28px;
+
+}
+
+
+/* =========================================
+   RECOVERY TITLE
+========================================= */
+
+.nm-boot-recovery h2 {
+
+    margin: 0 0 10px;
+
+    color: #f8fafc;
+
+    font-size: clamp(18px, 4.5vw, 22px);
+
+    font-weight: 750;
+
+    line-height: 1.3;
+
+}
+
+
+/* =========================================
+   RECOVERY MESSAGE
+========================================= */
+
+.nm-boot-recovery p {
+
+    margin: 0 auto 18px;
+
+    max-width: 290px;
+
+    color: #a8b1ce;
+
+    font-size: 13px;
+
+    line-height: 1.65;
+
+}
+
+
+/* =========================================
+   PREMIUM RETRY BUTTON
+========================================= */
+
+.nm-boot-retry {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    width: 100%;
+
+    min-height: 48px;
+
+    padding: 12px 18px;
+
+    box-sizing: border-box;
+
+    font: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #ffffff;
+
+    background: linear-gradient(135deg,
+            #8b5cf6,
+            #6543e8);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(109, 73, 236, 0.25);
+
+    transition:
+
+        transform 0.2s ease,
+
+        box-shadow 0.2s ease,
+
+        opacity 0.2s ease;
+
+}
+
+
+.nm-boot-retry svg {
+
+    width: 18px;
+
+    height: 18px;
+
+    flex-shrink: 0;
+
+}
+
+
+@media (hover: hover) {
+
+    .nm-boot-retry:hover {
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 12px 30px rgba(109, 73, 236, 0.4);
+
+    }
+
+}
+
+
+.nm-boot-retry:active {
+
+    transform: scale(0.98);
+
+}
+
+
+.nm-boot-retry:focus-visible {
+
+    outline: 2px solid #c4b5fd;
+
+    outline-offset: 4px;
+
+}
+
+
+.nm-boot-retry:disabled {
+
+    opacity: 0.65;
+
+    cursor: wait;
+
+    transform: none;
+
+}
+
+
+/* =========================================
+   SECURITY STATUS
+========================================= */
+
+.nm-boot-security-note {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 15px;
+
+    color: #a8b1ce;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+
+}
+
+
+.nm-boot-security-note svg {
+
+    width: 15px;
+
+    height: 15px;
+
+    flex-shrink: 0;
+
+    color: #a78bfa;
+
+}
+
+
+/* =========================================
+   JAVASCRIPT DISABLED RECOVERY
+========================================= */
+
+.nm-noscript-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 2147483647;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 20px;
+
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    background: #090d20;
+
+    color: #f8fafc;
+
+    font-family: system-ui, sans-serif;
+
+}
+
+
+.nm-noscript-card {
+
+    width: min(100%, 420px);
+
+    padding: 28px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    background: #151a32;
+
+    border: 1px solid rgba(167, 139, 250, 0.25);
+
+    border-radius: 24px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+}
+
+
+.nm-noscript-card h1 {
+
+    margin: 0 0 18px;
+
+    font-size: 30px;
+
+}
+
+
+.nm-noscript-card h1 span {
+
+    color: #a78bfa;
+
+}
+
+
+.nm-noscript-card h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 12px;
+
+}
+
+
+.nm-noscript-card p {
+
+    color: #a8b1ce;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+.nm-noscript-card a {
+
+    display: inline-block;
+
+    margin-top: 12px;
+
+    padding: 12px 22px;
+
+    color: white;
+
+    background: #7953e8;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    font-weight: 650;
+
+}
+
+
+/* =========================================
+   CONTACT FORM DISABLED STATE
+========================================= */
+
+#contactForm input:disabled,
+#contactForm textarea:disabled {
+
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+}
+
+
+#contactForm button:disabled {
+
+    opacity: 0.55;
+
+    cursor: not-allowed;
+
+    transform: none !important;
+
+    animation: none !important;
+
+    box-shadow: none;
+
+}
+
+
+/* =========================================
+   MOBILE OPTIMISATION
+========================================= */
+
+@media (max-width: 480px) {
+
+    .nm-boot-recovery {
+
+        padding: 18px;
+
+        border-radius: 18px;
+
+    }
+
+
+    .nm-noscript-card {
+
+        padding: 22px;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nm-boot-recovery,
+    .nm-boot-retry,
+    #appLoader,
+    #appLoader * {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+
+/* =========================================
+   END — BOOT SECURITY STYLES
+========================================= */

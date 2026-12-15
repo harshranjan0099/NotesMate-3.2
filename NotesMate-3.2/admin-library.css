@@ -1,0 +1,2062 @@
+/* =========================================
+   NOTESMATE CONTENT LIBRARY V4.1
+========================================= */
+
+.nm41-library {
+
+    width: 100%;
+
+    min-width: 0;
+
+    color: #f8fafc;
+
+    font-family: "Inter", sans-serif;
+
+}
+
+.nm41-library * {
+
+    box-sizing: border-box;
+
+}
+
+
+/* =========================================
+   LIVE DASHBOARD STATUS
+========================================= */
+
+[data-nm41-status="live"] {
+
+    color: #4ade80 !important;
+
+    font-weight: 600;
+
+}
+
+[data-nm41-status="loading"] {
+
+    color: #fbbf24 !important;
+
+}
+
+[data-nm41-status="error"] {
+
+    color: #fb7185 !important;
+
+}
+
+.nm41-number-update {
+
+    animation: nm41Count 0.4s ease;
+
+}
+
+@keyframes nm41Count {
+
+    from {
+
+        opacity: 0.4;
+
+        transform: translateY(5px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+.nm-stat-track .nm41-progress-fill {
+
+    display: block;
+
+    height: 100%;
+
+    border-radius: 30px;
+
+    background: linear-gradient(90deg,
+
+            #991b1b,
+
+            #ef4444,
+
+            #ff8585);
+
+    box-shadow: 0 0 12px #ef444440;
+
+    transition: width 0.65s ease;
+
+}
+
+
+/* =========================================
+   RECENT CONTENT TABLE
+========================================= */
+
+.nm41-recent-row {
+
+    transition: background 0.2s ease;
+
+}
+
+.nm41-recent-row:hover {
+
+    background: #ef444408;
+
+}
+
+.nm41-recent-title {
+
+    display: block;
+
+    color: #f8fafc;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+.nm41-recent-subtitle {
+
+    display: block;
+
+    margin-top: 6px;
+
+    color: #9899ac;
+
+    font-size: 12px;
+
+}
+
+.nm41-published-badge,
+
+.nm41-archived-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 7px 12px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-weight: 650;
+
+    white-space: nowrap;
+
+}
+
+.nm41-published-badge {
+
+    color: #4ade80;
+
+    background: #22c55e12;
+
+    border: 1px solid #22c55e35;
+
+}
+
+.nm41-archived-badge {
+
+    color: #fbbf24;
+
+    background: #f59e0b12;
+
+    border: 1px solid #f59e0b35;
+
+}
+
+
+/* =========================================
+   LIBRARY HERO
+========================================= */
+
+.nm41-hero {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    padding: 32px;
+
+    border-radius: 24px;
+
+    border: 1px solid #54252d;
+
+    background: linear-gradient(130deg,
+
+            #28151c,
+
+            #161118,
+
+            #101117);
+
+    margin-bottom: 24px;
+
+}
+
+.nm41-hero small {
+
+    color: #f87171;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+.nm41-hero h2 {
+
+    font-size: clamp(26px, 3vw, 38px);
+
+    margin: 10px 0;
+
+    color: white;
+
+    font-weight: 800;
+
+}
+
+.nm41-hero p {
+
+    color: #a5a6b8;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin: 0;
+
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.nm41-library button {
+
+    cursor: pointer;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    border-radius: 12px;
+
+    min-height: 44px;
+
+    padding: 12px 18px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition: all 0.23s ease;
+
+}
+
+.nm41-library button:hover {
+
+    transform: translateY(-2px);
+
+}
+
+.nm41-refresh,
+
+.nm41-view {
+
+    background: linear-gradient(135deg,
+
+            #dc2626,
+
+            #a91521);
+
+    border: 1px solid #ef4444;
+
+    color: white;
+
+}
+
+.nm41-refresh:hover,
+
+.nm41-view:hover {
+
+    box-shadow: 0 6px 20px #dc262635;
+
+}
+
+.nm41-clear {
+
+    background: #29212a;
+
+    border: 1px solid #69313f;
+
+    color: #ffaaaa;
+
+}
+
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.nm41-summary {
+
+    display: grid;
+
+    grid-template-columns: repeat(4,
+
+            minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+
+}
+
+.nm41-summary-card {
+
+    padding: 24px;
+
+    min-width: 0;
+
+    border-radius: 20px;
+
+    background: #121319;
+
+    border: 1px solid #2e303b;
+
+    transition: all 0.25s ease;
+
+}
+
+.nm41-summary-card:hover {
+
+    transform: translateY(-4px);
+
+    border-color: #6d3542;
+
+}
+
+.nm41-summary-card small {
+
+    display: block;
+
+    font-size: 11px;
+
+    color: #9899ad;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+}
+
+.nm41-summary-card strong {
+
+    display: block;
+
+    font-size: 34px;
+
+    font-weight: 800;
+
+    margin-top: 12px;
+
+}
+
+.nm41-summary-card.total strong {
+
+    color: #ffffff;
+
+}
+
+.nm41-summary-card.free strong {
+
+    color: #4ade80;
+
+}
+
+.nm41-summary-card.premium strong {
+
+    color: #facc15;
+
+}
+
+.nm41-summary-card.archived strong {
+
+    color: #fb923c;
+
+}
+
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.nm41-filters {
+
+    display: grid;
+
+    grid-template-columns: repeat(4,
+
+            minmax(0, 1fr));
+
+    gap: 14px;
+
+    padding: 22px;
+
+    background: #121319;
+
+    border: 1px solid #2e303c;
+
+    border-radius: 20px;
+
+}
+
+.nm41-filters input,
+
+.nm41-filters select {
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 48px;
+
+    padding: 13px 16px;
+
+    background: #1b1c25;
+
+    border: 1px solid #383947;
+
+    border-radius: 12px;
+
+    color: #f2f2fa;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: all 0.22s ease;
+
+    color-scheme: dark;
+
+}
+
+.nm41-filters input {
+
+    grid-column: 1 / -1;
+
+}
+
+.nm41-filters input::placeholder {
+
+    color: #85869a;
+
+}
+
+.nm41-filters select {
+
+    cursor: pointer;
+
+}
+
+.nm41-filters select option {
+
+    background: #181923;
+
+    color: white;
+
+}
+
+.nm41-filters input:focus,
+
+.nm41-filters select:focus {
+
+    border-color: #ef4444;
+
+    box-shadow: 0 0 0 4px #ef444413;
+
+}
+
+.nm41-filters select:hover {
+
+    border-color: #a74250;
+
+}
+
+.nm41-result-count {
+
+    margin: 24px 0 18px;
+
+    color: #a6a7b9;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   CONTENT CARDS
+========================================= */
+
+.nm41-content-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2,
+
+            minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+.nm41-content-card {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    padding: 24px;
+
+    border-radius: 22px;
+
+    background: linear-gradient(145deg,
+
+            #181820,
+
+            #111218);
+
+    border: 1px solid #30313e;
+
+    transition:
+
+        transform 0.25s ease,
+
+        border-color 0.25s ease,
+
+        box-shadow 0.25s ease;
+
+}
+
+.nm41-content-card:hover {
+
+    transform: translateY(-4px);
+
+    border-color: #85404a;
+
+    box-shadow: 0 12px 35px #00000025;
+
+}
+
+.nm41-card-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+}
+
+.nm41-category {
+
+    color: #ff9292;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+}
+
+.nm41-access {
+
+    padding: 7px 13px;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    border-radius: 30px;
+
+}
+
+.nm41-access.free {
+
+    background: #22c55e15;
+
+    color: #4ade80;
+
+    border: 1px solid #22c55e30;
+
+}
+
+.nm41-access.premium {
+
+    background: linear-gradient(120deg,
+
+            #ffd359,
+
+            #fff0b3,
+
+            #f6b932);
+
+    color: #603800;
+
+    border: 1px solid #ffe295;
+
+    box-shadow: 0 3px 15px #ffb80020;
+
+}
+
+.nm41-content-card h3 {
+
+    color: #ffffff;
+
+    font-size: 21px;
+
+    font-weight: 750;
+
+    margin: 0 0 13px;
+
+    overflow-wrap: anywhere;
+
+    line-height: 1.4;
+
+}
+
+.nm41-content-card p {
+
+    font-size: 14px;
+
+    color: #acadc0;
+
+    margin: 5px 0;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+
+}
+
+.nm41-content-card .nm41-unit-title {
+
+    color: #85879c;
+
+    font-size: 13px;
+
+}
+
+.nm41-card-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    margin-top: auto;
+
+    padding-top: 22px;
+
+    color: #9698ae;
+
+    font-size: 12px;
+
+}
+
+.nm41-card-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 18px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #32333e;
+
+}
+
+.nm41-empty {
+
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 65px 20px;
+
+    border-radius: 20px;
+
+    border: 1px dashed #454653;
+
+    background: #14151c;
+
+    color: #a5a6b9;
+
+}
+
+
+/* =========================================
+   ADMIN DOCUMENT PREVIEW
+========================================= */
+
+#nm41Preview {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+
+    max-width: none;
+
+    height: 100dvh;
+
+    max-height: none;
+
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    background: #0a0b13;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+}
+
+#nm41Preview[open] {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+#nm41Preview::backdrop {
+
+    background: #06070d;
+
+}
+
+.nm41-preview-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 18px 30px;
+
+    background: #15151e;
+
+    border-bottom: 1px solid #353642;
+
+    color: white;
+
+}
+
+.nm41-preview-header strong {
+
+    overflow-wrap: anywhere;
+
+    min-width: 0;
+
+}
+
+#nm41Preview .nm41-close {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 45px;
+
+    height: 45px;
+
+    min-width: 45px;
+
+    padding: 0;
+
+    background: #41212b;
+
+    border: 1px solid #773445;
+
+    border-radius: 12px;
+
+    color: #ffb2bd;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+}
+
+#nm41Preview .nm41-close:hover {
+
+    background: #b91c35;
+
+    color: white;
+
+}
+
+.nm41-preview-content {
+
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    padding: 25px;
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .nm41-summary {
+
+        grid-template-columns: repeat(2,
+
+                minmax(0, 1fr));
+
+    }
+
+    .nm41-filters {
+
+        grid-template-columns: repeat(2,
+
+                minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .nm41-content-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .nm41-hero {
+
+        padding: 22px;
+
+    }
+
+    .nm41-summary {
+
+        gap: 10px;
+
+    }
+
+    .nm41-summary-card {
+
+        padding: 16px;
+
+    }
+
+    .nm41-summary-card strong {
+
+        font-size: 27px;
+
+    }
+
+    .nm41-summary-card small {
+
+        font-size: 10px;
+
+    }
+
+    .nm41-content-card {
+
+        padding: 18px;
+
+    }
+
+    .nm41-filters {
+
+        grid-template-columns: 1fr;
+
+        padding: 15px;
+
+    }
+
+    .nm41-preview-content {
+
+        padding: 10px;
+
+    }
+
+    .nm41-preview-header {
+
+        padding: 14px;
+
+    }
+
+    #nm41Preview .body :is(img, .stamp)[data-x] {
+
+        position: static !important;
+
+        transform: none !important;
+
+        display: block;
+
+        max-width: 100%;
+
+        margin: 12px auto;
+
+    }
+
+}
+
+/* =========================================
+   NOTESMATE PHASE 4.2
+   CONTENT MANAGEMENT DESIGN
+========================================= */
+
+.nm41-summary {
+
+    grid-template-columns: repeat(5,
+
+            minmax(0, 1fr));
+
+}
+
+.nm41-summary-card.unpublished strong {
+
+    color: #fbbf24;
+
+}
+
+
+/* =========================================
+   MANAGEMENT BUTTONS
+========================================= */
+
+.nm42-management {
+
+    display: grid;
+
+    grid-template-columns: repeat(2,
+
+            minmax(0, 1fr));
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding-top: 16px;
+
+    margin-top: 6px;
+
+    border-top: 1px solid #30313c;
+
+}
+
+.nm42-management button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 11px 13px;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition: all 0.24s ease;
+
+}
+
+.nm42-management button:hover {
+
+    transform: translateY(-3px);
+
+}
+
+.nm42-management button:active {
+
+    transform: scale(0.97);
+
+}
+
+.nm42-management button:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+/* EDIT */
+
+.nm42-edit {
+
+    background: #203451;
+
+    border: 1px solid #315587;
+
+    color: #93c5fd;
+
+}
+
+.nm42-edit:hover {
+
+    background: #294976;
+
+    box-shadow: 0 5px 18px #3b82f625;
+
+}
+
+
+/* UNPUBLISH */
+
+.nm42-unpublish {
+
+    background: #382b18;
+
+    border: 1px solid #74501f;
+
+    color: #fbbf24;
+
+}
+
+.nm42-unpublish:hover {
+
+    background: #513b1b;
+
+    box-shadow: 0 5px 18px #f59e0b20;
+
+}
+
+
+/* REPUBLISH */
+
+.nm42-republish {
+
+    background: #12392a;
+
+    border: 1px solid #246846;
+
+    color: #4ade80;
+
+}
+
+.nm42-republish:hover {
+
+    background: #185138;
+
+    box-shadow: 0 5px 18px #22c55e20;
+
+}
+
+
+/* ACCESS CHANGE */
+
+.nm42-access-button {
+
+    background: #302344;
+
+    border: 1px solid #63438e;
+
+    color: #d8b4fe;
+
+}
+
+.nm42-access-button:hover {
+
+    background: #472f69;
+
+    box-shadow: 0 5px 18px #a855f725;
+
+}
+
+
+/* DELETE */
+
+.nm42-delete {
+
+    background: #3e1c27;
+
+    border: 1px solid #793044;
+
+    color: #ff94a6;
+
+}
+
+.nm42-delete:hover {
+
+    background: #b91c35;
+
+    border-color: #ef4444;
+
+    color: white;
+
+    box-shadow: 0 5px 18px #ef444430;
+
+}
+
+
+/* =========================================
+   UNPUBLISHED BADGE
+========================================= */
+
+.nm42-unpublished-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 7px 13px;
+
+    background: #f59e0b15;
+
+    border: 1px solid #f59e0b40;
+
+    color: #fbbf24;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================
+   PREMIUM CONFIRMATION DIALOG
+========================================= */
+
+.nm42-dialog {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: min(450px, 92vw);
+
+    max-height: 90dvh;
+
+    overflow-y: auto;
+
+    margin: auto;
+
+    padding: 30px;
+
+    background: linear-gradient(145deg,
+
+            #1c1c26,
+
+            #111219);
+
+    color: #ffffff;
+
+    border: 1px solid #424351;
+
+    border-radius: 24px;
+
+    box-shadow: 0 25px 90px #00000070;
+
+    box-sizing: border-box;
+
+    font-family: "Inter", sans-serif;
+
+}
+
+.nm42-dialog[open] {
+
+    animation: nm42Popup 0.25s ease;
+
+}
+
+.nm42-dialog::backdrop {
+
+    background: #03040bc0;
+
+    backdrop-filter: blur(7px);
+
+}
+
+@keyframes nm42Popup {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px) scale(0.96);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+.nm42-dialog-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 58px;
+
+    height: 58px;
+
+    background: #31254c;
+
+    border: 1px solid #644795;
+
+    border-radius: 18px;
+
+    color: #c4a7ff;
+
+    font-size: 27px;
+
+    font-weight: 800;
+
+    margin-bottom: 22px;
+
+}
+
+.nm42-dialog-icon.danger {
+
+    background: #451e2b;
+
+    border-color: #8f344f;
+
+    color: #ff829b;
+
+}
+
+.nm42-dialog h3 {
+
+    margin: 0 0 12px;
+
+    font-size: 24px;
+
+    line-height: 1.4;
+
+    font-weight: 800;
+
+    color: #ffffff;
+
+}
+
+.nm42-dialog p {
+
+    font-size: 14px;
+
+    line-height: 1.75;
+
+    color: #a7a9be;
+
+    overflow-wrap: anywhere;
+
+    margin: 0 0 22px;
+
+}
+
+.nm42-label {
+
+    display: block;
+
+    margin: 17px 0 9px;
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    color: #ff9292;
+
+    letter-spacing: 1px;
+
+}
+
+.nm42-dialog input,
+
+.nm42-dialog select {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 50px;
+
+    padding: 14px 16px;
+
+    background: #20212c;
+
+    color: white;
+
+    border: 1px solid #3f4051;
+
+    border-radius: 13px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    box-sizing: border-box;
+
+    transition: all 0.2s ease;
+
+    color-scheme: dark;
+
+}
+
+.nm42-dialog input:focus,
+
+.nm42-dialog select:focus {
+
+    border-color: #ef4444;
+
+    box-shadow: 0 0 0 4px #ef444415;
+
+}
+
+.nm42-dialog-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 26px;
+
+}
+
+.nm42-dialog-actions button {
+
+    min-height: 45px;
+
+    padding: 12px 19px;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.23s ease;
+
+}
+
+.nm42-dialog-actions button:hover {
+
+    transform: translateY(-2px);
+
+}
+
+.nm42-cancel {
+
+    background: #292a36;
+
+    color: #e2e3f2;
+
+    border: 1px solid #434553;
+
+}
+
+.nm42-confirm {
+
+    background: linear-gradient(135deg,
+
+            #7c3aed,
+
+            #5b21b6);
+
+    color: white;
+
+    border: 1px solid #9867f1;
+
+}
+
+.nm42-confirm.danger {
+
+    background: linear-gradient(135deg,
+
+            #dc2626,
+
+            #a51129);
+
+    border-color: #ef4444;
+
+}
+
+.nm42-confirm:disabled {
+
+    opacity: 0.4;
+
+    cursor: not-allowed;
+
+    transform: none !important;
+
+}
+
+
+/* =========================================
+   TOAST NOTIFICATIONS
+========================================= */
+
+.nm42-toast {
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    z-index: 99999;
+
+    max-width: min(400px,
+
+            calc(100vw - 40px));
+
+    padding: 17px 22px;
+
+    border-radius: 15px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 650;
+
+    line-height: 1.6;
+
+    box-shadow: 0 12px 45px #00000045;
+
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+
+    animation: nm42ToastIn 0.3s ease;
+
+}
+
+.nm42-toast.success {
+
+    background: #12382b;
+
+    border: 1px solid #24724e;
+
+    color: #86efac;
+
+}
+
+.nm42-toast.error {
+
+    background: #451d29;
+
+    border: 1px solid #8c354c;
+
+    color: #fda4af;
+
+}
+
+@keyframes nm42ToastIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .nm41-summary {
+
+        grid-template-columns: repeat(3,
+
+                minmax(0, 1fr));
+
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .nm41-summary {
+
+        grid-template-columns: repeat(2,
+
+                minmax(0, 1fr));
+
+    }
+
+    .nm42-dialog {
+
+        padding: 23px;
+
+    }
+
+    .nm42-toast {
+
+        right: 15px;
+
+        bottom: 15px;
+
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .nm42-management {
+
+        gap: 8px;
+
+    }
+
+    .nm42-management button {
+
+        padding: 10px 8px;
+
+        font-size: 12px;
+
+    }
+
+    .nm42-dialog-actions {
+
+        flex-direction: column-reverse;
+
+        align-items: stretch;
+
+    }
+
+    .nm42-dialog-actions button {
+
+        width: 100%;
+
+    }
+
+}
+
+/* =========================================
+   NOTESMATE PHASE 4.3
+   FULL CONTENT EDITOR
+========================================= */
+
+body.nm43-editing {
+
+    overflow: hidden !important;
+
+}
+
+.nm43-editor-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 50000;
+
+    width: 100%;
+
+    height: 100vh;
+
+    height: 100dvh;
+
+    background: #0a0b12;
+
+    color: #f8faff;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    box-sizing: border-box;
+
+    font-family: "Inter", sans-serif;
+
+    animation: nm43EditorOpen 0.3s ease;
+
+}
+
+@keyframes nm43EditorOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   EDITOR HEADER
+========================================= */
+
+.nm43-editor-header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 150;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 22px 40px;
+
+    background: #11121bee;
+
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid #30313f;
+
+    box-shadow: 0 8px 30px #00000020;
+
+    box-sizing: border-box;
+
+}
+
+.nm43-heading-box {
+
+    min-width: 0;
+
+}
+
+.nm43-heading-box small {
+
+    display: block;
+
+    color: #ff8585;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+}
+
+.nm43-heading-box h2 {
+
+    color: #ffffff;
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+    margin: 6px 0;
+
+}
+
+.nm43-heading-box p {
+
+    margin: 0;
+
+    color: #a4a6bc;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+}
+
+.nm43-header-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 18px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* =========================================
+   CLOSE BUTTON
+========================================= */
+
+.nm43-editor-close {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 46px;
+
+    height: 46px;
+
+    min-width: 46px;
+
+    border-radius: 14px;
+
+    background: #35202a;
+
+    border: 1px solid #713246;
+
+    color: #ff9eb0;
+
+    font-size: 21px;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+}
+
+.nm43-editor-close:hover {
+
+    background: #b91c35;
+
+    border-color: #ef4444;
+
+    color: #ffffff;
+
+    transform: rotate(6deg);
+
+    box-shadow: 0 6px 20px #ef444425;
+
+}
+
+
+/* =========================================
+   EDITOR CONTENT
+========================================= */
+
+.nm43-editor-container {
+
+    width: 100%;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+
+    padding: 30px 35px 80px;
+
+    box-sizing: border-box;
+
+}
+
+.nm43-editor-container .nmbook {
+
+    width: 100%;
+
+}
+
+.nm43-editor-container .settings {
+
+    background: linear-gradient(135deg,
+
+            #181922,
+
+            #151620);
+
+    border: 1px solid #363747;
+
+}
+
+.nm43-editor-container .settings button:disabled {
+
+    opacity: 0.75;
+
+    background: #1b1d2b;
+
+    border-color: #3a3d52;
+
+    cursor: not-allowed;
+
+}
+
+.nm43-editor-container .notice {
+
+    border-left: 4px solid #8b5cf6;
+
+}
+
+.nm43-editor-container .nmbook button.primary {
+
+    background: linear-gradient(135deg,
+
+            #7c3aed,
+
+            #4f46e5);
+
+    border: 1px solid #a78bfa;
+
+    color: white;
+
+    font-weight: 700;
+
+}
+
+.nm43-editor-container .nmbook button.primary:hover {
+
+    box-shadow: 0 8px 25px #7c3aed35;
+
+}
+
+.nm43-editor-container .sheet {
+
+    margin-top: 30px;
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .nm43-editor-header {
+
+        padding: 18px 24px;
+
+    }
+
+    .nm43-editor-container {
+
+        padding: 22px;
+
+    }
+
+    .nm43-heading-box h2 {
+
+        font-size: 24px;
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .nm43-editor-header {
+
+        padding: 15px;
+
+        gap: 12px;
+
+    }
+
+    .nm43-heading-box small {
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+
+    }
+
+    .nm43-heading-box h2 {
+
+        font-size: 21px;
+
+    }
+
+    .nm43-heading-box p {
+
+        font-size: 12px;
+
+    }
+
+    .nm43-editor-container {
+
+        padding: 12px;
+
+        padding-bottom: 65px;
+
+    }
+
+    .nm43-header-actions {
+
+        gap: 8px;
+
+    }
+
+    .nm43-editor-close {
+
+        width: 40px;
+
+        height: 40px;
+
+        min-width: 40px;
+
+        font-size: 18px;
+
+    }
+
+    .nm43-header-actions .nm41-published-badge,
+
+    .nm43-header-actions .nm42-unpublished-badge,
+
+    .nm43-header-actions .nm41-archived-badge {
+
+        display: none;
+
+    }
+
+    .nm43-editor-container .sheet {
+
+        margin-top: 18px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nm43-editor-overlay {
+
+        animation: none;
+
+    }
+
+}

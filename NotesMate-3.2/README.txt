@@ -1,0 +1,1 @@
+Open this folder alone in VS Code. Use Live Server for admin.html or index.html. Keep the Phase 1 Firestore rules. PDF publishing remains a preview.

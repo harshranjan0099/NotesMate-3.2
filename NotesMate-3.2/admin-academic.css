@@ -1,0 +1,1521 @@
+/* =========================================================
+   NOTESMATE — ACADEMIC COMMAND CENTER
+   PHASE 3.4 — PREMIUM INTERFACE
+
+   Crimson Red + Obsidian Black
+========================================================= */
+
+.ac-root {
+
+    --ac-bg: #08090d;
+
+    --ac-surface: #14151b;
+
+    --ac-border: #30252d;
+
+    --ac-red: #dc2626;
+
+    --ac-light: #f87171;
+
+    --ac-muted: #9ca3af;
+
+    --ac-ease: cubic-bezier(.22, 1, .36, 1);
+
+    display: grid;
+
+    gap: 20px;
+
+    min-width: 0;
+
+}
+
+
+/* 01. WORKSPACE BANNER */
+
+.ac-banner {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 24px;
+
+    border: 1px solid #54232b;
+
+    border-radius: 16px;
+
+    background:
+
+        radial-gradient(ellipse at top right,
+
+            #49152255,
+
+            transparent 65%),
+
+        linear-gradient(135deg,
+
+            #1d121a,
+
+            #111217);
+
+}
+
+.ac-banner>.ac-icon {
+
+    width: 62px;
+
+    height: 62px;
+
+    background: #301219;
+
+    border: 1px solid #7f1d1d;
+
+    border-radius: 17px;
+
+}
+
+.ac-banner h3 {
+
+    margin: 9px 0;
+
+    font-size: clamp(20px, 3vw, 29px);
+
+    letter-spacing: -.8px;
+
+}
+
+.ac-banner p {
+
+    margin: 0;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    color: var(--ac-muted);
+
+}
+
+.ac-eyebrow {
+
+    color: #f87171;
+
+    font: 10px Consolas, monospace;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+/* 02. COMMON ICONS */
+
+.ac-icon {
+
+    display: inline-grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    color: #f87171;
+
+}
+
+.ac-icon svg {
+
+    display: block;
+
+}
+
+
+/* 03. CONNECTION STATUS */
+
+.ac-connection {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 16px;
+
+    border: 1px solid #30252d;
+
+    border-radius: 10px;
+
+    background: #111217;
+
+    color: #9ca3af;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+.ac-connection::before {
+
+    content: "";
+
+    flex-shrink: 0;
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+}
+
+.ac-connection[data-state="success"] {
+
+    color: #86efac;
+
+    border-color: #22c55e33;
+
+    background: #102019;
+
+}
+
+.ac-connection[data-state="loading"] {
+
+    color: #fbbf24;
+
+}
+
+.ac-connection[data-state="loading"]::before {
+
+    animation: acPulse 1.2s ease infinite;
+
+}
+
+.ac-connection[data-state="error"] {
+
+    color: #fca5a5;
+
+    border-color: #7f1d1d;
+
+}
+
+
+/* 04. OPERATION NOTICES */
+
+.ac-notice {
+
+    padding: 15px;
+
+    border: 1px solid #54232b;
+
+    border-radius: 12px;
+
+    background: #211219;
+
+    color: #fca5a5;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    animation: acEntrance .25s ease both;
+
+}
+
+.ac-notice[data-state="success"] {
+
+    color: #86efac;
+
+    background: #102019;
+
+    border-color: #22c55e44;
+
+}
+
+.ac-notice[data-state="error"] {
+
+    color: #fca5a5;
+
+    background: #291219;
+
+    border-color: #7f1d1d;
+
+}
+
+
+/* 05. FILTERS */
+
+.ac-filter-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1.5fr) minmax(0, 1fr);
+
+    gap: 16px;
+
+    padding: 20px;
+
+    background: #111217;
+
+    border: 1px solid #30252d;
+
+    border-radius: 15px;
+
+}
+
+.ac-field {
+
+    display: grid;
+
+    gap: 9px;
+
+    min-width: 0;
+
+}
+
+.ac-field-label {
+
+    color: #f87171;
+
+    font: 600 10px Consolas, monospace;
+
+    letter-spacing: 1px;
+
+}
+
+.ac-input {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    min-height: 47px;
+
+    padding: 12px 14px;
+
+    border: 1px solid #34343e;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #18191f;
+
+    color: #f8fafc;
+
+    font: inherit;
+
+    font-size: 13px;
+
+    transition:
+
+        border-color .2s ease,
+
+        box-shadow .2s ease;
+
+}
+
+.ac-input:focus {
+
+    border-color: #ef4444;
+
+    box-shadow: 0 0 0 3px #dc262615;
+
+}
+
+.ac-input::placeholder {
+
+    color: #85858f;
+
+}
+
+.ac-input:read-only:not(select) {
+
+    opacity: .75;
+
+}
+
+.ac-input:disabled {
+
+    opacity: .55;
+
+    cursor: not-allowed;
+
+}
+
+textarea.ac-input {
+
+    resize: vertical;
+
+    min-height: 105px;
+
+}
+
+
+/* 06. ACADEMIC CONTEXT */
+
+.ac-context {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 17px;
+
+    border: 1px solid #54232b;
+
+    border-radius: 12px;
+
+    background: #1b1119;
+
+}
+
+.ac-context strong {
+
+    font-size: 13px;
+
+    color: #f8fafc;
+
+    overflow-wrap: anywhere;
+
+}
+
+.ac-context small {
+
+    margin-left: auto;
+
+    color: #fca5a5;
+
+    font-size: 11px;
+
+}
+
+
+/* 07. MANAGEMENT GRID */
+
+.ac-workspace-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+    align-items: start;
+
+}
+
+.ac-panel {
+
+    min-width: 0;
+
+    display: grid;
+
+    gap: 17px;
+
+    padding: 20px;
+
+    background: #111217;
+
+    border: 1px solid #30252d;
+
+    border-radius: 16px;
+
+}
+
+.ac-panel-header {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 14px;
+
+}
+
+.ac-panel-header>div {
+
+    min-width: 0;
+
+}
+
+.ac-panel-header h3 {
+
+    margin: 0 0 7px;
+
+    font-size: 17px;
+
+    letter-spacing: -.35px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.ac-muted {
+
+    color: #9ca3af;
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 08. PREMIUM BUTTONS */
+
+.ac-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 10px 14px;
+
+    border: 1px solid #48232d;
+
+    border-radius: 9px;
+
+    background: #211219;
+
+    color: #fca5a5;
+
+    font: inherit;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    cursor: pointer;
+
+    transition:
+
+        transform .22s ease,
+
+        background .22s ease,
+
+        border-color .22s ease;
+
+}
+
+.ac-primary {
+
+    background:
+
+        linear-gradient(135deg, #dc2626, #991b1b);
+
+    color: white;
+
+    border-color: #b91c1c;
+
+}
+
+.ac-button:disabled {
+
+    opacity: .45;
+
+    cursor: not-allowed;
+
+}
+
+.ac-button:not(:disabled):active {
+
+    transform: scale(.97);
+
+}
+
+
+/* 09. ACADEMIC RECORD LIST */
+
+.ac-list {
+
+    display: grid;
+
+    gap: 12px;
+
+    min-width: 0;
+
+}
+
+.ac-record {
+
+    display: grid;
+
+    gap: 13px;
+
+    min-width: 0;
+
+    padding: 16px;
+
+    background: #191a21;
+
+    border: 1px solid #34343e;
+
+    border-radius: 12px;
+
+    transition:
+
+        border-color .25s ease,
+
+        background .25s ease;
+
+}
+
+.ac-record.is-selected {
+
+    background: #24131c;
+
+    border-color: #b91c1c;
+
+}
+
+.ac-record.is-archived {
+
+    background: #15151b;
+
+    border-style: dashed;
+
+}
+
+.ac-record-header {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+.ac-record-header>.ac-icon {
+
+    width: 39px;
+
+    height: 39px;
+
+    background: #301219;
+
+    border: 1px solid #54232b;
+
+    border-radius: 11px;
+
+}
+
+.ac-record-copy {
+
+    flex: 1;
+
+    min-width: 80px;
+
+}
+
+.ac-record-copy h4 {
+
+    margin: 0 0 5px;
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+}
+
+.ac-record-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+}
+
+.ac-record-actions .ac-button {
+
+    flex: 1 1 auto;
+
+    min-height: 40px;
+
+    padding: 8px 10px;
+
+    font-size: 11px;
+
+}
+
+.ac-description {
+
+    margin: 0;
+
+    color: #9ca3af;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 10. RECORD STATUS */
+
+.ac-tag {
+
+    padding: 6px 8px;
+
+    border-radius: 6px;
+
+    font: 9px Consolas, monospace;
+
+    letter-spacing: .5px;
+
+    white-space: nowrap;
+
+}
+
+.ac-tag-active {
+
+    background: #10271b;
+
+    border: 1px solid #22c55e33;
+
+    color: #86efac;
+
+}
+
+.ac-tag-archived {
+
+    background: #292129;
+
+    border: 1px solid #54404b;
+
+    color: #c4b5bd;
+
+}
+
+
+/* 11. UNIT NUMBER */
+
+.ac-unit-number {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    border: 1px solid #54232b;
+
+    background: #34131d;
+
+    color: #f87171;
+
+    font: 700 17px Consolas, monospace;
+
+}
+
+
+/* 12. EMPTY WORKSPACE */
+
+.ac-empty {
+
+    display: grid;
+
+    justify-items: center;
+
+    align-content: center;
+
+    gap: 13px;
+
+    min-height: 155px;
+
+    padding: 22px;
+
+    border: 1px dashed #392a33;
+
+    border-radius: 12px;
+
+    background: #101116;
+
+    text-align: center;
+
+}
+
+.ac-empty p {
+
+    margin: 0;
+
+    color: #9ca3af;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* 13. PREMIUM ACADEMIC EDITOR DIALOG */
+
+.ac-dialog {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: min(520px, calc(100% - 28px));
+
+    max-height: calc(100vh - 30px);
+
+    max-height: calc(100dvh - 30px);
+
+    margin: auto;
+
+    padding: 25px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+
+    border: 1px solid #7f1d1d;
+
+    border-radius: 21px;
+
+    background:
+
+        radial-gradient(ellipse at top,
+
+            #42131e55,
+
+            transparent 60%),
+
+        #14151b;
+
+    color: #f8fafc;
+
+    box-shadow: 0 30px 100px #000000aa;
+
+}
+
+.ac-dialog::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+.ac-dialog[open] {
+
+    animation: acDialogEntrance .3s var(--ac-ease) both;
+
+}
+
+.ac-dialog::backdrop {
+
+    background: #040508d9;
+
+}
+
+.ac-dialog-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+}
+
+.ac-dialog-top .ac-button {
+
+    font-size: 21px;
+
+    width: 37px;
+
+    min-height: 37px;
+
+    padding: 0;
+
+}
+
+.ac-dialog h2 {
+
+    margin: 20px 0;
+
+    font-size: 25px;
+
+    letter-spacing: -.8px;
+
+}
+
+.ac-dialog-content,
+
+.ac-form {
+
+    display: grid;
+
+    gap: 17px;
+
+}
+
+.ac-form-status {
+
+    margin: 0;
+
+    color: #fca5a5;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+.ac-dialog-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+.ac-dialog-actions .ac-button {
+
+    flex: 1 1 120px;
+
+    min-height: 46px;
+
+}
+
+
+/* 14. HOVER INTERACTIONS */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .ac-button:not(:disabled):hover {
+
+        transform: translateY(-2px);
+
+        border-color: #ef4444;
+
+        background: #35131d;
+
+    }
+
+    .ac-primary:not(:disabled):hover {
+
+        background:
+
+            linear-gradient(135deg, #ef4444, #b91c1c);
+
+    }
+
+    .ac-record:hover {
+
+        border-color: #7f1d1d;
+
+    }
+
+}
+
+
+/* 15. ANIMATIONS */
+
+@keyframes acEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(7px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@keyframes acDialogEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px) scale(.98);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes acPulse {
+
+    0%,
+    100% {
+
+        opacity: .45;
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* 16. LAPTOP RESPONSIVENESS */
+
+@media (max-width: 1200px) {
+
+    .ac-workspace-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+}
+
+
+/* 17. MOBILE RESPONSIVENESS */
+
+@media (max-width: 540px) {
+
+    .ac-root {
+
+        gap: 14px;
+
+    }
+
+    .ac-banner {
+
+        align-items: flex-start;
+
+        padding: 17px;
+
+        gap: 12px;
+
+    }
+
+    .ac-banner>.ac-icon {
+
+        width: 43px;
+
+        height: 43px;
+
+        border-radius: 12px;
+
+    }
+
+    .ac-banner>.ac-icon svg {
+
+        width: 25px;
+
+        height: 25px;
+
+    }
+
+    .ac-banner h3 {
+
+        font-size: 21px;
+
+    }
+
+    .ac-filter-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        padding: 16px;
+
+    }
+
+    .ac-panel {
+
+        padding: 15px;
+
+    }
+
+    .ac-context {
+
+        padding: 13px;
+
+        gap: 9px;
+
+    }
+
+    .ac-context small {
+
+        width: 100%;
+
+        margin-left: 0;
+
+    }
+
+    .ac-input {
+
+        font-size: 16px;
+
+    }
+
+    .ac-record {
+
+        padding: 13px;
+
+    }
+
+    .ac-record-actions .ac-button {
+
+        min-height: 44px;
+
+    }
+
+    .ac-dialog {
+
+        padding: 20px;
+
+    }
+
+}
+
+
+/* 18. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ac-root *,
+
+    .ac-root *::before,
+
+    .ac-root *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+/* =========================================
+   ACADEMIC AUTO-DISMISS NOTIFICATIONS
+========================================= */
+
+.ac-notice[hidden] {
+
+    display: none !important;
+
+}
+
+.ac-notice[data-state="success"]:not([hidden]) {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.ac-notice[data-state="success"]:not([hidden])::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: #22c55e;
+
+    transform-origin: left;
+
+    animation: acNoticeCountdown 2.7s linear forwards;
+
+}
+
+.ac-notice.ac-notice-exit {
+
+    pointer-events: none;
+
+    animation: acNoticeExit .3s ease forwards;
+
+}
+
+@keyframes acNoticeCountdown {
+
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+
+}
+
+@keyframes acNoticeExit {
+
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ac-notice,
+    .ac-notice::after {
+
+        animation: none !important;
+
+    }
+
+}
+
+/* =========================================================
+   ACADEMIC INTELLIGENCE — PREMIUM STATISTICS
+========================================================= */
+
+.ac-analytics-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+
+}
+
+.ac-analytics-card {
+
+    min-height: 175px;
+
+    height: 100%;
+
+}
+
+.ac-analytics-table {
+
+    min-width: 1100px;
+
+}
+
+.ac-analytics-table th:first-child,
+.ac-analytics-table td:first-child {
+
+    min-width: 180px;
+
+}
+
+/* EXPANDABLE SUBJECT CARDS */
+
+.ac-subject-accordion {
+
+    min-width: 0;
+
+    background: #191a21;
+
+    border: 1px solid #34343e;
+
+    border-radius: 13px;
+
+    overflow: hidden;
+
+    transition:
+        border-color .25s ease,
+        background .25s ease;
+
+}
+
+.ac-subject-accordion[open] {
+
+    border-color: #7f1d1d;
+
+    background: #17151c;
+
+}
+
+.ac-subject-accordion>summary {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 18px;
+
+    cursor: pointer;
+
+    list-style: none;
+
+}
+
+.ac-subject-accordion>summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+.ac-subject-accordion summary:focus-visible {
+
+    outline: 2px solid #f87171;
+
+    outline-offset: -3px;
+
+}
+
+.ac-chevron {
+
+    color: #f87171;
+
+    font-size: 23px;
+
+    transition: transform .3s ease;
+
+}
+
+.ac-subject-accordion[open] .ac-chevron {
+
+    transform: rotate(180deg);
+
+}
+
+.ac-accordion-content {
+
+    display: grid;
+
+    gap: 12px;
+
+    padding: 0 16px 16px;
+
+    animation: acAccordionEntrance .35s ease both;
+
+}
+
+/* UNIT-WISE CONTENT COUNTERS */
+
+.ac-unit-content-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 9px;
+
+    margin-top: 6px;
+
+}
+
+.ac-unit-content-stat {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 65px;
+
+    padding: 10px 5px;
+
+    background: #111217;
+
+    border: 1px solid #30252d;
+
+    border-radius: 9px;
+
+    text-align: center;
+
+}
+
+.ac-unit-content-stat strong {
+
+    color: #f87171;
+
+    font-size: 19px;
+
+}
+
+.ac-unit-content-stat small {
+
+    color: #9ca3af;
+
+    font-size: 10px;
+
+}
+
+@keyframes acAccordionEntrance {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(-7px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/* HOVER INTERACTIONS */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .ac-subject-accordion:hover {
+
+        border-color: #b91c1c;
+
+    }
+
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 1200px) {
+
+    .ac-analytics-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .ac-unit-content-grid {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+    .ac-analytics-card {
+
+        min-height: 150px;
+
+    }
+
+    .ac-subject-accordion>summary {
+
+        padding: 14px;
+
+    }
+
+    .ac-accordion-content {
+
+        padding: 0 10px 10px;
+
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .ac-analytics-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ac-accordion-content,
+    .ac-chevron {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
+
+
+
+
+/* =========================================================
+   END — ACADEMIC COMMAND CENTER STYLES
+========================================================= */
