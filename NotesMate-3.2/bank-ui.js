@@ -1,0 +1,1384 @@
+// =====================================================
+// NOTESMATE QUESTION BANK
+// SHARED STUDENT AND ADMIN UI
+// =====================================================
+
+
+// =====================================================
+// 01. FIREBASE APP CHECK
+// =====================================================
+
+import {
+
+    getToken
+
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js";
+
+
+// =====================================================
+// 02. AUTOMATIC CSS LOADING
+// =====================================================
+
+const css = document.createElement("link");
+
+css.rel = "stylesheet";
+
+css.href = new URL(
+
+    "./bank.css?v=5",
+
+    import.meta.url
+
+);
+
+document.head.append(css);
+
+
+// =====================================================
+// 03. AVAILABLE ANSWER FONTS
+// =====================================================
+
+export const fonts = [
+
+    "Manrope",
+
+    "Arial",
+
+    "Georgia",
+
+    "Times New Roman",
+
+    "Verdana",
+
+    "Trebuchet MS",
+
+    "Courier New",
+
+    "system-ui",
+
+    "serif",
+
+    "cursive"
+
+];
+
+
+// =====================================================
+// 04. BACKEND CONFIGURATION
+// =====================================================
+
+const BACKEND_URL =
+
+    "https://notesmate-ai-backend.onrender.com/importantQuestions";
+
+const REQUEST_TIMEOUT = 115000;
+
+
+// =====================================================
+// 05. SECURE BACKEND CONNECTION
+// =====================================================
+
+export function api(
+
+    firebase,
+
+    admin = false
+
+) {
+
+    const user = firebase.auth.currentUser;
+
+
+    return async (
+
+        action,
+
+        body = {}
+
+    ) => {
+
+
+        // Check current login session
+
+        if (
+
+            !user ||
+
+            firebase.auth.currentUser !== user
+
+        ) {
+
+            throw new Error(
+
+                "Please sign in again."
+
+            );
+
+        }
+
+
+        // Get Firebase authentication token
+        // and Firebase App Check token
+
+        const [
+
+            token,
+
+            proof
+
+        ] = await Promise.all([
+
+            user.getIdToken(),
+
+            getToken(firebase.appCheck)
+
+        ]);
+
+
+        // Prevent account switching during request
+
+        if (
+
+            firebase.auth.currentUser !== user
+
+        ) {
+
+            throw new Error(
+
+                "Your login session has changed."
+
+            );
+
+        }
+
+
+        let response;
+
+
+        try {
+
+            response = await fetch(
+
+                BACKEND_URL,
+
+                {
+
+                    method: "POST",
+
+                    redirect: "error",
+
+                    cache: "no-store",
+
+                    signal: AbortSignal.timeout(
+
+                        REQUEST_TIMEOUT
+
+                    ),
+
+                    headers: {
+
+                        "Content-Type": "application/json",
+
+                        Authorization: "Bearer " + token,
+
+                        "X-Firebase-AppCheck": proof.token
+
+                    },
+
+                    body: JSON.stringify({
+
+                        data: {
+
+                            ...body,
+
+                            admin,
+
+                            action
+
+                        }
+
+                    })
+
+                }
+
+            );
+
+        } catch (error) {
+
+            if (
+
+                error.name === "TimeoutError" ||
+
+                error.name === "AbortError"
+
+            ) {
+
+                throw new Error(
+
+                    "The server is taking longer than expected. Please retry."
+
+                );
+
+            }
+
+            throw new Error(
+
+                "Unable to connect. Check your internet connection."
+
+            );
+
+        }
+
+
+        // Read backend response
+
+        const json = await response
+
+            .json()
+
+            .catch(() => null);
+
+
+        // Verify same account after response
+
+        if (
+
+            user !== firebase.auth.currentUser
+
+        ) {
+
+            throw new Error(
+
+                "Your login session has changed."
+
+            );
+
+        }
+
+
+        // Handle backend errors
+
+        if (
+
+            !response.ok ||
+
+            !json?.result
+
+        ) {
+
+            throw new Error(
+
+                json?.error?.message ||
+
+                "Server unavailable. Please retry."
+
+            );
+
+        }
+
+
+        return json.result;
+
+    };
+
+}
+
+
+// =====================================================
+// 06. SAFE HTML ELEMENT CREATOR
+// =====================================================
+
+export function el(
+
+    parent,
+
+    tag,
+
+    text = "",
+
+    className = ""
+
+) {
+
+    const element = document.createElement(tag);
+
+    element.className = className;
+
+    element.textContent = text;
+
+    parent.append(element);
+
+    return element;
+
+}
+
+
+// =====================================================
+// 07. COMMON BUTTON CREATOR
+// =====================================================
+
+export function btn(
+
+    parent,
+
+    label,
+
+    callback,
+
+    className = ""
+
+) {
+
+    const button = el(
+
+        parent,
+
+        "button",
+
+        label,
+
+        className
+
+    );
+
+    button.type = "button";
+
+    button.onclick = callback;
+
+    return button;
+
+}
+
+
+// =====================================================
+// 08. DROPDOWN OPTIONS
+// =====================================================
+
+export function options(
+
+    select,
+
+    values,
+
+    placeholder = ""
+
+) {
+
+    const previousValue = select.value;
+
+
+    select.replaceChildren();
+
+
+    // Default placeholder
+
+    if (placeholder) {
+
+        select.append(
+
+            new Option(
+
+                placeholder,
+
+                ""
+
+            )
+
+        );
+
+    }
+
+
+    // Add available options
+
+    for (const entry of values) {
+
+        const [
+
+            value,
+
+            name
+
+        ] = Array.isArray(entry)
+
+                ? entry
+
+                : [entry, entry];
+
+
+        select.append(
+
+            new Option(
+
+                name,
+
+                value
+
+            )
+
+        );
+
+    }
+
+
+    // Preserve previously selected value
+    // when it is still available
+
+    if (
+
+        previousValue &&
+
+        [...select.options].some(
+
+            option =>
+
+                option.value === previousValue
+
+        )
+
+    ) {
+
+        select.value = previousValue;
+
+    }
+
+}
+
+
+// =====================================================
+// 09. COMMON FORM FIELD CREATOR
+// =====================================================
+
+export function field(
+
+    parent,
+
+    label,
+
+    tag = "input",
+
+    values,
+
+    placeholder
+
+) {
+
+    const wrapper = el(
+
+        parent,
+
+        "label",
+
+        label
+
+    );
+
+
+    const input = el(
+
+        wrapper,
+
+        tag
+
+    );
+
+
+    if (values) {
+
+        options(
+
+            input,
+
+            values,
+
+            placeholder
+
+        );
+
+    } else if (placeholder) {
+
+        input.placeholder = placeholder;
+
+    }
+
+
+    return input;
+
+}
+
+
+// =====================================================
+// 10. REMOVE DUPLICATES AND SORT
+// =====================================================
+
+export const unique = (list) =>
+
+    [...new Set(list)]
+
+        .sort(
+
+            (a, b) =>
+
+                a.localeCompare(
+
+                    b,
+
+                    undefined,
+
+                    {
+
+                        numeric: true
+
+                    }
+
+                )
+
+        );
+
+
+// =====================================================
+// 11. COMMON POPUP SYSTEM
+// =====================================================
+
+export function modal(
+
+    title,
+
+    onclose
+
+) {
+
+    const dialog = el(
+
+        document.body,
+
+        "dialog",
+
+        "",
+
+        "qb qbPaper"
+
+    );
+
+
+    dialog.setAttribute(
+
+        "aria-label",
+
+        title
+
+    );
+
+
+    // Match current student portal theme
+
+    const workspace = document
+
+        .getElementById("workspace");
+
+
+    if (
+
+        workspace &&
+
+        !workspace.hidden &&
+
+        workspace.dataset.spTheme
+
+    ) {
+
+        dialog.dataset.spTheme =
+
+            workspace.dataset.spTheme;
+
+    }
+
+
+    // Popup Header
+
+    const header = el(
+
+        dialog,
+
+        "div",
+
+        "",
+
+        "qbBar"
+
+    );
+
+
+    // Popup Title
+
+    el(
+
+        header,
+
+        "strong",
+
+        title
+
+    );
+
+
+    // Close Button
+
+    const closeButton = btn(
+
+        header,
+
+        "×",
+
+        () => dialog.close(),
+
+        "qbX"
+
+    );
+
+
+    closeButton.setAttribute(
+
+        "aria-label",
+
+        "Close"
+
+    );
+
+
+    closeButton.title = "Close";
+
+
+    // Remove popup when closed
+
+    dialog.onclose = () => {
+
+        dialog.remove();
+
+        onclose?.();
+
+    };
+
+
+    // Show Native Modal
+
+    dialog.showModal();
+
+
+    return dialog;
+
+}
+
+
+// =====================================================
+// 12. RICH TEXT ANSWER FORMATTING
+// =====================================================
+
+export function rich(
+
+    parent,
+
+    value
+
+) {
+
+    const lines = String(value || "")
+
+        .split(/\r?\n/);
+
+
+    for (const line of lines) {
+
+
+        // Check heading
+
+        const isHeading =
+
+            line.startsWith("## ");
+
+
+        const paragraph = el(
+
+            parent,
+
+            isHeading ? "h4" : "p"
+
+        );
+
+
+        // Remove heading marker
+
+        const content = line.replace(
+
+            /^## /,
+
+            ""
+
+        );
+
+
+        // Supported formatting
+
+        // **Bold**
+        // *Italic*
+        // __Underline__
+        // ==Highlight==
+
+
+        const parts = content.split(
+
+            /(\*\*[^*]+\*\*|==[^=]+==|__[^_]+__|\*[^*]+\*)/g
+
+        );
+
+
+        parts.forEach((part, index) => {
+
+
+            // Plain text
+
+            if (index % 2 === 0) {
+
+                paragraph.append(
+
+                    document.createTextNode(part)
+
+                );
+
+                return;
+
+            }
+
+
+            // Formatted text
+
+            const type = {
+
+                "**": "strong",
+
+                "==": "mark",
+
+                "__": "u"
+
+            }[part.slice(0, 2)] || "em";
+
+
+            const markerLength =
+
+                type === "em" ? 1 : 2;
+
+
+            el(
+
+                paragraph,
+
+                type,
+
+                part.slice(
+
+                    markerLength,
+
+                    -markerLength
+
+                )
+
+            );
+
+        });
+
+    }
+
+}
+
+
+// =====================================================
+// 13. DIAGRAM VIEWER
+// =====================================================
+
+function openDiagram(
+
+    picture,
+
+    image
+
+) {
+
+    const dialog = modal(
+
+        picture.name || "Diagram"
+
+    );
+
+
+    const viewer = el(
+
+        dialog,
+
+        "div",
+
+        "",
+
+        "qbZoom"
+
+    );
+
+
+    const enlargedImage =
+
+        image.cloneNode();
+
+
+    enlargedImage.loading = "eager";
+
+
+    enlargedImage.alt =
+
+        picture.name || "Study diagram";
+
+
+    viewer.append(enlargedImage);
+
+}
+
+
+// =====================================================
+// 14. LAZY DIAGRAM LOADING
+// =====================================================
+
+function loadDiagram(
+
+    parent,
+
+    diagramId,
+
+    load
+
+) {
+
+    const figure = el(
+
+        parent,
+
+        "figure"
+
+    );
+
+
+    const draw = async () => {
+
+        figure.replaceChildren();
+
+
+        const loading = el(
+
+            figure,
+
+            "p",
+
+            "Loading diagram…",
+
+            "qbHint"
+
+        );
+
+
+        try {
+
+            const picture = await load(
+
+                diagramId
+
+            );
+
+
+            // Stop if user closed the reader
+
+            if (!figure.isConnected) {
+
+                return;
+
+            }
+
+
+            // Validate supported image format
+
+            if (
+
+                !picture ||
+
+                typeof picture.src !== "string" ||
+
+                !/^data:image\/(png|webp|jpeg);base64,/.test(
+
+                    picture.src
+
+                )
+
+            ) {
+
+                throw new Error(
+
+                    "Invalid diagram."
+
+                );
+
+            }
+
+
+            loading.remove();
+
+
+            // Display Image
+
+            const image = el(
+
+                figure,
+
+                "img"
+
+            );
+
+
+            image.alt =
+
+                picture.name || "Study diagram";
+
+
+            image.loading = "lazy";
+
+            image.decoding = "async";
+
+
+            image.onerror = () => {
+
+                figure.replaceChildren();
+
+                btn(
+
+                    figure,
+
+                    "Retry diagram",
+
+                    draw
+
+                );
+
+            };
+
+
+            image.src = picture.src;
+
+
+            // Diagram title
+
+            el(
+
+                figure,
+
+                "figcaption",
+
+                picture.name || "Diagram"
+
+            );
+
+
+            // Enlarge button
+
+            btn(
+
+                figure,
+
+                "Enlarge diagram",
+
+                () => openDiagram(
+
+                    picture,
+
+                    image
+
+                )
+
+            );
+
+
+        } catch (error) {
+
+            if (!figure.isConnected) {
+
+                return;
+
+            }
+
+
+            figure.replaceChildren();
+
+
+            el(
+
+                figure,
+
+                "p",
+
+                "Unable to load diagram.",
+
+                "qbHint"
+
+            );
+
+
+            btn(
+
+                figure,
+
+                "Retry diagram",
+
+                draw
+
+            );
+
+        }
+
+    };
+
+
+    draw();
+
+}
+
+
+// =====================================================
+// 15. PDF STYLE QUESTION CARD
+// =====================================================
+
+export function question(
+
+    parent,
+
+    row,
+
+    index,
+
+    load,
+
+    opened = false
+
+) {
+
+
+    // Create question paper page
+
+    const page = el(
+
+        parent,
+
+        "article",
+
+        "",
+
+        "qbPage"
+
+    );
+
+
+    // Page Header
+
+    const header = el(
+
+        page,
+
+        "div",
+
+        "",
+
+        "qbRow"
+
+    );
+
+
+    // Question Number
+
+    el(
+
+        header,
+
+        "small",
+
+        "NOTESMATE   /   " +
+
+        String(index + 1).padStart(2, "0")
+
+    );
+
+
+    // Bookmark and other action buttons
+
+    const actions = el(
+
+        header,
+
+        "div",
+
+        "",
+
+        "qbActions"
+
+    );
+
+
+    // Subject, Unit and Topic
+
+    const academicDetails = [
+
+        row.subject,
+
+        row.unit,
+
+        row.topic
+
+    ]
+
+        .filter(Boolean)
+
+        .join(" · ");
+
+
+    if (academicDetails) {
+
+        el(
+
+            page,
+
+            "small",
+
+            academicDetails
+
+        );
+
+    }
+
+
+    // Marks and importance
+
+    const questionDetails = [
+
+        row.marks
+
+            ? row.marks + " Marks"
+
+            : "",
+
+        row.priority
+
+    ]
+
+        .filter(Boolean)
+
+        .join(" · ");
+
+
+    if (questionDetails) {
+
+        el(
+
+            page,
+
+            "p",
+
+            questionDetails,
+
+            "qbTag"
+
+        );
+
+    }
+
+
+    // Expandable question
+
+    const details = el(
+
+        page,
+
+        "details"
+
+    );
+
+
+    el(
+
+        details,
+
+        "summary",
+
+        row.question
+
+    );
+
+
+    // Question status messages
+
+    const msg = el(
+
+        page,
+
+        "p",
+
+        "",
+
+        "qbHint"
+
+    );
+
+
+    msg.setAttribute(
+
+        "role",
+
+        "status"
+
+    );
+
+
+    // =====================================================
+    // 16. QUESTION ONLY MODE
+    // =====================================================
+
+    if (!row.answer) {
+
+        const heading =
+
+            document.createElement("h3");
+
+
+        heading.textContent = row.question;
+
+
+        details.replaceWith(heading);
+
+
+        return {
+
+            actions,
+
+            msg,
+
+            page
+
+        };
+
+    }
+
+
+    // =====================================================
+    // 17. QUESTION WITH ANSWER MODE
+    // =====================================================
+
+    const answer = el(
+
+        details,
+
+        "div",
+
+        "",
+
+        "qbAnswer"
+
+    );
+
+
+    // Apply admin selected font
+
+    answer.style.fontFamily =
+
+        fonts.includes(row.font)
+
+            ? row.font
+
+            : "inherit";
+
+
+    // Display formatted solution
+
+    rich(
+
+        answer,
+
+        row.answer
+
+    );
+
+
+    // =====================================================
+    // 18. LOAD DIAGRAMS ONLY WHEN ANSWER OPENS
+    // =====================================================
+
+    let loaded = false;
+
+
+    details.ontoggle = () => {
+
+        if (
+
+            !details.open ||
+
+            loaded
+
+        ) {
+
+            return;
+
+        }
+
+
+        loaded = true;
+
+
+        const diagrams = Array.isArray(
+
+            row.diagrams
+
+        )
+
+            ? row.diagrams
+
+            : [];
+
+
+        for (const diagramId of diagrams) {
+
+            loadDiagram(
+
+                answer,
+
+                diagramId,
+
+                load
+
+            );
+
+        }
+
+    };
+
+
+    // Admin preview can open answers immediately
+
+    details.open = opened;
+
+
+    return {
+
+        actions,
+
+        msg,
+
+        page
+
+    };
+
+}
+
+
+// =====================================================
+// END OF NOTESMATE SHARED UI
+// =====================================================

@@ -163,8 +163,108 @@ const ICONS = Object.freeze({
 /* =========================================================
    03. ADMIN MODULE DEFINITIONS
 ========================================================= */
+// =====================================================
+// PHASE 5.0
+// NOTESMATE QUESTION BANK SIDEBAR
+// =====================================================
 
+const bankAnchor = document.querySelector(
+
+    '.nm-nav-link[data-admin-page="library"]'
+
+);
+
+
+if (
+
+    bankAnchor &&
+
+    !document.querySelector(
+
+        '.nm-nav-link[data-admin-page="bank"]'
+
+    )
+
+) {
+
+    bankAnchor.insertAdjacentHTML(
+
+        "afterend",
+
+        `
+
+      <!-- IMPORTANT QUESTIONS BANK -->
+
+      <button
+        type="button"
+        class="nm-nav-link"
+        data-admin-page="bank"
+      >
+
+        <span class="nm-nav-icon"></span>
+
+        <span>Important Questions</span>
+
+      </button>
+
+
+      <!-- STUDENT CONTENT REQUESTS -->
+
+      <button
+        type="button"
+        class="nm-nav-link"
+        data-admin-page="requests"
+      >
+
+        <span class="nm-nav-icon"></span>
+
+        <span>Content Requests</span>
+
+      </button>
+
+    `
+
+    );
+
+}
+
+
+// =====================================================
+// END OF QUESTION BANK SIDEBAR
+// =====================================================
 const PAGES = Object.freeze({
+    // ============================================
+    // IMPORTANT QUESTIONS BANK
+    // ============================================
+
+    bank: {
+
+        title: "Important Questions",
+
+        description:
+
+            "Create, manage and publish exam-oriented question banks with detailed solutions and diagrams.",
+
+        icon: "library"
+
+    },
+
+
+    // ============================================
+    // STUDENT CONTENT REQUESTS
+    // ============================================
+
+    requests: {
+
+        title: "Content Requests",
+
+        description:
+
+            "Review student requests, identify missing topics and manage new question requirements.",
+
+        icon: "notifications"
+
+    },
 
     dashboard: {
 
@@ -2620,3 +2720,300 @@ export {
    END — NOTESMATE ADMIN COMMAND CENTER
    PHASE 3.2.3 — NAVIGATION CONTROLLER
 ========================================================= */
+// =====================================================
+// PHASE 5.0
+// NOTESMATE QUESTION BANK MODULE INTEGRATION
+// =====================================================
+
+
+// =====================================================
+// 01. IMPORTANT QUESTIONS BANK
+// =====================================================
+
+registerAdminModule(
+
+    "bank",
+
+    async (ctx) => {
+
+        try {
+
+            const module = await import(
+
+                "./bank-admin.js?v=5"
+
+            );
+
+
+            // Stop if administrator changed section
+
+            if (!ctx.isCurrent()) {
+
+                return;
+
+            }
+
+
+            // Open Question Bank
+
+            return await module.mount(
+
+                "bank",
+
+                ctx
+
+            );
+
+        } catch (error) {
+
+            console.error(
+
+                "Question Bank failed to load:",
+
+                error
+
+            );
+
+
+            if (!ctx.isCurrent()) {
+
+                return;
+
+            }
+
+
+            ctx.container.replaceChildren();
+
+
+            const card = document.createElement(
+
+                "section"
+
+            );
+
+            card.className = "qb qbCard";
+
+
+            const title = document.createElement(
+
+                "h3"
+
+            );
+
+            title.textContent =
+
+                "Unable to open Question Bank";
+
+
+            const message = document.createElement(
+
+                "p"
+
+            );
+
+            message.textContent =
+
+                "Please check your internet connection and try again.";
+
+
+            const retry = document.createElement(
+
+                "button"
+
+            );
+
+            retry.type = "button";
+
+            retry.className = "primary";
+
+            retry.textContent = "Try again";
+
+
+            retry.onclick = () => {
+
+                navigateTo(
+
+                    "bank",
+
+                    {
+
+                        force: true,
+
+                        focus: true,
+
+                        scroll: true
+
+                    }
+
+                );
+
+            };
+
+
+            card.append(
+
+                title,
+
+                message,
+
+                retry
+
+            );
+
+
+            ctx.container.append(card);
+
+        }
+
+    }
+
+);
+
+
+// =====================================================
+// 02. STUDENT CONTENT REQUESTS
+// =====================================================
+
+registerAdminModule(
+
+    "requests",
+
+    async (ctx) => {
+
+        try {
+
+            const module = await import(
+
+                "./bank-admin.js?v=5"
+
+            );
+
+
+            // Stop if administrator changed section
+
+            if (!ctx.isCurrent()) {
+
+                return;
+
+            }
+
+
+            // Open Content Requests
+
+            return await module.mount(
+
+                "requests",
+
+                ctx
+
+            );
+
+        } catch (error) {
+
+            console.error(
+
+                "Content Requests failed to load:",
+
+                error
+
+            );
+
+
+            if (!ctx.isCurrent()) {
+
+                return;
+
+            }
+
+
+            ctx.container.replaceChildren();
+
+
+            const card = document.createElement(
+
+                "section"
+
+            );
+
+            card.className = "qb qbCard";
+
+
+            const title = document.createElement(
+
+                "h3"
+
+            );
+
+            title.textContent =
+
+                "Unable to open Content Requests";
+
+
+            const message = document.createElement(
+
+                "p"
+
+            );
+
+            message.textContent =
+
+                "Please check your internet connection and try again.";
+
+
+            const retry = document.createElement(
+
+                "button"
+
+            );
+
+            retry.type = "button";
+
+            retry.className = "primary";
+
+            retry.textContent = "Try again";
+
+
+            retry.onclick = () => {
+
+                navigateTo(
+
+                    "requests",
+
+                    {
+
+                        force: true,
+
+                        focus: true,
+
+                        scroll: true
+
+                    }
+
+                );
+
+            };
+
+
+            card.append(
+
+                title,
+
+                message,
+
+                retry
+
+            );
+
+
+            ctx.container.append(card);
+
+        }
+
+    }
+
+);
+
+
+// =====================================================
+// END OF NOTESMATE QUESTION BANK INTEGRATION
+// =====================================================

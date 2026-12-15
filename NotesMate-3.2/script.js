@@ -1724,25 +1724,271 @@ function render() {
 /* =====================================================
    LP4.11.1 — RESET LANDING PAGE ON REFRESH
 ===================================================== */
+// =====================================================
+// PHASE 5.0
+// NOTESMATE SMART NAVIGATION SYSTEM
+// =====================================================
+
+
+// =====================================================
+// 01. LANDING PAGE REFRESH DETECTION
+// =====================================================
 
 let resetLandingOnRefresh =
 
-  performance.getEntriesByType("navigation")[0]?.type
-  === "reload";
+  performance.getEntriesByType(
+
+    "navigation"
+
+  )[0]?.type === "reload";
+
+
+// =====================================================
+// 02. SUPPORTED QUESTION BANK PAGES
+// =====================================================
+
+const NM_BANK_PAGES = [
+
+  "predictor",
+
+  "paper",
+
+  "bookmarks"
+
+];
+
+
+// =====================================================
+// 03. VALIDATE WORKSPACE PAGE
+// =====================================================
+
+function nmValidPage(page) {
+
+  if (page === "all") {
+
+    return true;
+
+  }
+
+  if (NM_BANK_PAGES.includes(page)) {
+
+    return true;
+
+  }
+
+  return sections.some(
+
+    ([id]) =>
+
+      id === page &&
+
+      id !== "services"
+
+  );
+
+}
+
+
+// =====================================================
+// 04. CREATE WORKSPACE URL
+// =====================================================
+
+function nmPageHash(page) {
+
+  if (page === "all") {
+
+    return "#dashboard";
+
+  }
+
+  return "#dashboard/" + page;
+
+}
+
+
+// =====================================================
+// 05. READ CURRENT PAGE FROM URL
+// =====================================================
+
+function nmReadPage() {
+
+  const matched = location.hash.match(
+
+    /^#dashboard(?:\/([a-z0-9-]+))?$/
+
+  );
+
+  const page = matched?.[1] || "all";
+
+  return nmValidPage(page)
+
+    ? page
+
+    : "all";
+
+}
+
+
+// =====================================================
+// 06. OPEN NEW PAGE WITH HISTORY
+// =====================================================
+
+function nmVisit(page) {
+
+  if (
+
+    !authReady ||
+
+    !readySession()
+
+  ) {
+
+    return;
+
+  }
+
+
+  if (!nmValidPage(page)) {
+
+    return;
+
+  }
+
+
+  const hash = nmPageHash(page);
+
+
+  // Avoid duplicate history entries
+
+  if (location.hash !== hash) {
+
+    history.pushState(
+
+      {
+
+        nmFrom: location.hash,
+
+        nmPage: page
+
+      },
+
+      "",
+
+      hash
+
+    );
+
+  }
+
+
+  route();
+
+}
+
+
+// =====================================================
+// 07. QUESTION BANK NAVIGATION LISTENER
+// =====================================================
+
+window.addEventListener(
+
+  "nm:visit",
+
+  event => {
+
+    const page = event.detail;
+
+
+    if (
+
+      [
+
+        "all",
+
+        "predictor",
+
+        "paper",
+
+        "bookmarks"
+
+      ].includes(page)
+
+    ) {
+
+      nmVisit(page);
+
+    }
+
+  }
+
+);
+
+
+// =====================================================
+// 08. SCROLL TO TOP
+// =====================================================
+
+function nmScrollToTop() {
+
+  window.scrollTo({
+
+    top: 0,
+
+    left: 0,
+
+    behavior: "instant"
+
+  });
+
+
+  const workspace = $("#workspace");
+
+
+  if (workspace) {
+
+    workspace.scrollTop = 0;
+
+  }
+
+
+  const content = $("#dashContent");
+
+
+  if (content) {
+
+    content.scrollTop = 0;
+
+  }
+
+}
+
+
+// =====================================================
+// 09. MAIN ROUTING CONTROLLER
+// =====================================================
 
 function route() {
+
+  // Wait until Firebase authentication is ready
 
   if (!authReady) return;
 
 
   const isLoggedIn = Boolean(
+
     readySession()
+
   );
-  /* Reset landing page on browser refresh */
+
+
+  // =====================================================
+  // 10. LANDING PAGE REFRESH RESET
+  // =====================================================
 
   if (resetLandingOnRefresh) {
 
     resetLandingOnRefresh = false;
+
 
     if (!isLoggedIn) {
 
@@ -1752,14 +1998,19 @@ function route() {
 
         "",
 
-        location.pathname + location.search
+        location.pathname +
+
+        location.search
 
       );
 
-      const previousRestoration =
-        history.scrollRestoration;
 
-      history.scrollRestoration = "manual";
+      if ("scrollRestoration" in history) {
+
+        history.scrollRestoration = "manual";
+
+      }
+
 
       requestAnimationFrame(() => {
 
@@ -1773,9 +2024,6 @@ function route() {
 
         });
 
-        history.scrollRestoration =
-          previousRestoration;
-
       });
 
     }
@@ -1783,49 +2031,164 @@ function route() {
   }
 
 
-  $('#landing').hidden = isLoggedIn;
+  // =====================================================
+  // 11. CONTROL LANDING AND WORKSPACE VISIBILITY
+  // =====================================================
 
-  $('#workspace').hidden = !isLoggedIn;
+  $("#landing").hidden = isLoggedIn;
 
-  $('.nm-header nav').hidden = isLoggedIn;
 
-  $('#workspaceHeader').hidden = !isLoggedIn;
+  $("#workspace").hidden = !isLoggedIn;
+
+
+  $(".nm-header nav").hidden = isLoggedIn;
+
+
+  $("#workspaceHeader").hidden = !isLoggedIn;
+
+
+  // =====================================================
+  // 12. CLEAR PRIVATE CONTENT AFTER LOGOUT
+  // =====================================================
+
   if (!isLoggedIn) {
 
     clearStudentPortal();
 
+
+    window.dispatchEvent(
+
+      new CustomEvent(
+
+        "nm:route",
+
+        {
+
+          detail: "logout"
+
+        }
+
+      )
+
+    );
+
   }
 
 
+  // =====================================================
+  // 13. LOGGED-IN STUDENT ROUTING
+  // =====================================================
+
   if (isLoggedIn) {
 
-    history.replaceState(
-      null,
-      '',
-      '#dashboard'
-    );
+    const page = nmReadPage();
+
+
+    // Predictor and bookmarks use overview container
+
+    current = NM_BANK_PAGES.includes(page)
+
+      ? "all"
+
+      : page;
+
+
+    const hash = nmPageHash(page);
+
+
+    // Preserve valid workspace URL
+
+    if (location.hash !== hash) {
+
+      history.replaceState(
+
+        {
+
+          nmPage: page
+
+        },
+
+        "",
+
+        hash
+
+      );
+
+    }
+
+
+    // Render existing student portal
 
     render();
 
-    window.scrollTo(0, 0);
+
+    // Reset page position
+
+    nmScrollToTop();
+
+
+    // Notify predictor and bookmarks system
+
+    window.dispatchEvent(
+
+      new CustomEvent(
+
+        "nm:route",
+
+        {
+
+          detail: page
+
+        }
+
+      )
+
+    );
+
 
     return;
 
   }
 
 
-  if (location.hash === '#dashboard') {
+  // =====================================================
+  // 14. PROTECT PRIVATE WORKSPACE ROUTES
+  // =====================================================
+
+  if (
+
+    /^#dashboard(?:\/|$)/.test(
+
+      location.hash
+
+    )
+
+  ) {
 
     history.replaceState(
+
       null,
-      '',
-      '#home'
+
+      "",
+
+      "#home"
+
     );
 
   }
 
 
-  if (firebaseUser && !validProfile(profile)) {
+  // =====================================================
+  // 15. INCOMPLETE STUDENT PROFILE
+  // =====================================================
+
+  if (
+
+    firebaseUser &&
+
+    !validProfile(profile)
+
+  ) {
 
     if (!modal.open) {
 
@@ -1837,6 +2200,10 @@ function route() {
 
   }
 
+
+  // =====================================================
+  // 16. LANDING PAGE SECTION NAVIGATION
+  // =====================================================
 
   requestAnimationFrame(() => {
 
@@ -1851,7 +2218,7 @@ function route() {
 
       target.scrollIntoView({
 
-        block: 'start'
+        block: "start"
 
       });
 
@@ -1862,75 +2229,121 @@ function route() {
 }
 
 
-/* =========================================
-   NAVIGATION EVENT MANAGEMENT
-========================================= */
+// =====================================================
+// 17. MOBILE BACK AND BROWSER FORWARD
+// =====================================================
 
 window.addEventListener(
-  'hashchange',
+
+  "hashchange",
+
   route
+
 );
 
 
-document.addEventListener('click', e => {
+// =====================================================
+// 18. LOGIN AND SIDEBAR NAVIGATION
+// =====================================================
 
-  const b = e.target.closest('[data-login]');
+document.addEventListener(
 
-  if (b) {
+  "click",
 
-    login();
-
-  }
-
-
-  const c = e.target.closest('[data-section]');
-
-  if (!c) return;
+  event => {
 
 
-  const key = c.dataset.section;
+    // LOGIN BUTTON
 
+    const loginButton = event.target.closest(
 
-  if (
+      "[data-login]"
 
-    key !== 'all' &&
-
-    !sections.some(s => s[0] === key)
-
-  ) return;
-
-
-  if (!readySession()) {
-
-    login();
-
-    return;
-
-  }
-
-
-  if (key === 'services') {
-
-    history.replaceState(
-      null,
-      '',
-      '#dashboard'
     );
 
-    location.href = 'services.html';
 
-    return;
+    if (loginButton) {
+
+      login();
+
+    }
+
+
+    // SIDEBAR SECTION BUTTON
+
+    const sectionButton = event.target.closest(
+
+      "[data-section]"
+
+    );
+
+
+    if (!sectionButton) return;
+
+
+    const key = sectionButton.dataset.section;
+
+
+    // Validate existing academic sections
+
+    if (
+
+      key !== "all" &&
+
+      !sections.some(
+
+        section => section[0] === key
+
+      )
+
+    ) {
+
+      return;
+
+    }
+
+
+    // Require authenticated student session
+
+    if (!readySession()) {
+
+      login();
+
+      return;
+
+    }
+
+
+    // =====================================================
+    // 19. SERVICES PAGE
+    // =====================================================
+
+    if (key === "services") {
+
+      location.href = "services.html";
+
+      return;
+
+    }
+
+
+    // =====================================================
+    // 20. OPEN SELECTED STUDENT SECTION
+    // =====================================================
+
+    event.preventDefault();
+
+
+    nmVisit(key);
 
   }
 
-
-  current = key;
-
-  route();
-
-});
+);
 
 
+// =====================================================
+// END OF NOTESMATE SMART NAVIGATION
+// =====================================================
 $('#profileBtn').onclick = onboard;
 
 

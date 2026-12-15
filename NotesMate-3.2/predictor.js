@@ -1,465 +1,2894 @@
-// NotesMate Predictor • production portal • same Firebase app and App Check
-import { auth, appCheck, onAuthStateChanged } from "./firebase-config.js";
-import { getToken } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js";
+// =====================================================
+// NOTESMATE AI QUESTIONS PREDICTOR
+// STUDENT QUESTION BANK SYSTEM
+// =====================================================
 
-const endpoint = "https://notesmate-ai-backend.onrender.com/importantQuestions";
-const byId = (name) => document.getElementById(name);
-const link = document.createElement("link");
-link.rel = "stylesheet";
-link.href = new URL("./predictor.css?v=4", import.meta.url);
-document.head.append(link);
-const ribbon =
-  '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/></svg>';
-const nav = byId("sideLinks");
-function install() {
-  if (!nav || byId("npLibrary")) return;
-  const first = nav.querySelector('[data-section="all"]');
-  if (!first) return;
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.id = "npLibrary";
-  btn.className = "sp-nav-button";
-  btn.innerHTML =
-    '<span class="sp-nav-icon">' + ribbon + "</span><span>Bookmarks</span>";
-  first.after(btn);
-}
-if (nav) new MutationObserver(install).observe(nav, { childList: true });
-install();
-let session,
-  view,
-  sequence = 0;
-function valid(s) {
-  return s && session === s && auth.currentUser?.uid === s.user.uid;
-}
-function active(v) {
-  return view === v && v.root.isConnected && valid(v.s);
-}
-function element(tag, parent, text, cls) {
-  const n = document.createElement(tag);
-  if (text != null) n.textContent = text;
-  if (cls) n.className = cls;
-  parent.append(n);
-  return n;
-}
-function button(parent, label, handler, cls = "secondary") {
-  const b = element("button", parent, label, cls);
-  b.type = "button";
-  b.onclick = handler;
-  return b;
-}
-async function request(s, data) {
-  if (!valid(s)) throw Error("Sign in again.");
-  let token, proof;
-  try {
-    [token, proof] = await Promise.all([
-      s.user.getIdToken(),
-      getToken(appCheck),
-    ]);
-  } catch {
-    throw Error(
-      "Session verification failed. Refresh NotesMate and sign in again.",
-    );
-  }
-  if (!proof?.token || !valid(s))
-    throw Error("Session changed. Reopen Predictor.");
-  let res;
-  try {
-    res = await fetch(endpoint, {
-      method: "POST",
-      redirect: "error",
-      cache: "no-store",
-      signal: AbortSignal.timeout(115000),
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token,
-        "X-Firebase-AppCheck": proof.token,
-      },
-      body: JSON.stringify({ data }),
-    });
-  } catch {
-    throw Error(
-      "No response from the server. Check your connection and refresh the daily balance.",
-    );
-  }
-  const json = await res.json().catch(() => null);
-  if (!valid(s)) throw Error("Session changed.");
-  if (!res.ok || !json?.result) {
-    if (json?.error?.details?.limit) apply(s, json.error.details);
-    throw Error(
-      json?.error?.message ||
-      "Please retry. Server returned " + res.status + ".",
-    );
-  }
-  return json.result;
-}
-function apply(s, u) {
-  if (!valid(s) || !u?.limit) return;
-  s.usage = u;
-  s.checkedAt = Date.now();
-  s.until = Date.now() + 1000 * (u.wait || 0);
-  if (view?.s === s) paint(view);
-}
-async function refresh(s) {
-  if (!valid(s) || s.busy) return;
-  const key = ++s.version;
-  try {
-    const res = await request(s, { action: "usage" });
-    if (valid(s) && key === s.version) {
-      s.warning = "";
-      apply(s, res.usage);
-    }
-  } catch (e) {
-    if (!valid(s) || key !== s.version) return;
-    s.warning = e.message;
-    if (view?.s === s) paint(view);
-  }
-}
-onAuthStateChanged(auth, (user) => {
-  if (user && session?.user.uid === user.uid) return;
-  close();
-  session = user
-    ? { user, version: 0, busy: false, warning: "", saved: new Set(), until: 0 }
-    : null;
-  if (session) refresh(session);
-});
-function close() {
-  sequence++;
-  if (!view) return;
-  clearInterval(view.clock);
-  view.watch?.disconnect();
-  view.root.remove();
-  byId("workspace")?.classList.remove("npOpen", "npLibraryOpen");
-  byId("npLibrary")?.removeAttribute("aria-current");
-  view = null;
-}
-function paint(v) {
-  if (!active(v) || v.library) return;
-  const { s, q } = v,
-    u = s.usage;
-  const seconds = Math.max(0, Math.ceil((s.until - Date.now()) / 1000));
-  const locked = u?.answersAllowed === false;
-  const ans = q('[value="answer"]');
-  ans.disabled = locked;
-  if (locked) q('[value="question"]').checked = true;
-  q(".answerLabel").textContent = locked
-    ? "🔒 Answer · Premium"
-    : "Question with answer";
-  q(".quota").hidden = !u;
-  if (u)
-    q(".quota").textContent =
-      u.plan[0].toUpperCase() +
-      u.plan.slice(1) +
-      " · " +
-      u.remaining +
-      "/" +
-      u.limit +
-      " left today";
-  q(".error").textContent = s.warning;
-  q(".refresh").hidden = !s.warning && u?.remaining !== 0;
-  const go = q(".generate");
-  go.disabled = s.busy || seconds > 0 || u?.remaining === 0;
-  go.textContent = s.busy
-    ? "Preparing your question…"
-    : u?.remaining === 0
-      ? "Daily limit reached"
-      : seconds
-        ? "Next question in " + seconds + "s"
-        : "Generate question";
-  q("fieldset").disabled = s.busy;
-}
-function card(v, parent, item, saved) {
-  const s = v.s;
-  const article = element("article", parent, null, "sheet result");
-  const row = element("div", article, null, "row");
-  element("span", row, item.marks + " MARKS", "eyebrow");
-  const action = button(
-    row,
-    "",
-    async () => {
-      if (action.disabled || !active(v)) return;
-      action.disabled = true;
-      msg.textContent = "";
-      try {
-        await request(
-          s,
-          saved
-            ? { action: "remove", id: item.id }
-            : { action: "save", id: item.id, item },
-        );
-        saved = !saved;
-        if (saved) s.saved.add(item.id);
-        else s.saved.delete(item.id);
-        if (!active(v)) return;
-        if (v.library && !saved) {
-          article.remove();
-          if (!parent.childElementCount)
-            v.q(".libraryStatus").textContent = "No bookmarks on this page.";
-        } else {
-          label();
-          msg.textContent = saved ? "Saved to Bookmarks." : "Bookmark removed.";
-        }
-      } catch (e) {
-        msg.textContent = e.message;
-      } finally {
-        action.disabled = false;
+
+// =====================================================
+// 01. IMPORTS
+// =====================================================
+
+import {
+
+  auth,
+  appCheck,
+  onAuthStateChanged
+
+} from "./firebase-config.js";
+
+import {
+
+  api,
+  el,
+  btn,
+  field,
+  options,
+  unique,
+  question,
+  modal
+
+} from "./bank-ui.js?v=5";
+
+
+// =====================================================
+// 02. WORKSPACE ELEMENTS
+// =====================================================
+
+const $ = id => document.getElementById(id);
+
+const workspace = $("workspace");
+
+const hero = $("spOverviewHero");
+
+const navigation = $("sideLinks");
+
+
+let activeSession = null;
+
+let root = null;
+
+let activeDialog = null;
+
+let epoch = 0;
+
+
+// =====================================================
+// 03. NAVIGATION SYSTEM
+// =====================================================
+
+function visit(page) {
+
+  window.dispatchEvent(
+
+    new CustomEvent(
+
+      "nm:visit",
+
+      {
+
+        detail: page
+
       }
-    },
-    "secondary save",
+
+    )
+
   );
-  function label() {
-    action.innerHTML =
-      ribbon + (saved ? (v.library ? "Remove" : "Saved") : "Bookmark");
-    action.setAttribute("aria-pressed", String(saved));
-  }
-  label();
-  const msg = element("p", article, "", "hint");
-  msg.role = "status";
-  element(
-    "p",
-    article,
-    [item.subject, item.unit, item.topic].join(" · "),
-    "hint",
+
+}
+
+
+function currentRoute() {
+
+  return location.hash.split("/")[1] || "all";
+
+}
+
+
+function uuid() {
+
+  return crypto.randomUUID()
+
+    .replaceAll("-", "");
+
+}
+
+
+// =====================================================
+// 04. BOOKMARK SIDEBAR BUTTON
+// =====================================================
+
+function installBookmarks() {
+
+  if (!navigation) return;
+
+  const first = navigation.querySelector(
+
+    '[data-section="all"]'
+
   );
-  element("h3", article, item.question);
-  if (!item.points) return;
-  const details = element("details", article);
-  details.open = !v.library;
-  element("summary", details, "Model answer");
-  const list = element("ol", details);
-  for (const lines of item.points) {
-    const li = element("li", list);
-    for (const line of lines) element("span", li, line);
-  }
-  if (item.marks !== "2") {
-    const block = element("div", details, null, "diagram");
-    element("strong", block, "Diagram guide");
-    if (!item.diagrams?.length)
-      element("p", block, "No essential diagram for this question.");
-    for (const d of item.diagrams || []) {
-      element("h4", block, d.priority + " · " + d.name);
-      element("p", block, "Label: " + d.labels);
-    }
-  }
-  const copy = button(details, "Copy answer", async () => {
-    try {
-      const lines = item.points
-        .map((p, i) => i + 1 + ". " + p.join("\n"))
-        .join("\n\n");
-      const diagrams = (item.diagrams || [])
-        .map((d) => d.priority + ": " + d.name + " — " + d.labels)
-        .join("\n");
-      await navigator.clipboard.writeText(
-        [item.question, lines, diagrams].filter(Boolean).join("\n\n"),
-      );
-      copy.textContent = "Copied ✓";
-    } catch {
-      copy.textContent = "Select the text to copy";
-    }
-  });
-}
-function showResult(v, scroll = false) {
-  const out = v.q(".output");
-  out.replaceChildren();
-  const item = v.s.last;
-  if (!item) return;
-  card(v, out, item, v.s.saved.has(item.id));
-  if (scroll) out.scrollIntoView({ block: "start" });
-}
-function predictor(v) {
-  const { s, q, root } = v;
-  root.insertAdjacentHTML(
-    "beforeend",
-    `
-    <div class="sheet">
-      <div class="row"><span class="eyebrow">✦ NOTESMATE AI</span><span class="quota" hidden></span></div>
-      <h2>AI Questions Predictor</h2>
-      <p class="hint">One exam practice question per generation. All three fields are required.</p>
-      <form><fieldset>
-        <div class="inputs">
-          <label>Subject<input name="subject" maxlength="180" placeholder="Cell Biology" required></label>
-          <label>Unit<input name="unit" maxlength="200" placeholder="Unit 2" required></label>
-        </div>
-        <label>Topic<input name="topic" maxlength="120" placeholder="Mitochondria" required></label>
-        <div role="radiogroup" aria-label="Marks"><b>Marks</b>
-          <div class="choices marks">
-            ${[2, 5, 10].map((n) => '<label><input type="radio" name="marks" value="' + n + '" ' + (n === 5 ? "checked" : "") + "><span>" + n + "</span></label>").join("")}
-          </div>
-        </div>
-        <div role="radiogroup" aria-label="Format"><b>Generate</b>
-          <div class="choices">
-            <label><input type="radio" name="mode" value="question" checked><span>Question only</span></label>
-            <label><input type="radio" name="mode" value="answer"><span class="answerLabel">Question with answer</span></label>
-          </div>
-        </div>
-        <button class="generate" type="submit">Generate question</button>
-      </fieldset></form>
-      <p class="error" role="alert"></p>
-      <button class="secondary refresh" type="button" hidden>Refresh daily balance</button>
-      <p class="hint">Resets at 5:30 AM IST · AI suggestions may contain errors. Check your syllabus.</p>
-    </div>
-    <section class="output" aria-live="polite"></section>`,
-  );
-  const form = q("form");
-  if (s.draft)
-    for (const [k, val] of Object.entries(s.draft))
-      form.elements.namedItem(k).value = val;
-  form.oninput = () => {
-    if (!s.busy) s.draft = Object.fromEntries(new FormData(form));
-  };
-  q(".refresh").onclick = () => refresh(s);
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    if (!active(v) || s.busy || q(".generate").disabled) return;
-    const data = Object.fromEntries(new FormData(form));
-    for (const k of ["subject", "unit", "topic"]) {
-      data[k] = data[k].trim();
-      if (!data[k]) {
-        s.warning = "Please enter " + k + ".";
-        paint(v);
-        form.elements.namedItem(k).focus();
-        return;
-      }
-    }
-    s.draft = data;
-    s.version++;
-    s.busy = true;
-    s.warning = "";
-    paint(v);
-    try {
-      const result = await request(s, { action: "generate", ...data });
-      if (!result.item?.question)
-        throw Error("Update the Render backend and retry.");
-      s.last = result.item;
-      apply(s, result.usage);
-      if (view?.s === s && !view.library) showResult(view, true);
-    } catch (e) {
-      s.warning = e.message;
-    } finally {
-      s.busy = false;
-      if (view?.s === s) paint(view);
-    }
-  };
-  paint(v);
-  showResult(v);
-  if (s.warning || (s.usage && Date.now() - s.checkedAt > 60000)) refresh(s);
-  let previous = -1;
-  v.clock = setInterval(() => {
-    const left = Math.max(0, Math.ceil((s.until - Date.now()) / 1000));
-    if (previous !== left) {
-      previous = left;
-      paint(v);
-    }
-    if (s.usage && Date.now() >= s.usage.resetAt && !s.busy) {
-      s.usage = null;
-      paint(v);
-      refresh(s);
-    }
-  }, 1000);
-}
-async function library(v) {
-  const { s, root } = v;
-  element("div", root, "NOTESMATE AI", "eyebrow");
-  element("h2", root, "Bookmarks");
-  const note = element("p", root, "", "hint libraryStatus");
-  note.role = "status";
-  const list = element("section", root, null, "output");
-  let after = "";
-  const more = button(root, "Load more", load);
-  async function load() {
-    more.disabled = true;
-    more.textContent = "Opening bookmarks…";
-    try {
-      const res = await request(s, { action: "list", after });
-      if (!active(v)) return;
-      for (const item of res.items) {
-        after = item.id;
-        s.saved.add(item.id);
-        card(v, list, item, true);
-      }
-      note.textContent = list.childElementCount
-        ? ""
-        : "Tap Bookmark on a generated question to save it here.";
-      more.hidden = !res.more;
-      more.textContent = "Load more";
-    } catch (e) {
-      note.textContent = e.message;
-      more.textContent = "Retry";
-    } finally {
-      more.disabled = false;
-    }
-  }
-  await load();
-}
-async function open(libraryMode) {
-  close();
-  const key = sequence;
-  if (libraryMode) {
-    if (byId("workspace")?.classList.contains("sp-sidebar-open"))
-      byId("spCloseMenu")?.click();
-    nav?.querySelector('[data-section="all"]')?.click();
-  }
-  await auth.authStateReady();
-  if (key !== sequence) return;
-  if (!valid(session)) {
-    window.alert("Please sign in again.");
-    return;
-  }
-  const hero = byId("spOverviewHero"),
-    ws = byId("workspace");
-  if (!hero || hero.hidden || ws?.hidden || !ws) return;
-  const root = document.createElement("section");
-  root.id = "nmPredict";
-  root.setAttribute(
-    "aria-label",
-    libraryMode ? "Bookmarks" : "Question predictor",
-  );
-  hero.append(root);
-  ws.classList.add("npOpen");
-  if (libraryMode) {
-    ws.classList.add("npLibraryOpen");
-    byId("npLibrary")?.setAttribute("aria-current", "page");
-  }
-  const v = (view = {
-    root,
-    s: session,
-    library: libraryMode,
-    q: (sel) => root.querySelector(sel),
-  });
-  const top = element("div", root, null, "row tools");
-  const back = button(top, "← NotesMate AI", () => {
-    close();
-    nav?.querySelector('[data-section="all"]')?.focus();
-  });
-  button(top, libraryMode ? "Predictor" : "Bookmarks", () =>
-    open(!libraryMode),
-  );
-  v.watch = new MutationObserver(() => {
-    if (hero.hidden || ws.hidden || !root.isConnected) close();
-  });
-  for (const el of [ws, hero])
-    v.watch.observe(el, { childList: true, attributeFilter: ["hidden"] });
-  if (libraryMode) library(v);
-  else predictor(v);
-  back.focus({ preventScroll: true });
-  root.scrollIntoView({ block: "start" });
-}
-document.addEventListener(
-  "click",
-  (e) => {
-    if (e.target.closest("#openAIPredictor,#npLibrary")) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      open(!!e.target.closest("#npLibrary"));
-    } else if (view && e.target.closest("[data-section]")) close();
-  },
-  true,
-);
-document.addEventListener("keydown", (e) => {
+
   if (
-    e.key === "Escape" &&
-    view &&
-    !document.querySelector("dialog[open]") &&
-    !byId("workspace").classList.contains("sp-sidebar-open")
-  )
-    close();
-});
+
+    !first ||
+
+    $("npLibrary")
+
+  ) {
+
+    return;
+
+  }
+
+  const button = btn(
+
+    navigation,
+
+    "",
+
+    () => visit("bookmarks"),
+
+    "sp-nav-button"
+
+  );
+
+  button.id = "npLibrary";
+
+  button.setAttribute(
+
+    "aria-label",
+
+    "Bookmarks"
+
+  );
+
+  button.innerHTML = `
+
+    <span class="sp-nav-icon">
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+
+        <path
+          d="M6 4h12v17l-6-4-6 4Z"
+        />
+
+      </svg>
+
+    </span>
+
+    <span>Bookmarks</span>
+
+  `;
+
+  first.after(button);
+
+}
+
+
+if (navigation) {
+
+  const navigationObserver =
+
+    new MutationObserver(
+
+      installBookmarks
+
+    );
+
+  navigationObserver.observe(
+
+    navigation,
+
+    {
+
+      childList: true
+
+    }
+
+  );
+
+  installBookmarks();
+
+}
+
+
+// =====================================================
+// 05. OPEN QUESTIONS PREDICTOR
+// =====================================================
+
+document.addEventListener(
+
+  "click",
+
+  event => {
+
+    const opener = event.target.closest(
+
+      "#openAIPredictor"
+
+    );
+
+    if (!opener) return;
+
+    event.preventDefault();
+
+    event.stopImmediatePropagation();
+
+    visit("predictor");
+
+  },
+
+  true
+
+);
+
+
+// =====================================================
+// 06. CLEANUP PREVIOUS SCREEN
+// =====================================================
+
+function closeScreen() {
+
+  epoch++;
+
+  if (activeDialog) {
+
+    activeDialog.onclose = null;
+
+    activeDialog.close();
+
+    activeDialog.remove();
+
+    activeDialog = null;
+
+  }
+
+
+  document
+
+    .querySelectorAll(".qbZoom")
+
+    .forEach(element => {
+
+      element.closest("dialog")?.close();
+
+    });
+
+
+  root?.remove();
+
+  root = null;
+
+
+  workspace?.classList.remove(
+
+    "qbOpen",
+
+    "qbLibrary"
+
+  );
+
+
+  $("npLibrary")?.removeAttribute(
+
+    "aria-current"
+
+  );
+
+}
+
+
+// =====================================================
+// 07. ACCOUNT BASED SESSION
+// =====================================================
+
+function getSession() {
+
+  if (!auth.currentUser) return null;
+
+  if (
+
+    activeSession?.user === auth.currentUser
+
+  ) {
+
+    return activeSession;
+
+  }
+
+  const user = auth.currentUser;
+
+  const session = {
+
+    user,
+
+    request: api({
+
+      auth,
+
+      appCheck
+
+    }),
+
+    key: "qb5:" + user.uid,
+
+    busy: false,
+
+    catalog: null,
+
+    draft: null,
+
+    last: null,
+
+    pending: null,
+
+    filter: null,
+
+    focusRequest: false
+
+  };
+
+
+  activeSession = session;
+
+
+  try {
+
+    session.draft = JSON.parse(
+
+      sessionStorage.getItem(
+
+        session.key
+
+      ) || "null"
+
+    );
+
+  } catch {
+
+    session.draft = null;
+
+  }
+
+
+  return session;
+
+}
+
+
+// =====================================================
+// 08. REMEMBER CURRENT QUESTION SET
+// =====================================================
+
+function remember(session, draft) {
+
+  session.draft = draft;
+
+  try {
+
+    sessionStorage.setItem(
+
+      session.key,
+
+      JSON.stringify(draft)
+
+    );
+
+  } catch {
+
+    // Continue without browser storage
+
+  }
+
+}
+
+
+// =====================================================
+// 09. BACKGROUND CONNECTION AFTER LOGIN
+// =====================================================
+
+onAuthStateChanged(
+
+  auth,
+
+  user => {
+
+    if (!user) {
+
+      closeScreen();
+
+      if (activeSession) {
+
+        try {
+
+          sessionStorage.removeItem(
+
+            activeSession.key
+
+          );
+
+        } catch {
+
+          // Browser storage unavailable
+
+        }
+
+      }
+
+      activeSession = null;
+
+      return;
+
+    }
+
+
+    const session = getSession();
+
+    if (!session) return;
+
+
+    if (!session.catalog) {
+
+      session.catalog = session
+
+        .request("catalog")
+
+        .catch(() => null);
+
+    }
+
+  }
+
+);
+
+
+// =====================================================
+// 10. ROUTE LISTENER
+// =====================================================
+
+window.addEventListener(
+
+  "nm:route",
+
+  event => {
+
+    render(event.detail);
+
+  }
+
+);
+
+
+if (workspace && !workspace.hidden) {
+
+  render(currentRoute());
+
+}
+
+
+// =====================================================
+// 11. MAIN PREDICTOR SCREEN
+// =====================================================
+
+function render(page) {
+
+  closeScreen();
+
+  if (!workspace || !hero) return;
+
+  if (
+
+    ![
+
+      "predictor",
+
+      "bookmarks",
+
+      "paper"
+
+    ].includes(page)
+
+  ) {
+
+    return;
+
+  }
+
+
+  const session = getSession();
+
+  if (!session) return;
+
+
+  const revision = epoch;
+
+
+  function live() {
+
+    return (
+
+      revision === epoch &&
+
+      session === activeSession &&
+
+      session.user === auth.currentUser
+
+    );
+
+  }
+
+
+  root = el(
+
+    hero,
+
+    "section",
+
+    "",
+
+    "qb"
+
+  );
+
+  root.id = "qbStudent";
+
+
+  workspace.classList.add(
+
+    "qbOpen"
+
+  );
+
+
+  // =====================================================
+  // 12. TOP NAVIGATION BAR
+  // =====================================================
+
+  const bar = el(
+
+    root,
+
+    "div",
+
+    "",
+
+    "qbRow"
+
+  );
+
+
+  btn(
+
+    bar,
+
+    "← NotesMate AI",
+
+    () => visit("all")
+
+  );
+
+
+  const saved = page === "bookmarks";
+
+
+  if (saved) {
+
+    workspace.classList.add(
+
+      "qbLibrary"
+
+    );
+
+    $("npLibrary")?.setAttribute(
+
+      "aria-current",
+
+      "page"
+
+    );
+
+  }
+
+
+  btn(
+
+    bar,
+
+    saved
+
+      ? "Questions Predictor"
+
+      : "Bookmarks",
+
+    () => visit(
+
+      saved
+
+        ? "predictor"
+
+        : "bookmarks"
+
+    )
+
+  );
+
+
+  root.scrollIntoView({
+
+    block: "start"
+
+  });
+
+
+  if (saved) {
+
+    return library(
+
+      root,
+
+      session,
+
+      live
+
+    );
+
+  }
+
+
+  // =====================================================
+  // 13. PREDICTOR HEADER
+  // =====================================================
+
+  const card = el(
+
+    root,
+
+    "section",
+
+    "",
+
+    "qbCard"
+
+  );
+
+
+  const header = el(
+
+    card,
+
+    "div",
+
+    "",
+
+    "qbRow"
+
+  );
+
+
+  el(
+
+    header,
+
+    "small",
+
+    "✦ NOTESMATE AI / EXAM PREP"
+
+  );
+
+
+  const quota = el(
+
+    header,
+
+    "strong",
+
+    "",
+
+    "qbBadge"
+
+  );
+
+  quota.hidden = true;
+
+
+  el(
+
+    card,
+
+    "h2",
+
+    "AI Questions Predictor"
+
+  );
+
+
+  const info = el(
+
+    card,
+
+    "p",
+
+    "",
+
+    "qbHint"
+
+  );
+
+
+  // =====================================================
+  // 14. ACADEMIC SELECTION FORM
+  // =====================================================
+
+  const form = el(
+
+    card,
+
+    "form"
+
+  );
+
+
+  const grid = el(
+
+    form,
+
+    "div",
+
+    "",
+
+    "qbGrid"
+
+  );
+
+
+  const subject = field(
+
+    grid,
+
+    "Subject",
+
+    "select",
+
+    [],
+
+    "Choose subject"
+
+  );
+
+
+  const unit = field(
+
+    grid,
+
+    "Unit",
+
+    "select",
+
+    [],
+
+    "Choose unit"
+
+  );
+
+
+  const topic = field(
+
+    form,
+
+    "Topic",
+
+    "select",
+
+    [],
+
+    "Choose topic"
+
+  );
+
+
+  subject.disabled = true;
+
+  unit.disabled = true;
+
+  topic.disabled = true;
+
+
+  for (const input of [
+
+    subject,
+
+    unit,
+
+    topic
+
+  ]) {
+
+    input.required = true;
+
+  }
+
+
+  // =====================================================
+  // 15. MARKS AND QUESTION COUNT
+  // =====================================================
+
+  const settings = el(
+
+    form,
+
+    "div",
+
+    "",
+
+    "qbGrid"
+
+  );
+
+
+  const marks = field(
+
+    settings,
+
+    "Marks per question",
+
+    "select",
+
+    [
+
+      ["all", "Mixed Marks"],
+
+      ["2", "2 Marks"],
+
+      ["5", "5 Marks"],
+
+      ["10", "10 Marks"]
+
+    ]
+
+  );
+
+
+  const count = field(
+
+    settings,
+
+    "Number of questions",
+
+    "select",
+
+    [
+
+      ["1", "1 Question"],
+
+      ["2", "2 Questions"],
+
+      ["5", "5 Questions"],
+
+      ["10", "10 Questions"]
+
+    ]
+
+  );
+
+
+  // =====================================================
+  // 16. ANSWER MODE
+  // =====================================================
+
+  const mode = field(
+
+    form,
+
+    "Choose question format",
+
+    "select",
+
+    [
+
+      [
+
+        "answer",
+
+        "Question with Answer"
+
+      ],
+
+      [
+
+        "question",
+
+        "Question Only"
+
+      ]
+
+    ]
+
+  );
+
+
+  const generate = el(
+
+    form,
+
+    "button",
+
+    "✦ Predict Questions",
+
+    "primary"
+
+  );
+
+  generate.type = "submit";
+
+  generate.disabled = true;
+
+
+  const notice = el(
+
+    card,
+
+    "p",
+
+    "",
+
+    "qbHint"
+
+  );
+
+  notice.setAttribute(
+
+    "role",
+
+    "status"
+
+  );
+
+
+  const refresh = btn(
+
+    card,
+
+    "Refresh topics & limits",
+
+    () => {
+
+      if (session.busy) return;
+
+      session.catalog = null;
+
+      session.last = null;
+
+      render("predictor");
+
+    }
+
+  );
+
+
+  // =====================================================
+  // 17. TOPIC MASTERED SECTION
+  // =====================================================
+
+  const finished = el(
+
+    root,
+
+    "section",
+
+    "",
+
+    "qbCard mastered"
+
+  );
+
+  finished.hidden = true;
+
+
+  // =====================================================
+  // 18. STUDENT CONTENT REQUEST FORM
+  // =====================================================
+
+  const box = el(
+
+    root,
+
+    "section",
+
+    "",
+
+    "qbCard"
+
+  );
+
+  box.id = "qbRequest";
+
+
+  el(
+
+    box,
+
+    "small",
+
+    "CONTENT REQUEST"
+
+  );
+
+
+  el(
+
+    box,
+
+    "h3",
+
+    "Need more questions?"
+
+  );
+
+
+  el(
+
+    box,
+
+    "p",
+
+    "Request a missing topic or ask for additional exam practice questions.",
+
+    "qbHint"
+
+  );
+
+
+  const requestForm = el(
+
+    box,
+
+    "form"
+
+  );
+
+
+  const topicName = field(
+
+    requestForm,
+
+    "Topic name",
+
+    "input",
+
+    null,
+
+    "Enter the topic you need"
+
+  );
+
+  topicName.required = true;
+
+  topicName.maxLength = 150;
+
+
+  const message = field(
+
+    requestForm,
+
+    "Message",
+
+    "textarea",
+
+    null,
+
+    "Mention your subject, unit and the questions you need."
+
+  );
+
+  message.required = true;
+
+  message.maxLength = 800;
+
+
+  const sendButton = el(
+
+    requestForm,
+
+    "button",
+
+    "Send Request",
+
+    "primary"
+
+  );
+
+  sendButton.type = "submit";
+
+
+  const requestStatus = el(
+
+    requestForm,
+
+    "p",
+
+    "",
+
+    "qbHint"
+
+  );
+
+  requestStatus.setAttribute(
+
+    "role",
+
+    "status"
+
+  );
+
+
+  // =====================================================
+  // 19. SEND REQUEST TO ADMIN
+  // =====================================================
+
+  requestForm.onsubmit = async event => {
+
+    event.preventDefault();
+
+    if (sendButton.disabled) return;
+
+
+    if (
+
+      !topicName.value.trim() ||
+
+      !message.value.trim()
+
+    ) {
+
+      requestStatus.textContent =
+
+        "Enter the topic and your message.";
+
+      return;
+
+    }
+
+
+    sendButton.disabled = true;
+
+    sendButton.textContent = "Sending…";
+
+    requestStatus.textContent = "";
+
+
+    try {
+
+      await session.request(
+
+        "request",
+
+        {
+
+          topic: topicName.value.trim(),
+
+          subject: subject.value,
+
+          unit: unit.value,
+
+          message: message.value.trim()
+
+        }
+
+      );
+
+
+      if (!live()) return;
+
+
+      requestStatus.textContent =
+
+        "✓ Your request has been sent to NotesMate.";
+
+      message.value = "";
+
+    } catch (error) {
+
+      if (live()) {
+
+        requestStatus.textContent = error.message;
+
+      }
+
+    } finally {
+
+      sendButton.disabled = false;
+
+      sendButton.textContent = "Send Request";
+
+    }
+
+  };
+
+
+  // =====================================================
+  // 20. CURRENT TOPIC AND CATALOG
+  // =====================================================
+
+  let catalog = null;
+
+  let version = 0;
+
+  let mastered = false;
+
+
+  function selectedTopic() {
+
+    return catalog?.topics.find(
+
+      item => item.tid === topic.value
+
+    );
+
+  }
+
+
+  function updateButton() {
+
+    generate.disabled =
+
+      !selectedTopic() ||
+
+      !catalog?.usage.remaining ||
+
+      session.busy ||
+
+      mastered;
+
+
+    refresh.disabled = session.busy;
+
+
+    if (session.busy) {
+
+      generate.textContent =
+
+        "Preparing questions…";
+
+    } else if (mastered) {
+
+      generate.textContent =
+
+        "✓ Topic Mastered";
+
+    } else if (
+
+      catalog &&
+
+      !catalog.usage.remaining
+
+    ) {
+
+      generate.textContent =
+
+        "Daily Limit Reached";
+
+    } else {
+
+      generate.textContent =
+
+        "✦ Predict Questions";
+
+    }
+
+  }
+
+
+  // =====================================================
+  // 21. TOPIC PROGRESS CHECK
+  // =====================================================
+
+  function change() {
+
+    const current = ++version;
+
+    mastered = false;
+
+    finished.hidden = true;
+
+    notice.textContent = "";
+
+    const meta = selectedTopic();
+
+
+    if (meta) {
+
+      topicName.value = meta.topic;
+
+    }
+
+
+    updateButton();
+
+
+    if (
+
+      meta &&
+
+      page !== "paper" &&
+
+      !session.busy
+
+    ) {
+
+      session.request(
+
+        "progress",
+
+        {
+
+          tid: meta.tid,
+
+          count: 1,
+
+          mode: "question",
+
+          marks: marks.value,
+
+          rid: uuid()
+
+        }
+
+      )
+
+        .then(response => {
+
+          if (
+
+            live() &&
+
+            version === current &&
+
+            !session.busy &&
+
+            response.progress
+
+          ) {
+
+            result(
+
+              response,
+
+              meta
+
+            );
+
+          }
+
+        })
+
+        .catch(() => {
+
+          // Student can still submit a request
+
+        });
+
+    }
+
+  }
+
+
+  // =====================================================
+  // 22. SUBJECT WISE UNIT FILTER
+  // =====================================================
+
+  function loadUnits() {
+
+    if (!catalog) return;
+
+
+    const available = catalog.topics
+
+      .filter(
+
+        item =>
+
+          item.subject === subject.value
+
+      )
+
+      .map(
+
+        item => item.unit
+
+      );
+
+
+    options(
+
+      unit,
+
+      unique(available),
+
+      "Choose unit"
+
+    );
+
+
+    unit.disabled =
+
+      !subject.value ||
+
+      session.busy;
+
+
+    loadTopics();
+
+  }
+
+
+  // =====================================================
+  // 23. UNIT WISE TOPIC FILTER
+  // =====================================================
+
+  function loadTopics() {
+
+    if (!catalog) return;
+
+
+    const available = catalog.topics
+
+      .filter(
+
+        item =>
+
+          item.subject === subject.value &&
+
+          item.unit === unit.value
+
+      )
+
+      .sort(
+
+        (a, b) =>
+
+          a.topic.localeCompare(b.topic)
+
+      )
+
+      .map(
+
+        item => [
+
+          item.tid,
+
+          item.topic
+
+        ]
+
+      );
+
+
+    options(
+
+      topic,
+
+      available,
+
+      "Choose topic"
+
+    );
+
+
+    topic.disabled =
+
+      !unit.value ||
+
+      session.busy;
+
+
+    change();
+
+  }
+
+
+  // =====================================================
+  // 24. SELECTION EVENTS
+  // =====================================================
+
+  subject.onchange = () => {
+
+    unit.value = "";
+
+    topic.value = "";
+
+    loadUnits();
+
+  };
+
+
+  unit.onchange = () => {
+
+    topic.value = "";
+
+    loadTopics();
+
+  };
+
+
+  topic.onchange = change;
+
+  marks.onchange = change;
+
+
+  // =====================================================
+  // 25. MEMBERSHIP USAGE DISPLAY
+  // =====================================================
+
+  function display(usage) {
+
+    if (!catalog || !usage) return;
+
+
+    catalog.usage = usage;
+
+    quota.hidden = false;
+
+
+    quota.textContent =
+
+      usage.plan.toUpperCase() +
+
+      " · " +
+
+      usage.remaining +
+
+      "/" +
+
+      usage.limit +
+
+      " left";
+
+
+    // Premium answer restriction
+
+    mode.options[0].disabled =
+
+      !usage.answers;
+
+
+    if (!usage.answers) {
+
+      mode.value = "question";
+
+      mode.options[0].text =
+
+        "🔒 Question with Answer · Premium";
+
+    } else {
+
+      mode.options[0].text =
+
+        "Question with Answer";
+
+    }
+
+
+    info.textContent =
+
+      catalog.course +
+
+      " · Semester " +
+
+      catalog.sem +
+
+      " · Resets at 5:30 AM IST";
+
+
+    updateButton();
+
+  }
+
+
+  // =====================================================
+  // 26. TOPIC MASTERED ACTIONS
+  // =====================================================
+
+  function masteryActions(
+
+    parent,
+
+    meta,
+
+    popup = null
+
+  ) {
+
+    const row = el(
+
+      parent,
+
+      "div",
+
+      "",
+
+      "qbActions"
+
+    );
+
+
+    btn(
+
+      row,
+
+      "Revise Bookmarked Questions",
+
+      () => {
+
+        session.filter = meta;
+
+        visit("bookmarks");
+
+      }
+
+    );
+
+
+    btn(
+
+      row,
+
+      "Request More Questions From This Topic",
+
+      () => {
+
+        if (popup) {
+
+          session.focusRequest = true;
+
+          popup.close();
+
+          return;
+
+        }
+
+
+        topicName.value = meta.topic;
+
+
+        box.scrollIntoView({
+
+          block: "center"
+
+        });
+
+
+        message.focus({
+
+          preventScroll: true
+
+        });
+
+      },
+
+      "primary"
+
+    );
+
+  }
+
+
+  // =====================================================
+  // 27. QUESTION PAPER RESULT
+  // =====================================================
+
+  function result(response, meta) {
+
+    mastered = response.mastered === true;
+
+    display(response.usage);
+
+
+    if (response.progress) {
+
+      notice.textContent =
+
+        response.remaining +
+
+        " unseen questions in this topic · " +
+
+        response.matched +
+
+        " match your selected marks.";
+
+    } else if (response.items.length) {
+
+      notice.textContent =
+
+        response.items.length +
+
+        " questions received · " +
+
+        response.remaining +
+
+        " remaining in this topic.";
+
+    } else if (!response.usage.remaining) {
+
+      notice.textContent =
+
+        "Daily limit reached. Your limit resets at 5:30 AM IST.";
+
+    } else if (!mastered) {
+
+      notice.textContent =
+
+        "No unseen questions for these marks. Try Mixed Marks.";
+
+    } else {
+
+      notice.textContent = "";
+
+    }
+
+
+    // =====================================================
+    // 28. SHOW TOPIC MASTERED CARD
+    // =====================================================
+
+    finished.replaceChildren();
+
+    finished.hidden = !mastered;
+
+
+    if (mastered) {
+
+      el(
+
+        finished,
+
+        "small",
+
+        "ALL AVAILABLE QUESTIONS COMPLETED"
+
+      );
+
+
+      el(
+
+        finished,
+
+        "h3",
+
+        "Topic Mastered"
+
+      );
+
+
+      el(
+
+        finished,
+
+        "p",
+
+        meta.topic
+
+      );
+
+
+      el(
+
+        finished,
+
+        "p",
+
+        "You have completed all currently available questions from this topic.",
+
+        "qbHint"
+
+      );
+
+
+      masteryActions(
+
+        finished,
+
+        meta
+
+      );
+
+    }
+
+
+    // =====================================================
+    // 29. PDF STYLE POPUP READER
+    // =====================================================
+
+    if (
+
+      response.items.length &&
+
+      currentRoute() === "paper"
+
+    ) {
+
+      const dialog = modal(
+
+        meta.topic +
+
+        " · " +
+
+        response.items.length +
+
+        " Questions",
+
+        () => {
+
+          if (!live()) return;
+
+
+          activeDialog = null;
+
+
+          if (
+
+            history.state?.nmFrom ===
+
+            "#dashboard/predictor"
+
+          ) {
+
+            history.back();
+
+          } else {
+
+            history.replaceState(
+
+              {},
+
+              "",
+
+              "#dashboard/predictor"
+
+            );
+
+            render("predictor");
+
+          }
+
+        }
+
+      );
+
+
+      activeDialog = dialog;
+
+
+      el(
+
+        dialog,
+
+        "p",
+
+        session.draft?.mode === "answer"
+
+          ? "Tap a question to reveal its answer."
+
+          : "Bookmark questions for future revision.",
+
+        "qbHint"
+
+      );
+
+
+      response.items.forEach(
+
+        (item, index) => {
+
+          const {
+
+            actions,
+
+            msg
+
+          } = question(
+
+            dialog,
+
+            {
+
+              ...item,
+
+              subject: meta.subject,
+
+              unit: meta.unit,
+
+              topic: meta.topic
+
+            },
+
+            index,
+
+            figure => session.request(
+
+              "picture",
+
+              {
+
+                id: item.id,
+
+                figure
+
+              }
+
+            )
+
+          );
+
+
+          // =====================================================
+          // 30. SAVE INDIVIDUAL QUESTION
+          // =====================================================
+
+          const saveButton = btn(
+
+            actions,
+
+            "♡ Bookmark",
+
+            async () => {
+
+              saveButton.disabled = true;
+
+              saveButton.textContent =
+
+                "Saving…";
+
+
+              try {
+
+                await session.request(
+
+                  "bookmark",
+
+                  {
+
+                    id: item.id
+
+                  }
+
+                );
+
+
+                saveButton.textContent =
+
+                  "✓ Saved";
+
+
+                msg.textContent =
+
+                  "Saved to Bookmarks.";
+
+              } catch (error) {
+
+                msg.textContent = error.message;
+
+                saveButton.textContent =
+
+                  "♡ Bookmark";
+
+                saveButton.disabled = false;
+
+              }
+
+            }
+
+          );
+
+        }
+
+      );
+
+
+      // =====================================================
+      // 31. POPUP TOPIC MASTERED MESSAGE
+      // =====================================================
+
+      if (mastered) {
+
+        const complete = el(
+
+          dialog,
+
+          "section",
+
+          "",
+
+          "qbCard mastered"
+
+        );
+
+
+        el(
+
+          complete,
+
+          "h3",
+
+          "Topic Mastered"
+
+        );
+
+
+        el(
+
+          complete,
+
+          "p",
+
+          "You have viewed all available questions from this topic."
+
+        );
+
+
+        masteryActions(
+
+          complete,
+
+          meta,
+
+          dialog
+
+        );
+
+      }
+
+    }
+
+  }
+
+
+  // =====================================================
+  // 32. REQUEST QUESTIONS FROM BACKEND
+  // =====================================================
+
+  async function issue(
+
+    body,
+
+    restore = false
+
+  ) {
+
+    const meta = selectedTopic();
+
+
+    if (
+
+      !meta ||
+
+      session.busy
+
+    ) {
+
+      return;
+
+    }
+
+
+    version++;
+
+    session.busy = true;
+
+    notice.textContent = "";
+
+    updateButton();
+
+
+    for (const input of form.querySelectorAll(
+
+      "select"
+
+    )) {
+
+      input.disabled = true;
+
+    }
+
+
+    try {
+
+      const response = await session.request(
+
+        "draw",
+
+        {
+
+          ...body,
+
+          restore
+
+        }
+
+      );
+
+
+      if (session !== activeSession) return;
+
+
+      session.last = {
+
+        body,
+
+        res: response
+
+      };
+
+
+      catalog.usage = response.usage;
+
+
+      if (!live()) return;
+
+
+      session.catalog = Promise.resolve(
+
+        catalog
+
+      );
+
+
+      if (
+
+        response.items.length &&
+
+        !restore
+
+      ) {
+
+        visit("paper");
+
+        return;
+
+      }
+
+
+      result(
+
+        response,
+
+        meta
+
+      );
+
+    } catch (error) {
+
+      if (live()) {
+
+        notice.textContent = error.message;
+
+
+        // Reuse request ID during retry
+
+        if (!restore) {
+
+          session.pending = body;
+
+        }
+
+      }
+
+    } finally {
+
+      session.busy = false;
+
+
+      if (live()) {
+
+        subject.disabled = false;
+
+        unit.disabled = !subject.value;
+
+        topic.disabled = !unit.value;
+
+        count.disabled = false;
+
+        marks.disabled = false;
+
+        mode.disabled = false;
+
+
+        display(catalog.usage);
+
+      } else if (
+
+        activeSession === session &&
+
+        root?.isConnected &&
+
+        currentRoute() === "predictor"
+
+      ) {
+
+        render("predictor");
+
+      }
+
+    }
+
+  }
+
+
+  // =====================================================
+  // 33. GENERATE BUTTON SUBMISSION
+  // =====================================================
+
+  form.onsubmit = event => {
+
+    event.preventDefault();
+
+
+    if (
+
+      generate.disabled ||
+
+      session.busy
+
+    ) {
+
+      return;
+
+    }
+
+
+    if (
+
+      !subject.value ||
+
+      !unit.value ||
+
+      !topic.value
+
+    ) {
+
+      notice.textContent =
+
+        "Please select subject, unit and topic.";
+
+      return;
+
+    }
+
+
+    const fields = {
+
+      tid: topic.value,
+
+      count: Number(count.value),
+
+      marks: marks.value,
+
+      mode: mode.value
+
+    };
+
+
+    const body = {
+
+      ...fields,
+
+      rid: uuid()
+
+    };
+
+
+    if (
+
+      session.pending &&
+
+      Object.keys(fields).every(
+
+        key =>
+
+          fields[key] === session.pending[key]
+
+      )
+
+    ) {
+
+      body.rid = session.pending.rid;
+
+    }
+
+
+    session.pending = null;
+
+
+    remember(
+
+      session,
+
+      body
+
+    );
+
+
+    issue(body);
+
+  };
+
+
+  // =====================================================
+  // 34. LOAD AVAILABLE QUESTION BANK
+  // =====================================================
+
+  (async () => {
+
+    try {
+
+      const preload = session.catalog;
+
+      session.catalog = null;
+
+
+      catalog =
+
+        (preload && await preload) ||
+
+        await session.request("catalog");
+
+
+      if (!live()) return;
+
+
+      if (!catalog.topics.length) {
+
+        notice.textContent =
+
+          "No published questions are available for your course yet. You can request a topic below.";
+
+      }
+
+
+      options(
+
+        subject,
+
+        unique(
+
+          catalog.topics.map(
+
+            item => item.subject
+
+          )
+
+        ),
+
+        "Choose subject"
+
+      );
+
+
+      subject.disabled =
+
+        !catalog.topics.length;
+
+
+      // =====================================================
+      // 35. RESTORE PREVIOUS SELECTION
+      // =====================================================
+
+      const draft = session.draft;
+
+
+      const meta = catalog.topics.find(
+
+        item => item.tid === draft?.tid
+
+      );
+
+
+      if (meta) {
+
+        subject.value = meta.subject;
+
+        loadUnits();
+
+
+        unit.value = meta.unit;
+
+        loadTopics();
+
+
+        topic.value = meta.tid;
+
+        marks.value = draft.marks;
+
+        mode.value = draft.mode;
+
+        count.value = String(draft.count);
+
+
+        change();
+
+      }
+
+
+      display(catalog.usage);
+
+
+      // =====================================================
+      // 36. AUTOMATIC REQUEST BOX SCROLL
+      // =====================================================
+
+      if (
+
+        session.focusRequest &&
+
+        page === "predictor"
+
+      ) {
+
+        session.focusRequest = false;
+
+
+        if (meta) {
+
+          topicName.value = meta.topic;
+
+        }
+
+
+        box.scrollIntoView({
+
+          block: "center"
+
+        });
+
+
+        message.focus({
+
+          preventScroll: true
+
+        });
+
+      }
+
+
+      // =====================================================
+      // 37. RESTORE QUESTION PAPER AFTER REFRESH
+      // =====================================================
+
+      if (
+
+        meta &&
+
+        page === "paper" &&
+
+        session.last?.body.rid === draft.rid &&
+
+        session.last.body.mode === mode.value
+
+      ) {
+
+        result(
+
+          {
+
+            ...session.last.res,
+
+            usage: catalog.usage
+
+          },
+
+          meta
+
+        );
+
+      } else if (
+
+        meta &&
+
+        page === "paper"
+
+      ) {
+
+        await issue(
+
+          draft,
+
+          true
+
+        );
+
+      } else if (
+
+        !meta &&
+
+        page === "paper"
+
+      ) {
+
+        history.replaceState(
+
+          {},
+
+          "",
+
+          "#dashboard/predictor"
+
+        );
+
+        notice.textContent =
+
+          "Select a topic to prepare a question set.";
+
+      }
+
+    } catch (error) {
+
+      if (!live()) return;
+
+
+      notice.textContent =
+
+        error.message ||
+
+        "Unable to load topics. Please refresh.";
+
+    }
+
+  })();
+
+}
+
+
+// =====================================================
+// 38. STUDENT BOOKMARK LIBRARY
+// =====================================================
+
+async function library(
+
+  container,
+
+  session,
+
+  live
+
+) {
+
+  const filter = session.filter;
+
+  session.filter = null;
+
+
+  el(
+
+    container,
+
+    "h2",
+
+    filter
+
+      ? "Revise · " + filter.topic
+
+      : "My Bookmarks"
+
+  );
+
+
+  el(
+
+    container,
+
+    "p",
+
+    "Your saved questions and solutions for quick revision.",
+
+    "qbHint"
+
+  );
+
+
+  if (filter) {
+
+    btn(
+
+      container,
+
+      "View All Bookmarks",
+
+      () => render("bookmarks")
+
+    );
+
+  }
+
+
+  const list = el(
+
+    container,
+
+    "div"
+
+  );
+
+
+  const note = el(
+
+    container,
+
+    "p",
+
+    "",
+
+    "qbHint"
+
+  );
+
+
+  let after = "";
+
+  let legacy = false;
+
+
+  const more = btn(
+
+    container,
+
+    "Load More",
+
+    load
+
+  );
+
+
+  // =====================================================
+  // 39. LOAD BOOKMARKED QUESTIONS
+  // =====================================================
+
+  async function load() {
+
+    more.disabled = true;
+
+    try {
+
+      const response = await session.request(
+
+        legacy
+
+          ? "legacy"
+
+          : "bookmarks",
+
+        {
+
+          after,
+
+          tid: filter?.tid
+
+        }
+
+      );
+
+
+      if (!live()) return;
+
+
+      for (const item of response.items) {
+
+        const old = legacy;
+
+
+        const model = old
+
+          ? {
+
+            ...item,
+
+            answer: Array.isArray(item.points)
+
+              ? item.points.map(
+
+                (point, index) =>
+
+                  (index + 1) +
+
+                  ". " +
+
+                  (
+
+                    Array.isArray(point)
+
+                      ? point.join(" ")
+
+                      : String(point)
+
+                  )
+
+              ).join("\n")
+
+              : item.answer || "",
+
+            diagrams: []
+
+          }
+
+          : item;
+
+
+        const {
+
+          actions,
+
+          msg,
+
+          page
+
+        } = question(
+
+          list,
+
+          model,
+
+          list.children.length,
+
+          figure => session.request(
+
+            "picture",
+
+            {
+
+              id: item.id,
+
+              figure
+
+            }
+
+          )
+
+        );
+
+
+        // =====================================================
+        // 40. REMOVE BOOKMARK
+        // =====================================================
+
+        const remove = btn(
+
+          actions,
+
+          "Remove Bookmark",
+
+          async () => {
+
+            if (
+
+              !confirm(
+
+                "Remove this question from your bookmarks?"
+
+              )
+
+            ) {
+
+              return;
+
+            }
+
+
+            remove.disabled = true;
+
+
+            try {
+
+              await session.request(
+
+                old
+
+                  ? "legacyRemove"
+
+                  : "remove",
+
+                {
+
+                  id: item.id
+
+                }
+
+              );
+
+
+              page.remove();
+
+
+              if (!list.children.length) {
+
+                note.textContent =
+
+                  "No saved questions on this page.";
+
+              }
+
+            } catch (error) {
+
+              msg.textContent = error.message;
+
+              remove.disabled = false;
+
+            }
+
+          }
+
+        );
+
+      }
+
+
+      // =====================================================
+      // 41. BOOKMARK PAGINATION
+      // =====================================================
+
+      after =
+
+        response.after ||
+
+        response.items.at(-1)?.id ||
+
+        "";
+
+
+      more.hidden = !response.more;
+
+
+      if (
+
+        !response.more &&
+
+        !legacy &&
+
+        !filter
+
+      ) {
+
+        legacy = true;
+
+        after = "";
+
+        more.textContent =
+
+          "Earlier AI Bookmarks";
+
+        more.hidden = false;
+
+      }
+
+
+      note.textContent = list.children.length
+
+        ? ""
+
+        : "No questions bookmarked here yet.";
+
+    } catch (error) {
+
+      note.textContent = error.message;
+
+    } finally {
+
+      more.disabled = false;
+
+    }
+
+  }
+
+
+  await load();
+
+}
+
+
+// =====================================================
+// END OF NOTESMATE AI QUESTIONS PREDICTOR
+// =====================================================

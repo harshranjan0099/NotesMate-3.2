@@ -1,0 +1,2186 @@
+/* =====================================================
+   NOTESMATE QUESTION BANK
+   STUDENT + ADMIN INTERFACE
+   MOBILE FIRST DESIGN
+===================================================== */
+
+
+/* =====================================================
+   01. WORKSPACE INTEGRATION
+===================================================== */
+
+#workspace.qbOpen #spOverviewHero> :not(#qbStudent),
+#workspace.qbOpen #dashContent,
+.qb [hidden] {
+
+    display: none !important;
+
+}
+
+
+#workspace.qbOpen #spOverviewHero {
+
+    display: block !important;
+
+    min-width: 0;
+
+    background: none;
+
+    padding: 0;
+
+}
+
+
+#workspace.qbOpen #spOverviewHero::before,
+#workspace.qbOpen #spOverviewHero::after {
+
+    display: none;
+
+}
+
+
+#qbStudent {
+
+    grid-column: 1 / -1;
+
+    width: 100%;
+
+    max-width: 990px;
+
+    margin: auto;
+
+    scroll-margin-top: 100px;
+
+}
+
+
+/* =====================================================
+   02. DESIGN VARIABLES
+===================================================== */
+
+.qb {
+
+    --ink: #edf0ff;
+
+    --soft: #bcc6e2;
+
+    --panel: #161c34;
+
+    --line: rgba(133, 153, 219, 0.27);
+
+    --field: #0e1429;
+
+    --accent: #b5abff;
+
+    --accent-strong: #8067ff;
+
+    --success: #39d9ab;
+
+    --danger: #ff8499;
+
+    --warning: #ffcf70;
+
+    --radius: 22px;
+
+    --shadow:
+        0 10px 30px rgba(0, 0, 0, 0.12);
+
+    color: var(--ink);
+
+    font-family:
+        "Manrope",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    line-height: 1.55;
+
+    overflow-wrap: anywhere;
+
+    min-width: 0;
+
+    text-align: left;
+
+    box-sizing: border-box;
+
+    color-scheme: dark;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+/* =====================================================
+   03. LIGHT MODE
+===================================================== */
+
+:is([data-sp-theme="light"],
+    [data-theme="light"],
+    .light,
+    .light-mode,
+    .theme-light) .qb,
+
+.qb[data-sp-theme="light"] {
+
+    --ink: #162043;
+
+    --soft: #48567a;
+
+    --panel: #ffffff;
+
+    --field: #f6f7fe;
+
+    --accent: #5235af;
+
+    --accent-strong: #6544d8;
+
+    --success: #087b60;
+
+    --danger: #bc214c;
+
+    --warning: #956000;
+
+    --line: rgba(91, 106, 169, 0.20);
+
+    --shadow:
+        0 10px 30px rgba(42, 46, 98, 0.07);
+
+    color-scheme: light;
+
+}
+
+
+/* =====================================================
+   04. COMMON RESET
+===================================================== */
+
+.qb *,
+.qb *::before,
+.qb *::after {
+
+    box-sizing: border-box;
+
+    min-width: 0;
+
+}
+
+
+.qb button,
+.qb input,
+.qb select,
+.qb textarea {
+
+    font-family: inherit;
+
+}
+
+
+.qb button {
+
+    touch-action: manipulation;
+
+}
+
+
+.qb :is(h2, h3, h4, p) {
+
+    margin: 10px 0;
+
+    line-height: 1.5;
+
+    color: inherit;
+
+}
+
+
+.qb h2 {
+
+    font-size: clamp(23px, 4vw, 34px);
+
+    font-weight: 800;
+
+    letter-spacing: -0.035em;
+
+    line-height: 1.25;
+
+}
+
+
+.qb h3 {
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+    letter-spacing: -0.025em;
+
+}
+
+
+.qb h4 {
+
+    font-size: 17px;
+
+    font-weight: 750;
+
+}
+
+
+.qb p {
+
+    font-size: 15px;
+
+}
+
+
+.qb ::selection {
+
+    background: #7655e8;
+
+    color: #ffffff;
+
+}
+
+
+/* =====================================================
+   05. MAIN CARDS
+===================================================== */
+
+.qbCard,
+.qbPanel {
+
+    width: 100%;
+
+    background: var(--panel);
+
+    border: 1px solid var(--line);
+
+    border-radius: var(--radius);
+
+    padding: clamp(15px, 3vw, 32px);
+
+    margin: 16px 0;
+
+    color: var(--ink);
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.qbCard {
+
+    position: relative;
+
+    background:
+
+        linear-gradient(135deg,
+
+            rgba(124, 92, 255, 0.065),
+
+            transparent 55%),
+
+        var(--panel);
+
+}
+
+
+.qbPanel {
+
+    border-radius: 15px;
+
+    padding: 16px;
+
+    background: var(--field);
+
+    box-shadow: none;
+
+}
+
+
+.qbPanel> :first-child {
+
+    margin-top: 0;
+
+}
+
+
+.qbPanel> :last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+/* =====================================================
+   06. FLEXIBLE LAYOUT
+===================================================== */
+
+.qbRow,
+.qbActions,
+.qbBar {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin: 12px 0;
+
+}
+
+
+.qbRow,
+.qbBar {
+
+    justify-content: space-between;
+
+}
+
+
+.qbActions {
+
+    justify-content: flex-start;
+
+}
+
+
+.qbActions>label {
+
+    flex: 1 1 180px;
+
+}
+
+
+.qbGrid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        repeat(auto-fit,
+
+            minmax(min(100%, 215px), 1fr));
+
+    gap: 0 18px;
+
+}
+
+
+.qb form {
+
+    width: 100%;
+
+    margin: 0;
+
+}
+
+
+/* =====================================================
+   07. INPUT AND SELECT FIELDS
+===================================================== */
+
+.qb label {
+
+    display: block;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    margin: 15px 0;
+
+    color: inherit;
+
+}
+
+
+.qb :is(select,
+
+    textarea,
+
+    input:not([type="checkbox"]):not([type="range"])) {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-height: 50px;
+
+    border-radius: 13px;
+
+    background: var(--field);
+
+    color: var(--ink);
+
+    border: 1px solid var(--line);
+
+    padding: 12px 14px;
+
+    margin: 8px 0;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    outline: none;
+
+    transition:
+
+        border-color 160ms ease,
+
+        box-shadow 160ms ease;
+
+}
+
+
+.qb input::placeholder,
+.qb textarea::placeholder {
+
+    color: var(--soft);
+
+    opacity: 0.65;
+
+}
+
+
+.qb select {
+
+    cursor: pointer;
+
+    text-overflow: ellipsis;
+
+}
+
+
+.qb select option {
+
+    background: var(--panel);
+
+    color: var(--ink);
+
+    padding: 12px;
+
+}
+
+
+.qb input:focus,
+.qb textarea:focus,
+.qb select:focus {
+
+    border-color: #8e75fa;
+
+    box-shadow:
+
+        0 0 0 4px rgba(124, 92, 255, 0.13);
+
+}
+
+
+.qb textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+
+    line-height: 1.7;
+
+}
+
+
+.qb textarea[rows="9"] {
+
+    min-height: 260px;
+
+}
+
+
+.qb input:disabled,
+.qb select:disabled,
+.qb textarea:disabled {
+
+    opacity: 0.62;
+
+    cursor: not-allowed;
+
+}
+
+
+/* =====================================================
+   08. CHECKBOX AND RANGE CONTROLS
+===================================================== */
+
+.qb input[type="checkbox"] {
+
+    width: 20px;
+
+    height: 20px;
+
+    margin-right: 8px;
+
+    accent-color: #7454e6;
+
+    vertical-align: middle;
+
+    cursor: pointer;
+
+}
+
+
+.qb input[type="range"] {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 40px;
+
+    margin: 8px 0;
+
+    accent-color: #8769ff;
+
+    cursor: pointer;
+
+}
+
+
+.qb input[type="file"] {
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+}
+
+
+.qb input[type="file"]::file-selector-button {
+
+    background: #6845d8;
+
+    border: none;
+
+    border-radius: 9px;
+
+    color: white;
+
+    padding: 10px 14px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    margin-right: 12px;
+
+}
+
+
+/* =====================================================
+   09. COMMON BUTTONS
+===================================================== */
+
+.qb button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+    cursor: pointer;
+
+    min-height: 46px;
+
+    padding: 11px 16px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    border-radius: 12px;
+
+    color: inherit;
+
+    background: rgba(138, 128, 238, 0.10);
+
+    border: 1px solid var(--line);
+
+    max-width: 100%;
+
+    margin: 3px 0;
+
+    transition:
+
+        background-color 160ms ease,
+
+        border-color 160ms ease,
+
+        transform 160ms ease;
+
+}
+
+
+.qb button:active:not(:disabled) {
+
+    transform: scale(0.98);
+
+}
+
+
+.qb button:disabled {
+
+    opacity: 0.52;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+
+}
+
+
+.qb :focus-visible {
+
+    outline: 3px solid #9478fa;
+
+    outline-offset: 3px;
+
+}
+
+
+/* =====================================================
+   10. PRIMARY ACTION BUTTONS
+===================================================== */
+
+.qb button.primary {
+
+    background:
+
+        linear-gradient(115deg,
+
+            #7045e5,
+
+            #5146ce);
+
+    color: #ffffff;
+
+    border: 1px solid #927af3;
+
+    box-shadow:
+
+        0 6px 18px rgba(94, 65, 214, 0.19);
+
+}
+
+
+.qb form>.primary {
+
+    width: 100%;
+
+    min-height: 54px;
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    margin-top: 12px;
+
+    border-radius: 15px;
+
+}
+
+
+@media (hover: hover) and (pointer: fine) {
+
+    .qb button:hover:not(:disabled) {
+
+        border-color: #927af3;
+
+        background-color: rgba(135, 107, 245, 0.18);
+
+    }
+
+    .qb button.primary:hover:not(:disabled) {
+
+        background:
+
+            linear-gradient(115deg,
+
+                #8059ee,
+
+                #6054dd);
+
+        transform: translateY(-1px);
+
+    }
+
+}
+
+
+/* =====================================================
+   11. LABELS AND MEMBERSHIP BADGES
+===================================================== */
+
+.qb small,
+.qbBadge,
+.qbTag {
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    line-height: 1.6;
+
+    color: var(--accent);
+
+    letter-spacing: 0.07em;
+
+}
+
+
+.qbBadge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    background: rgba(136, 113, 228, 0.13);
+
+    padding: 8px 14px;
+
+    border-radius: 30px;
+
+    border: 1px solid rgba(154, 133, 255, 0.28);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.02em;
+
+}
+
+
+.qbBadge::before {
+
+    content: "";
+
+    width: 7px;
+
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+}
+
+
+.qb .qbHint {
+
+    color: var(--soft);
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+}
+
+
+.qb .qbHint:empty {
+
+    display: none;
+
+}
+
+
+.qb [role="status"] {
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* =====================================================
+   12. STUDENT QUESTION PREDICTOR
+===================================================== */
+
+#qbStudent>.qbRow {
+
+    margin-top: 0;
+
+    margin-bottom: 18px;
+
+}
+
+
+#qbStudent>.qbRow>button {
+
+    font-weight: 750;
+
+}
+
+
+#qbStudent>.qbCard>h2 {
+
+    margin-top: 14px;
+
+    margin-bottom: 12px;
+
+}
+
+
+#qbStudent .qbCard form {
+
+    margin-top: 20px;
+
+    padding-top: 12px;
+
+    border-top: 1px solid var(--line);
+
+}
+
+
+#qbStudent .qbCard>.qbHint {
+
+    margin-bottom: 15px;
+
+}
+
+
+/* =====================================================
+   13. TOPIC MASTERED CARD
+===================================================== */
+
+.qbCard.mastered {
+
+    border: 1px solid rgba(33, 205, 159, 0.48);
+
+    background:
+
+        linear-gradient(125deg,
+
+            rgba(22, 181, 144, 0.14),
+
+            transparent 75%),
+
+        var(--panel);
+
+}
+
+
+.qbCard.mastered>small {
+
+    color: var(--success);
+
+}
+
+
+.qbCard.mastered>h3 {
+
+    font-size: clamp(23px, 4vw, 32px);
+
+    color: var(--success);
+
+    font-weight: 800;
+
+    margin-bottom: 8px;
+
+}
+
+
+.qbCard.mastered>h3::before {
+
+    content: "✓";
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 40px;
+
+    height: 40px;
+
+    margin-right: 12px;
+
+    border-radius: 50%;
+
+    color: var(--success);
+
+    background: rgba(22, 181, 144, 0.17);
+
+    font-size: 23px;
+
+}
+
+
+.qbCard.mastered>.qbActions {
+
+    margin-top: 20px;
+
+}
+
+
+.qbCard.mastered>.qbActions button {
+
+    flex: 1 1 200px;
+
+}
+
+
+/* =====================================================
+   14. CONTENT REQUEST SECTION
+===================================================== */
+
+#qbRequest {
+
+    scroll-margin-top: 110px;
+
+    position: relative;
+
+}
+
+
+#qbRequest h3 {
+
+    margin-top: 12px;
+
+    font-size: 23px;
+
+}
+
+
+#qbRequest textarea {
+
+    min-height: 145px;
+
+}
+
+
+#qbRequest form {
+
+    padding-top: 10px;
+
+}
+
+
+#qbRequest [role="status"] {
+
+    margin-top: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* =====================================================
+   15. BOOKMARK SIDEBAR
+===================================================== */
+
+#npLibrary {
+
+    cursor: pointer;
+
+}
+
+
+#npLibrary .sp-nav-icon {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+
+#npLibrary .sp-nav-icon svg {
+
+    width: 21px;
+
+    height: 21px;
+
+}
+
+
+#npLibrary[aria-current="page"] {
+
+    background: rgba(112, 84, 204, 0.19);
+
+    color: #b6a4ff;
+
+    border-color: rgba(148, 117, 255, 0.34);
+
+}
+
+
+[data-sp-theme="light"] #npLibrary[aria-current="page"] {
+
+    color: #5834ba;
+
+}
+
+
+/* =====================================================
+   16. PDF STYLE READER POPUP
+===================================================== */
+
+.qbPaper {
+
+    position: fixed;
+
+    margin: auto;
+
+    inset: 0;
+
+    border: 1px solid var(--line);
+
+    border-radius: 22px;
+
+    width: min(900px, 96vw);
+
+    max-width: 96vw;
+
+    max-height: 94vh;
+
+    max-height: 94dvh;
+
+    overflow: auto;
+
+    overscroll-behavior: contain;
+
+    background: var(--field);
+
+    color: var(--ink);
+
+    padding:
+
+        0 clamp(10px, 3vw, 28px) 24px;
+
+    box-shadow:
+
+        0 20px 65px rgba(0, 0, 0, 0.32);
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #7162bd transparent;
+
+}
+
+
+.qbPaper::backdrop {
+
+    background: rgba(2, 5, 27, 0.82);
+
+}
+
+
+body:has(dialog.qbPaper[open]) {
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   17. POPUP TOP HEADER
+===================================================== */
+
+.qbBar {
+
+    position: sticky;
+
+    top: 0;
+
+    background: var(--field);
+
+    padding: 12px 0;
+
+    margin: 0;
+
+    z-index: 5;
+
+    border-bottom: 1px solid var(--line);
+
+}
+
+
+.qbBar strong {
+
+    flex: 1;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    line-height: 1.4;
+
+}
+
+
+.qb .qbX {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 44px;
+
+    width: 44px;
+
+    height: 44px;
+
+    min-height: 44px;
+
+    font-size: 26px;
+
+    font-weight: 500;
+
+    padding: 0;
+
+    margin: 0;
+
+    border-radius: 13px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* =====================================================
+   18. QUESTION PAPER DESIGN
+===================================================== */
+
+.qbPage {
+
+    --accent: #5535b3;
+
+    --soft: #425272;
+
+    --line: #dce1f0;
+
+    --ink: #192342;
+
+    background: #ffffff;
+
+    color: #192342;
+
+    padding: clamp(16px, 4vw, 42px);
+
+    border-radius: 7px;
+
+    margin: 20px auto;
+
+    border: 1px solid #e0e4f1;
+
+    border-top: 5px solid #7661db;
+
+    box-shadow:
+
+        0 6px 18px rgba(6, 8, 36, 0.09);
+
+    width: 100%;
+
+    max-width: 760px;
+
+    color-scheme: light;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+.qbPage>.qbRow {
+
+    margin-top: 0;
+
+    padding-bottom: 14px;
+
+    margin-bottom: 15px;
+
+    border-bottom: 1px solid #e3e6f2;
+
+}
+
+
+.qbPage small {
+
+    color: #5b40bc;
+
+    font-weight: 800;
+
+}
+
+
+.qbPage>.qbTag {
+
+    display: inline-flex;
+
+    background: #f0edff;
+
+    color: #5b3cba;
+
+    padding: 6px 12px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    margin: 14px 0;
+
+}
+
+
+.qbPage h3 {
+
+    color: #172344;
+
+    line-height: 1.6;
+
+}
+
+
+.qbPage button {
+
+    background: #f2efff;
+
+    color: #5334b3;
+
+    border: 1px solid #dcd3fc;
+
+}
+
+
+.qbPage button:disabled {
+
+    color: #087b60;
+
+    background: #e6faf3;
+
+    border-color: #b8ebd8;
+
+    opacity: 1;
+
+}
+
+
+.qbPage>.qbHint {
+
+    color: #526287;
+
+}
+
+
+/* =====================================================
+   19. QUESTION AND ANSWER EXPANSION
+===================================================== */
+
+.qbPage details {
+
+    width: 100%;
+
+}
+
+
+.qbPage summary {
+
+    cursor: pointer;
+
+    font-size: clamp(18px, 3vw, 22px);
+
+    font-weight: 750;
+
+    padding: 12px 0;
+
+    color: #192342;
+
+    line-height: 1.55;
+
+    list-style: none;
+
+    touch-action: manipulation;
+
+}
+
+
+.qbPage summary::-webkit-details-marker {
+
+    display: none;
+
+}
+
+
+.qbPage summary::after {
+
+    content: "Show answer  +";
+
+    display: block;
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    line-height: 2;
+
+    color: #6542cb;
+
+    margin-top: 12px;
+
+}
+
+
+.qbPage details[open] summary::after {
+
+    content: "Hide answer  −";
+
+}
+
+
+/* =====================================================
+   20. DETAILED ANSWER DESIGN
+===================================================== */
+
+.qbAnswer {
+
+    border-top: 1px solid #dce1f0;
+
+    padding-top: 16px;
+
+    padding-bottom: 10px;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    color: #263553;
+
+}
+
+
+.qbAnswer::before {
+
+    content: "MODEL ANSWER";
+
+    display: block;
+
+    font-family: "Manrope", system-ui, sans-serif;
+
+    color: #6844d3;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 0.13em;
+
+    margin-bottom: 15px;
+
+}
+
+
+.qbAnswer p {
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin: 12px 0;
+
+    color: #263553;
+
+}
+
+
+.qbAnswer strong {
+
+    color: #16234c;
+
+    font-weight: 800;
+
+}
+
+
+.qbAnswer h4 {
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    color: #5133a0;
+
+    margin: 20px 0 10px;
+
+}
+
+
+.qbAnswer mark {
+
+    background: #fff0a7;
+
+    color: #252839;
+
+    border-radius: 4px;
+
+    padding: 2px 4px;
+
+}
+
+
+.qbAnswer u {
+
+    text-underline-offset: 3px;
+
+    text-decoration-color: #7655da;
+
+}
+
+
+/* =====================================================
+   21. DIAGRAM VIEWER
+===================================================== */
+
+.qb img {
+
+    display: block;
+
+    max-width: 100%;
+
+    height: auto;
+
+    margin: 12px auto;
+
+}
+
+
+.qb figure {
+
+    margin: 24px 0;
+
+    text-align: center;
+
+}
+
+
+.qbAnswer figure {
+
+    border: 1px solid #e1e5ef;
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    padding: 12px;
+
+}
+
+
+.qbAnswer figure img {
+
+    width: auto;
+
+    max-width: 100%;
+
+    height: auto;
+
+    border-radius: 8px;
+
+}
+
+
+.qbAnswer figcaption {
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #45567b;
+
+    margin: 12px 0;
+
+    line-height: 1.6;
+
+}
+
+
+.qbAnswer figure button {
+
+    min-height: 42px;
+
+    margin-top: 6px;
+
+}
+
+
+/* =====================================================
+   22. FULL SCREEN DIAGRAM VIEW
+===================================================== */
+
+.qbZoom {
+
+    overflow: auto;
+
+    max-height: 78vh;
+
+    max-height: 78dvh;
+
+    overscroll-behavior: contain;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    margin: 16px 0;
+
+    touch-action: pan-x pan-y pinch-zoom;
+
+}
+
+
+.qbZoom img {
+
+    max-width: none;
+
+    height: auto;
+
+    margin: 0 auto;
+
+}
+
+
+/* =====================================================
+   23. ADMIN DIAGRAM EDITOR
+===================================================== */
+
+.qb canvas {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    touch-action: none;
+
+    cursor: move;
+
+    border: 1px solid var(--line);
+
+    background: white;
+
+    border-radius: 12px;
+
+    margin: 18px auto;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+
+}
+
+
+.qb canvas:active {
+
+    cursor: grabbing;
+
+}
+
+
+/* =====================================================
+   24. ADMIN QUESTION EDITOR
+===================================================== */
+
+.qb .qbCard>textarea {
+
+    width: 100%;
+
+}
+
+
+.qb .qbPanel h4 {
+
+    margin-bottom: 14px;
+
+}
+
+
+.qb .qbPanel .qbActions {
+
+    margin-top: 12px;
+
+}
+
+
+.qb .qbPanel>label {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+}
+
+
+.qb .qbPanel>p {
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+}
+
+
+.qb .qbPanel button {
+
+    min-height: 43px;
+
+}
+
+
+.qb .qbPanel .qbActions>span {
+
+    flex: 1 1 160px;
+
+    color: var(--soft);
+
+    font-size: 14px;
+
+}
+
+
+/* =====================================================
+   25. ADMIN CONTENT REQUEST CARDS
+===================================================== */
+
+.qb article.qbCard>small {
+
+    display: block;
+
+    line-height: 1.8;
+
+}
+
+
+.qb article.qbCard>h3 {
+
+    font-size: 22px;
+
+    margin-top: 12px;
+
+}
+
+
+.qb article.qbCard>p:not(.qbHint) {
+
+    line-height: 1.75;
+
+    white-space: pre-wrap;
+
+}
+
+
+.qb article.qbCard>button {
+
+    margin-top: 12px;
+
+}
+
+
+/* =====================================================
+   26. TABLET RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 768px) {
+
+    #qbStudent {
+
+        width: 100%;
+
+        scroll-margin-top: 90px;
+
+    }
+
+
+    .qbCard {
+
+        padding: 22px;
+
+        border-radius: 19px;
+
+    }
+
+
+    .qbGrid {
+
+        gap: 0 14px;
+
+    }
+
+
+    .qb h2 {
+
+        font-size: 26px;
+
+    }
+
+
+    .qbPage {
+
+        padding: 25px;
+
+    }
+
+
+    .qbPaper {
+
+        width: 96vw;
+
+        max-width: 96vw;
+
+    }
+
+}
+
+
+/* =====================================================
+   27. MOBILE RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 540px) {
+
+    .qb {
+
+        font-size: 15px;
+
+    }
+
+
+    .qbCard {
+
+        padding: 16px;
+
+        border-radius: 17px;
+
+        margin: 13px 0;
+
+    }
+
+
+    .qbPanel {
+
+        padding: 13px;
+
+        border-radius: 13px;
+
+    }
+
+
+    .qb h2 {
+
+        font-size: 24px;
+
+        line-height: 1.3;
+
+    }
+
+
+    .qb h3 {
+
+        font-size: 19px;
+
+    }
+
+
+    .qb h4 {
+
+        font-size: 16px;
+
+    }
+
+
+    .qb p {
+
+        font-size: 14px;
+
+    }
+
+
+    .qbGrid {
+
+        grid-template-columns: 1fr;
+
+        gap: 0;
+
+    }
+
+
+    .qb label {
+
+        margin: 11px 0;
+
+        font-size: 14px;
+
+    }
+
+
+    .qb select,
+    .qb input,
+    .qb textarea {
+
+        font-size: 16px;
+
+    }
+
+
+    .qb button {
+
+        font-size: 14px;
+
+        min-height: 46px;
+
+        padding: 11px 13px;
+
+    }
+
+
+    .qbActions {
+
+        gap: 8px;
+
+    }
+
+
+    .qbActions button {
+
+        flex: 1 1 auto;
+
+    }
+
+
+    .qbBadge {
+
+        padding: 7px 11px;
+
+        font-size: 11px;
+
+    }
+
+
+    .qb small {
+
+        font-size: 11px;
+
+    }
+
+
+    .qbRow {
+
+        gap: 10px;
+
+    }
+
+
+    .qb .qbHint {
+
+        font-size: 13px;
+
+    }
+
+
+    .qbPaper {
+
+        width: 100vw;
+
+        max-width: 100vw;
+
+        max-height: 100vh;
+
+        max-height: 100dvh;
+
+        border-radius: 15px;
+
+        padding:
+
+            0 12px calc(20px + env(safe-area-inset-bottom));
+
+    }
+
+
+    .qbBar {
+
+        padding-top:
+
+            calc(10px + env(safe-area-inset-top));
+
+        padding-bottom: 10px;
+
+    }
+
+
+    .qbBar strong {
+
+        font-size: 15px;
+
+    }
+
+
+    .qbPage {
+
+        padding: 17px;
+
+        margin: 14px auto;
+
+        border-radius: 7px;
+
+    }
+
+
+    .qbPage summary {
+
+        font-size: 17px;
+
+        line-height: 1.6;
+
+    }
+
+
+    .qbAnswer p {
+
+        font-size: 15px;
+
+        line-height: 1.8;
+
+    }
+
+
+    .qbAnswer figure {
+
+        padding: 8px;
+
+        margin: 18px 0;
+
+    }
+
+
+    .qbAnswer figcaption {
+
+        font-size: 13px;
+
+    }
+
+
+    .qbCard.mastered>h3 {
+
+        font-size: 23px;
+
+    }
+
+
+    .qbCard.mastered>.qbActions button {
+
+        flex: 1 1 100%;
+
+    }
+
+
+    #qbRequest textarea {
+
+        min-height: 130px;
+
+    }
+
+}
+
+
+/* =====================================================
+   28. EXTRA SMALL MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .qbCard {
+
+        padding: 13px;
+
+        border-radius: 15px;
+
+    }
+
+
+    .qbPanel {
+
+        padding: 11px;
+
+    }
+
+
+    .qb h2 {
+
+        font-size: 21px;
+
+    }
+
+
+    .qb h3 {
+
+        font-size: 18px;
+
+    }
+
+
+    .qbPage {
+
+        padding: 13px;
+
+    }
+
+
+    .qbPaper {
+
+        padding-left: 8px;
+
+        padding-right: 8px;
+
+    }
+
+
+    .qbPage summary {
+
+        font-size: 16px;
+
+    }
+
+
+    .qbAnswer p {
+
+        font-size: 15px;
+
+    }
+
+
+    .qb button {
+
+        font-size: 13px;
+
+        padding: 10px 12px;
+
+    }
+
+
+    .qbBadge {
+
+        font-size: 11px;
+
+    }
+
+
+    .qbActions {
+
+        gap: 7px;
+
+    }
+
+
+    .qbRow {
+
+        flex-wrap: wrap;
+
+    }
+
+}
+
+
+/* =====================================================
+   29. LOW MOTION AND ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .qb *,
+    .qb *::before,
+    .qb *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+
+/* =====================================================
+   30. SCROLLBAR DESIGN
+===================================================== */
+
+.qbPaper::-webkit-scrollbar,
+.qbZoom::-webkit-scrollbar {
+
+    width: 6px;
+
+    height: 6px;
+
+}
+
+
+.qbPaper::-webkit-scrollbar-track,
+.qbZoom::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+
+.qbPaper::-webkit-scrollbar-thumb,
+.qbZoom::-webkit-scrollbar-thumb {
+
+    background: #7564ba;
+
+    border-radius: 20px;
+
+}
+
+
+/* =====================================================
+   END OF NOTESMATE QUESTION BANK DESIGN
+===================================================== */
