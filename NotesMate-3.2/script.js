@@ -990,8 +990,11 @@ function login() {
 
         default:
 
+          console.error("NotesMate Login Error:", error.code);
+
           message =
-            'Unable to sign in. Please try again.';
+            "Unable to sign in. Error: " +
+            (error.code || "Unknown error");
 
       }
 
