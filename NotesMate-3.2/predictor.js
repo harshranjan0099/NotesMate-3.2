@@ -1,6 +1,8 @@
-// NotesMate AI — OpenAI + Render Backend
+// =====================================================
+// NOTESMATE AI — OPENAI + RENDER BACKEND
+// =====================================================
 
-const $ = (id) => document.getElementById(id);
+const id = (x) => document.getElementById(x);
 
 const local = [
   "localhost",
@@ -8,96 +10,152 @@ const local = [
   "[::1]"
 ].includes(location.hostname);
 
+const url =
+  "https://notesmate-ai-backend.onrender.com/importantQuestions";
+
+// Load existing CSS
+
 const css = document.createElement("link");
+
 css.rel = "stylesheet";
-css.href = new URL("./predictor.css", import.meta.url);
+
+css.href = new URL(
+  "./predictor.css",
+  import.meta.url
+);
+
 document.head.append(css);
 
 let closeActive = () => { };
 
+// =====================================================
+// OPEN PREDICTOR BUTTON
+// =====================================================
+
 document.addEventListener(
   "click",
   (e) => {
-    const opener = e.target.closest("#openAIPredictor");
 
-    if (!opener) return;
+    const button = e.target.closest("#openAIPredictor");
+
+    if (!button) return;
 
     e.preventDefault();
+
     e.stopImmediatePropagation();
 
-    openPredictor(opener);
+    closeActive();
+
+    openPredictor(button);
+
   },
   true
 );
 
-// Local Firebase Emulator Login
+// =====================================================
+// BACKEND REQUEST
+// =====================================================
 
-async function demoLogin(password) {
-  const response = await fetch(
-    "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=demo",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        email: "student@example.com",
-        password,
-        returnSecureToken: true
-      }),
-      redirect: "error"
-    }
-  );
+async function post(endpoint, body, headers = {}) {
 
-  const login = await response.json();
+  const response = await fetch(endpoint, {
 
-  if (!login.idToken) {
-    throw Error("Check your local test account.");
-  }
+    method: "POST",
 
-  return async (data) => {
-    const res = await fetch(
-      "http://127.0.0.1:5001/demo-notesmate/asia-south1/importantQuestions",
+    redirect: "error",
+
+    headers: {
+      "Content-Type": "application/json",
+      ...headers
+    },
+
+    body: JSON.stringify(body),
+
+    signal: AbortSignal.timeout(120000)
+
+  });
+
+  const json = await response.json().catch(() => null);
+
+  if (!response.ok || json?.error || !json) {
+
+    throw Object.assign(
+      new Error("Request failed"),
       {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + login.idToken
-        },
-        body: JSON.stringify({ data }),
-        signal: AbortSignal.timeout(65000),
-        redirect: "error"
+        code: "HTTP " + response.status,
+        details: json?.error?.details,
+        reason: json?.error?.message
       }
     );
 
-    const json = await res.json();
+  }
 
-    if (json.error) throw json.error;
+  return json;
 
-    return json.result;
-  };
 }
 
-// Open AI Predictor
+// =====================================================
+// PREDICTOR WORKSPACE
+// =====================================================
 
 function openPredictor(opener) {
 
-  closeActive();
+  const hero = id("spOverviewHero");
 
-  const hero = $("spOverviewHero");
-  const workspace = $("workspace");
+  const workspace = id("workspace");
 
   if (!hero || !workspace) return;
 
   const view = document.createElement("section");
 
   view.id = "nmPredict";
-  view.setAttribute("aria-label", "AI Questions Predictor");
+
+  view.setAttribute(
+    "aria-label",
+    "AI Questions Predictor"
+  );
+
+  // Generate radio buttons
+
+  const choices = (name, title, values, selected) =>
+
+    `<div role="radiogroup" aria-label="${title}">
+
+      <b>${title}</b>
+
+      <div class="npChoices">
+
+        ${values.map((n) => `
+
+          <label>
+
+            <input
+              type="radio"
+              name="${name}"
+              value="${n}"
+              ${n === selected ? "checked" : ""}
+            >
+
+            <span>${n}</span>
+
+          </label>
+
+        `).join("")}
+
+      </div>
+
+    </div>`;
+
+  // =====================================================
+  // PREDICTOR HTML
+  // =====================================================
 
   view.innerHTML = `
 
     <button type="button" class="npBack">
+
       ← Back to NotesMate AI
+
     </button>
 
     <div class="npSheet">
@@ -105,15 +163,19 @@ function openPredictor(opener) {
       <header>
 
         <div>
+
           <small>✦ &nbsp; NOTESMATE AI</small>
 
           <h2>AI Questions Predictor</h2>
 
           <p class="npCourse"></p>
+
         </div>
 
         <span class="npQuota">
+
           Checking usage…
+
         </span>
 
       </header>
@@ -121,6 +183,7 @@ function openPredictor(opener) {
       <form class="npDemo" hidden>
 
         <label>
+
           Local test · student@example.com
 
           <input
@@ -129,15 +192,28 @@ function openPredictor(opener) {
             autocomplete="off"
             placeholder="Emulator password only"
           >
+
         </label>
 
         <button>Connect emulator</button>
 
       </form>
 
+      <p class="npStatus" role="status"></p>
+
+      <button
+        type="button"
+        class="npSwitch retry"
+        hidden
+      >
+
+        Retry connection
+
+      </button>
+
       <form class="npForm">
 
-        <fieldset disabled>
+        <fieldset>
 
           <div class="npLine">
 
@@ -145,10 +221,12 @@ function openPredictor(opener) {
 
             <button
               type="button"
-              class="npSwitch"
+              class="npSwitch catalogToggle"
               hidden
             >
+
               Use course list
+
             </button>
 
           </div>
@@ -156,6 +234,7 @@ function openPredictor(opener) {
           <div class="npFields npManual">
 
             <label>
+
               Subject
 
               <input
@@ -164,9 +243,11 @@ function openPredictor(opener) {
                 placeholder="e.g. Cell Biology"
                 required
               >
+
             </label>
 
             <label>
+
               Unit (optional)
 
               <input
@@ -174,6 +255,7 @@ function openPredictor(opener) {
                 maxlength="200"
                 placeholder="e.g. Unit 2 · Organelles"
               >
+
             </label>
 
           </div>
@@ -181,28 +263,37 @@ function openPredictor(opener) {
           <div class="npFields npCatalog" hidden>
 
             <label>
+
               Subject
 
               <select disabled>
+
                 <option value="">
                   Loading subjects…
                 </option>
+
               </select>
+
             </label>
 
             <label>
+
               Unit (optional)
 
               <select disabled>
+
                 <option value="">
                   Choose a subject first
                 </option>
+
               </select>
+
             </label>
 
           </div>
 
           <label>
+
             Topic
 
             <input
@@ -211,62 +302,40 @@ function openPredictor(opener) {
               placeholder="e.g. Mitochondria"
               required
             >
+
           </label>
 
           <div class="npFields">
 
-            ${[
-      ["marks", "Marks per question", [2, 5, 10], 5],
-      ["count", "Number of questions", [1, 2, 3], 3],
-    ]
-      .map(
-        ([name, title, options, checked]) => `
+            ${choices(
+    "marks",
+    "Marks per question",
+    [2, 5, 10],
+    5
+  )}
 
-                <div
-                  role="radiogroup"
-                  aria-label="${title}"
-                >
-
-                  <b>${title}</b>
-
-                  <div class="npChoices">
-
-                    ${options.map((n) => `
-
-                      <label>
-
-                        <input
-                          type="radio"
-                          name="${name}"
-                          value="${n}"
-                          ${n === checked ? "checked" : ""}
-                        >
-
-                        <span>${n}</span>
-
-                      </label>
-
-                    `).join("")}
-
-                  </div>
-
-                </div>
-
-              `
-      )
-      .join("")}
+            ${choices(
+    "count",
+    "Number of questions",
+    [1, 2, 3],
+    3
+  )}
 
           </div>
 
           <div class="npFoot">
 
             <p>
-              One request per set, including failed AI attempts.
-              Resets at 05:30 IST.
+
+              One request per set, including failed AI
+              attempts. Resets at 05:30 IST.
+
             </p>
 
-            <button class="npGo">
-              ✦ &nbsp; Predict Questions
+            <button class="npGo" disabled>
+
+              Connecting…
+
             </button>
 
           </div>
@@ -274,8 +343,6 @@ function openPredictor(opener) {
         </fieldset>
 
       </form>
-
-      <p role="status" class="npStatus"></p>
 
     </div>
 
@@ -285,141 +352,216 @@ function openPredictor(opener) {
     ></section>
 
     <p class="npNote">
-      AI practice questions may contain errors.
+
+      AI answers may contain errors.
       Exam questions are not guaranteed.
-      Only your subject, unit, topic, marks and count
-      go to the AI provider. Avoid personal details.
+      Avoid entering personal information.
+
     </p>
 
   `;
 
-  const q = (sel) => view.querySelector(sel);
+  // =====================================================
+  // SELECT ELEMENTS
+  // =====================================================
+
+  const q = (selector) =>
+    view.querySelector(selector);
 
   const form = q(".npForm");
+
   const field = q("fieldset");
-  const status = q(".npStatus");
+
   const go = q(".npGo");
-  const remaining = q(".npQuota");
-  const results = q(".npResults");
+
+  const status = q(".npStatus");
+
+  const badge = q(".npQuota");
+
+  const retry = q(".retry");
 
   const demo = q(".npDemo");
-  const toggle = q(".npSwitch");
+
+  const results = q(".npResults");
+
+  const toggle = q(".catalogToggle");
+
   const manual = q(".npManual");
+
   const catalog = q(".npCatalog");
 
-  const [subject, unit] = catalog.querySelectorAll("select");
+  const [subject, unit] =
+    catalog.querySelectorAll("select");
 
-  const context = () =>
-    [
-      $("courseTitle")?.textContent.trim(),
-      $("semesterTitle")?.textContent.trim()
-    ]
-      .filter(Boolean)
-      .join("  ·  ");
+  // =====================================================
+  // COURSE AND SEMESTER
+  // =====================================================
+
+  const context = () => [
+
+    id("courseTitle"),
+
+    id("semesterTitle")
+
+  ]
+
+    .map((element) =>
+      element?.textContent.trim()
+    )
+
+    .filter(Boolean)
+
+    .join(" · ");
 
   const label = context();
 
   q(".npCourse").textContent = label;
 
+  // =====================================================
+  // APPLICATION STATE
+  // =====================================================
+
   let alive = true;
-  let call;
-  let clock;
-  let stop = () => { };
-  let unsubscribe = () => { };
-  let usage;
+
   let busy = false;
+
+  let connecting = false;
+
+  let call;
+
+  let timer;
+
+  let stop;
+
+  let off;
+
   let until = 0;
+
+  let quota;
+
+  let uid;
 
   hero.append(view);
 
   workspace.classList.add("npOpen");
 
-  const watcher = new MutationObserver(() => {
+  // =====================================================
+  // WORKSPACE OBSERVER
+  // =====================================================
+
+  const observer = new MutationObserver(() => {
 
     if (
+
+      !view.isConnected ||
+
       hero.hidden ||
+
       workspace.hidden ||
-      workspace.hasAttribute("inert") ||
-      label !== context() ||
-      !view.isConnected
+
+      workspace.inert ||
+
+      context() !== label
+
     ) {
-      close(false);
+
+      close();
+
     }
 
   });
 
-  for (const el of [
-    workspace,
+  for (const element of [
+
     hero,
-    $("courseTitle"),
-    $("semesterTitle")
+
+    workspace,
+
+    id("courseTitle"),
+
+    id("semesterTitle")
+
   ]) {
 
-    if (el) {
+    if (!element) continue;
 
-      watcher.observe(el, {
-        attributes: true,
-        attributeFilter: ["hidden", "inert"],
-        childList: true,
-        subtree: el !== workspace && el !== hero,
-        characterData: true
-      });
+    observer.observe(element, {
+
+      attributeFilter: ["hidden", "inert"],
+
+      childList: true,
+
+      subtree: true,
+
+      characterData: true
+
+    });
+
+  }
+
+  // =====================================================
+  // CLOSE PREDICTOR
+  // =====================================================
+
+  function escape(e) {
+
+    if (
+
+      e.key === "Escape" &&
+
+      !document.querySelector("dialog[open]")
+
+    ) {
+
+      close(true);
 
     }
 
   }
 
-  const escape = (e) => {
-
-    if (
-      e.key === "Escape" &&
-      !document.querySelector("dialog[open]")
-    ) {
-      close(true);
-    }
-
-  };
-
-  function close(focus) {
+  function close(focus = false) {
 
     if (!alive) return;
 
     alive = false;
 
-    watcher.disconnect();
+    observer.disconnect();
 
-    stop();
-    unsubscribe();
+    clearInterval(timer);
 
-    clearInterval(clock);
+    off?.();
 
-    document.removeEventListener("keydown", escape);
+    if (typeof stop === "function") {
+
+      stop();
+
+    }
+
+    document.removeEventListener(
+      "keydown",
+      escape
+    );
 
     workspace.classList.remove("npOpen");
 
     view.remove();
 
-    call = null;
-
     closeActive = () => { };
 
-    if (focus) {
+    if (focus && opener.isConnected) {
 
-      opener.focus({
-        preventScroll: true
-      });
-
-      opener.scrollIntoView({
-        block: "center"
-      });
+      opener.focus();
 
     }
 
   }
 
-  closeActive = () => close(false);
+  closeActive = () => close();
 
-  document.addEventListener("keydown", escape);
+  document.addEventListener(
+    "keydown",
+    escape
+  );
 
   q(".npBack").onclick = () => close(true);
 
@@ -431,243 +573,530 @@ function openPredictor(opener) {
     block: "start"
   });
 
-  // Subject selection
-
-  function mode(useList) {
-
-    manual.hidden = useList;
-
-    catalog.hidden = !useList;
-
-    for (const el of manual.querySelectorAll("input")) {
-      el.disabled = useList;
-    }
-
-    toggle.textContent = useList
-      ? "Enter manually"
-      : "Use course list";
-
-  }
-
-  toggle.onclick = () => mode(catalog.hidden);
-
-  // Daily usage and cooldown
+  // =====================================================
+  // BUTTON STATE AND COOLDOWN
+  // =====================================================
 
   function update() {
 
-    const seconds = Math.max(
+    const wait = Math.max(
+
       0,
-      Math.ceil((until - Date.now()) / 1000)
+
+      Math.ceil(
+        (until - Date.now()) / 1000
+      )
+
     );
 
+    if (!wait) {
+
+      clearInterval(timer);
+
+    }
+
     go.disabled =
+
       busy ||
+
       !call ||
-      seconds > 0 ||
-      usage?.remaining === 0;
+
+      wait > 0 ||
+
+      quota?.remaining === 0;
 
     go.textContent = busy
-      ? "Preparing questions…"
-      : usage?.remaining === 0
-        ? "Daily limit reached"
-        : seconds
-          ? "Try again in " + seconds + "s"
-          : results.childElementCount
-            ? "✦ Regenerate"
-            : "✦ Predict Questions";
 
-    if (!seconds) {
-      clearInterval(clock);
-    }
+      ? "Preparing questions…"
+
+      : connecting
+
+        ? "Connecting…"
+
+        : !call
+
+          ? "Connect first"
+
+          : !quota.remaining
+
+            ? "Daily limit reached"
+
+            : wait
+
+              ? "Try again in " + wait + "s"
+
+              : results.childElementCount
+
+                ? "✦ Regenerate"
+
+                : "✦ Predict Questions";
 
   }
 
-  function quota(u) {
+  // =====================================================
+  // DAILY USAGE LIMIT
+  // =====================================================
 
-    if (!u || !Number.isInteger(u.remaining)) {
-      throw Error("Missing usage");
+  function setQuota(u) {
+
+    if (
+
+      !Number.isInteger(u?.remaining) ||
+
+      !Number.isInteger(u.limit)
+
+    ) {
+
+      throw Error("Invalid usage");
+
     }
 
-    usage = u;
+    quota = u;
 
-    remaining.textContent =
+    badge.textContent =
+
       u.remaining +
+
       " / " +
+
       u.limit +
+
       " requests left today";
 
-    until = Date.now() + u.wait * 1000;
+    until =
 
-    clearInterval(clock);
+      Date.now() +
 
-    if (u.wait) {
-      clock = setInterval(update, 500);
+      1000 * (Number(u.wait) || 0);
+
+    clearInterval(timer);
+
+    if (until > Date.now()) {
+
+      timer = setInterval(update, 500);
+
     }
 
-    update();
+    retry.hidden = !!u.remaining || local;
+
+    retry.textContent = "Refresh usage";
 
   }
 
-  // Connect to backend
+  // =====================================================
+  // ERROR HANDLING
+  // =====================================================
 
-  async function connect(fn) {
+  function fail(error) {
 
-    const result = await fn({
-      action: "usage"
-    });
+    const code =
+
+      error.code ||
+
+      error.name ||
+
+      "network";
+
+    const messages = {
+
+      "HTTP 401":
+
+        "Login or App Check failed. Sign in again.",
+
+      "HTTP 403":
+
+        error.reason === "Profile required"
+
+          ? "Student profile missing."
+
+          : "Access denied. Check portal origin.",
+
+      "HTTP 429":
+
+        "Wait for the cooldown or daily reset.",
+
+      "HTTP 500":
+
+        "Backend error. Check Firestore access.",
+
+      "HTTP 503":
+
+        "Generation unavailable. Check Render logs.",
+
+      "TimeoutError":
+
+        "Request timed out. Check usage before retrying.",
+
+      "SIGN_IN":
+
+        "Sign in and reopen Predictor.",
+
+      "APP_CHECK":
+
+        "Check reCAPTCHA and Firebase App Check.",
+
+      "TypeError":
+
+        "Network request failed. Check your connection."
+
+    };
+
+    status.textContent =
+
+      (messages[code] ||
+
+        "Request failed. Check the connection.") +
+
+      " (" + code + ")";
+
+    console.error(
+      "NotesMate AI error:",
+      code
+    );
+
+    if (error.details?.limit) {
+
+      setQuota(error.details);
+
+    }
+
+    if (
+
+      !call ||
+
+      [
+
+        "HTTP 401",
+
+        "HTTP 403",
+
+        "SIGN_IN",
+
+        "APP_CHECK"
+
+      ].includes(code) ||
+
+      String(code).startsWith("appCheck/")
+
+    ) {
+
+      call = null;
+
+      badge.textContent = "Check connection";
+
+      retry.hidden = local;
+
+      retry.textContent = "Retry connection";
+
+      demo.hidden = !local;
+
+    }
+
+  }
+
+  // =====================================================
+  // LIVE FIREBASE AUTHENTICATION
+  // =====================================================
+
+  async function liveClient() {
+
+    const [
+
+      {
+        auth,
+        appCheck,
+        onAuthStateChanged
+      },
+
+      {
+        getToken
+      }
+
+    ] = await Promise.all([
+
+      import("./firebase-config.js"),
+
+      import(
+        "https://www.gstatic.com/firebasejs/11.10.0/firebase-app-check.js"
+      )
+
+    ]);
+
+    await auth.authStateReady();
 
     if (!alive) return;
 
-    call = fn;
+    const user = auth.currentUser;
 
-    quota(result.usage);
+    if (!user) {
 
-    demo.hidden = true;
+      throw {
+        code: "SIGN_IN"
+      };
 
-    field.disabled = false;
+    }
 
-    status.textContent = local
-      ? "Demo account connected · May use paid AI credits."
-      : "";
+    if (!appCheck) {
 
-  }
+      throw {
+        code: "APP_CHECK"
+      };
 
-  // Local testing
+    }
 
-  if (local) {
+    uid = user.uid;
 
-    remaining.textContent = "Local test";
+    off?.();
 
-    demo.hidden = false;
+    off = onAuthStateChanged(
+      auth,
+      (currentUser) => {
 
-    demo.onsubmit = async (e) => {
+        if (currentUser?.uid !== uid) {
 
-      e.preventDefault();
+          close();
 
-      const button = demo.querySelector("button");
-      const input = demo.querySelector("input");
-
-      button.disabled = true;
-
-      status.textContent = "Connecting…";
-
-      try {
-
-        await connect(await demoLogin(input.value));
-
-      } catch (error) {
-
-        console.error("Predictor connection error:", error);
-
-        alert(
-          "Connection Failed: " +
-          (error.message || error.status || "Unknown error")
-        );
-
-      } finally {
-
-        input.value = "";
-
-        button.disabled = false;
+        }
 
       }
+    );
+
+    // Direct connection to Render backend
+
+    return async (data) => {
+
+      if (auth.currentUser?.uid !== user.uid) {
+
+        throw {
+          code: "SIGN_IN"
+        };
+
+      }
+
+      const [token, check] = await Promise.all([
+
+        user.getIdToken(),
+
+        getToken(appCheck)
+
+      ]);
+
+      if (!check?.token) {
+
+        throw {
+          code: "APP_CHECK"
+        };
+
+      }
+
+      if (
+
+        !alive ||
+
+        auth.currentUser?.uid !== user.uid
+
+      ) {
+
+        throw {
+          code: "SIGN_IN"
+        };
+
+      }
+
+      const json = await post(
+
+        url,
+
+        {
+          data
+        },
+
+        {
+
+          Authorization: "Bearer " + token,
+
+          "X-Firebase-AppCheck": check.token
+
+        }
+
+      );
+
+      return json.result;
 
     };
 
   }
 
-  // ============================================
-  // FIREBASE LOGIN + RENDER OPENAI CONNECTION
-  // ============================================
+  // =====================================================
+  // LOCAL FIREBASE EMULATOR
+  // =====================================================
 
-  (async () => {
+  async function emulator(password) {
+
+    const login = await post(
+
+      "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=demo",
+
+      {
+
+        email: "student@example.com",
+
+        password,
+
+        returnSecureToken: true
+
+      }
+
+    );
+
+    return async (data) => {
+
+      const response = await post(
+
+        "http://127.0.0.1:5001/demo-notesmate/asia-south1/importantQuestions",
+
+        {
+          data
+        },
+
+        {
+
+          Authorization: "Bearer " + login.idToken
+
+        }
+
+      );
+
+      return response.result;
+
+    };
+
+  }
+
+  // =====================================================
+  // CONNECT TO NOTESMATE AI
+  // =====================================================
+
+  async function connect(password) {
+
+    if (connecting || busy || !alive) return;
+
+    connecting = true;
+
+    call = null;
+
+    retry.hidden = true;
+
+    demo.querySelector("button").disabled = true;
+
+    badge.textContent = "Checking usage…";
+
+    status.textContent =
+
+      "Connecting… You can fill in the form now.";
+
+    update();
 
     try {
 
-      const {
-        app,
-        auth,
-        onAuthStateChanged
-      } = await import("./firebase-config.js");
+      const client = local
+
+        ? await emulator(password)
+
+        : await liveClient();
 
       if (!alive) return;
 
-      await auth.authStateReady();
+      const result = await client({
 
-      if (!alive) return;
-
-      const uid = auth.currentUser?.uid;
-
-      unsubscribe = onAuthStateChanged(auth, (u) => {
-
-        if (u?.uid !== uid) {
-          close(false);
-        }
+        action: "usage"
 
       });
 
-      if (!local) {
-
-        if (!uid) {
-          throw Error("Sign in first");
-        }
-
-        status.textContent =
-          "Connecting to NotesMate AI… The first connection can take a minute.";
-
-        const {
-          getFunctions,
-          httpsCallableFromURL
-        } = await import(
-          "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js"
-        );
-
-        const predict = httpsCallableFromURL(
-
-          getFunctions(app, "asia-south1"),
-
-          "https://notesmate-ai-backend.onrender.com/importantQuestions",
-
-          {
-            timeout: 120000
-          }
-
-        );
-
-        await connect(
-          async (data) => (await predict(data)).data
-        );
-
-      }
-
-    } catch (err) {
-
       if (!alive) return;
 
-      if (!local) {
+      setQuota(result?.usage);
 
-        remaining.textContent = "Offline";
+      call = client;
 
-        status.textContent =
-          err.message === "Sign in first"
-            ? "Sign in and reopen Predictor."
-            : "Connection failed (" +
-            (err.code || "network") +
-            "). Reopen Predictor to retry.";
+      demo.hidden = true;
+
+      status.textContent = local
+
+        ? "Local emulator connected."
+
+        : "";
+
+    } catch (error) {
+
+      if (alive) {
+
+        fail(error);
 
       }
 
-      return;
+    } finally {
+
+      connecting = false;
+
+      demo.querySelector("button").disabled = false;
+
+      update();
 
     }
 
-    // Academic course and semester filters
+  }
+
+  // Retry connection
+
+  retry.onclick = () => connect();
+
+  // Automatically connect on live website
+
+  if (local) {
+
+    demo.hidden = false;
+
+    badge.textContent = "Local test";
+
+    update();
+
+    demo.onsubmit = (e) => {
+
+      e.preventDefault();
+
+      const input = demo.querySelector("input");
+
+      connect(input.value);
+
+      input.value = "";
+
+    };
+
+  } else {
+
+    connect();
+
+  }
+
+  // =====================================================
+  // AUTOMATIC SUBJECT AND UNIT LOADING
+  // =====================================================
+
+  async function loadCourses() {
 
     try {
 
       const [
-        { getCourseByName },
-        { connectAcademicFilters }
+
+        {
+          getCourseByName
+        },
+
+        {
+          connectAcademicFilters
+        }
+
       ] = await Promise.all([
 
         import("./academic-config.js"),
@@ -679,18 +1108,34 @@ function openPredictor(opener) {
       if (!alive) return;
 
       const course = getCourseByName(
-        $("courseTitle").textContent.trim()
+
+        id("courseTitle")?.textContent.trim()
+
       );
 
       const semester =
-        $("semesterTitle").textContent.match(/\d+/)?.[0];
+
+        id("semesterTitle")
+
+          ?.textContent.match(/\d+/)?.[0];
 
       if (!course || !semester) return;
 
-      stop = connectAcademicFilters(subject, unit, {
-        courseId: course.id,
-        semester
-      });
+      stop = connectAcademicFilters(
+
+        subject,
+
+        unit,
+
+        {
+
+          courseId: course.id,
+
+          semester
+
+        }
+
+      );
 
       toggle.hidden = false;
 
@@ -700,153 +1145,299 @@ function openPredictor(opener) {
 
     }
 
-  })();
+  }
 
-  // Clear previous results
+  loadCourses();
 
-  function clearResults() {
+  // =====================================================
+  // CLEAR OLD RESULTS
+  // =====================================================
+
+  function clear() {
 
     results.replaceChildren();
+
+    if (call && !busy) {
+
+      status.textContent = "";
+
+    }
 
     update();
 
   }
 
-  form.oninput = clearResults;
+  form.oninput = clear;
 
-  toggle.addEventListener("click", clearResults);
+  // =====================================================
+  // MANUAL AND COURSE LIST SWITCH
+  // =====================================================
 
-  // Create elements safely
+  toggle.onclick = () => {
 
-  function add(parent, tag, text) {
+    const list = catalog.hidden;
 
-    const el = document.createElement(tag);
+    manual.hidden = list;
 
-    el.textContent = text;
+    catalog.hidden = !list;
 
-    parent.append(el);
+    for (
 
-    return el;
+      const input of manual.querySelectorAll("input")
+
+    ) {
+
+      input.disabled = list;
+
+    }
+
+    toggle.textContent = list
+
+      ? "Enter manually"
+
+      : "Use course list";
+
+    clear();
+
+  };
+
+  // =====================================================
+  // SAFE HTML ELEMENT CREATION
+  // =====================================================
+
+  function add(parent, tag, text = "") {
+
+    const element = document.createElement(tag);
+
+    element.textContent = text;
+
+    parent.append(element);
+
+    return element;
 
   }
 
-  // Display AI Questions and Answers
+  // =====================================================
+  // DISPLAY QUESTIONS AND ANSWERS
+  // =====================================================
 
   function show(items, data) {
 
     results.replaceChildren();
 
-    add(results, "h3", "Predicted Questions");
-
     add(
+
       results,
-      "p",
-      data.topic + " · " + data.marks + " marks each"
+
+      "h3",
+
+      "Practice Questions"
+
     );
 
-    items.forEach(({ question, answer }, i) => {
+    add(
 
-      const card = add(results, "article", "");
+      results,
 
-      add(
-        card,
-        "small",
-        "QUESTION " + String(i + 1).padStart(2, "0")
-      );
+      "p",
 
-      add(card, "h4", question);
+      data.topic +
 
-      const reveal = add(card, "details", "");
+      " · " +
 
-      add(reveal, "summary", "Show answer");
+      data.marks +
 
-      reveal.ontoggle = () => {
+      " marks each"
 
-        reveal.firstChild.textContent = reveal.open
-          ? "Hide answer"
-          : "Show answer";
+    );
 
-      };
+    items.forEach(
 
-      const copy = add(
-        reveal,
-        "button",
-        "Copy answer"
-      );
+      ({ question, answer }, i) => {
 
-      const text = answer.replace(
-        /([.!?]) +(?=\d{1,2}\.\s)/g,
-        "$1\n"
-      );
+        const card = add(
 
-      add(reveal, "p", text);
+          results,
 
-      copy.onclick = async () => {
+          "article"
 
-        try {
+        );
 
-          await navigator.clipboard.writeText(text);
+        add(
 
-          copy.textContent = "Copied ✓";
+          card,
 
-        } catch {
+          "small",
 
-          copy.textContent = "Select the text to copy";
+          "QUESTION " +
 
-        }
+          String(i + 1).padStart(2, "0")
 
-      };
+        );
 
-    });
+        add(
+
+          card,
+
+          "h4",
+
+          question
+
+        );
+
+        const details = add(
+
+          card,
+
+          "details"
+
+        );
+
+        const summary = add(
+
+          details,
+
+          "summary",
+
+          "Show answer"
+
+        );
+
+        details.ontoggle = () => {
+
+          summary.textContent = details.open
+
+            ? "Hide answer"
+
+            : "Show answer";
+
+        };
+
+        const copy = add(
+
+          details,
+
+          "button",
+
+          "Copy answer"
+
+        );
+
+        const text = answer.replace(
+
+          /([.!?]) +(?=\d{1,2}\.\s)/g,
+
+          "$1\n"
+
+        );
+
+        const answerElement = add(
+
+          details,
+
+          "p",
+
+          text
+
+        );
+
+        answerElement.style.whiteSpace = "pre-wrap";
+
+        copy.onclick = async () => {
+
+          try {
+
+            await navigator.clipboard.writeText(text);
+
+            copy.textContent = "Copied ✓";
+
+          } catch {
+
+            copy.textContent =
+
+              "Select the text to copy";
+
+          }
+
+        };
+
+      }
+
+    );
 
     results.scrollIntoView({
+
       block: "nearest"
+
     });
 
   }
 
-  // ============================================
-  // GENERATE QUESTIONS
-  // ============================================
+  // =====================================================
+  // GENERATE AI QUESTIONS
+  // =====================================================
 
   form.onsubmit = async (e) => {
 
     e.preventDefault();
 
-    if (busy || !call || go.disabled) return;
+    if (!call || busy || go.disabled) return;
 
     const data = Object.fromEntries(
+
       new FormData(form)
+
     );
+
+    // Course list selection
 
     if (!catalog.hidden) {
 
       data.subject = subject.value
+
         ? subject.selectedOptions[0].textContent
+
         : "";
 
       data.unit = unit.value
+
         ? unit.selectedOptions[0].textContent
+
         : "";
 
     }
 
-    data.subject = data.subject.trim();
+    // Clean input fields
 
-    data.topic = data.topic.trim();
+    for (const key of [
 
-    data.unit = data.unit.trim();
+      "subject",
+
+      "unit",
+
+      "topic"
+
+    ]) {
+
+      data[key] = (data[key] || "").trim();
+
+    }
 
     data.count = Number(data.count);
+
+    // Validation
 
     if (!data.subject || !data.topic) {
 
       status.textContent =
-        "Choose a subject or enter one manually, then add your topic.";
+
+        "Choose a subject and enter a topic.";
 
       return;
 
     }
+
+    // Prevent duplicate requests
 
     busy = true;
 
@@ -854,40 +1445,43 @@ function openPredictor(opener) {
 
     update();
 
-    status.textContent = "Preparing your practice set…";
+    status.textContent =
+
+      "Preparing your practice set…";
 
     try {
 
-      const res = await call(data);
+      const response = await call(data);
 
       if (!alive) return;
 
-      quota(res.usage);
+      setQuota(response?.usage);
 
-      if (res.items?.length !== data.count) {
-        throw Error("Invalid question count");
+      if (
+
+        !Array.isArray(response.items) ||
+
+        response.items.length !== data.count
+
+      ) {
+
+        throw Error("Invalid question response");
+
       }
 
-      status.textContent = "Your questions are ready.";
-
-      show(res.items, data);
-
-    } catch (err) {
-
-      if (!alive) return;
-
-      if (err.details?.limit) {
-        quota(err.details);
-      }
+      show(response.items, data);
 
       status.textContent =
-        usage?.remaining === 0
-          ? "Daily limit reached. Reopen after 05:30 IST."
-          : String(err.status || err.code)
-            .toLowerCase()
-            .includes("resource")
-            ? "Wait for the countdown before trying again."
-            : "Could not generate this set. Check your connection and try again.";
+
+        "Your questions are ready.";
+
+    } catch (error) {
+
+      if (alive) {
+
+        fail(error);
+
+      }
 
     } finally {
 
