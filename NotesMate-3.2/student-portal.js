@@ -2363,7 +2363,63 @@ function openSettings() {
    Session-only in this phase.
    No persistent storage or Firebase write.
 ========================================================= */
+// =====================================================
+// NOTESMATE 3.3
+// ACCOUNT BASED THEME STORAGE
+// =====================================================
 
+function nmGetSavedTheme(uid) {
+
+    if (!uid) return "dark";
+
+    try {
+
+        const savedTheme = localStorage.getItem(
+
+            "notesmate_theme_" + uid
+
+        );
+
+        return savedTheme === "light"
+
+            ? "light"
+
+            : "dark";
+
+    } catch {
+
+        return "dark";
+
+    }
+
+}
+
+
+function nmSaveTheme(uid, theme) {
+
+    if (!uid) return;
+
+    try {
+
+        localStorage.setItem(
+
+            "notesmate_theme_" + uid,
+
+            theme === "light"
+
+                ? "light"
+
+                : "dark"
+
+        );
+
+    } catch {
+
+        // Continue if browser storage is unavailable.
+
+    }
+
+}
 function applyTheme(theme) {
 
     if (!isAvailable()) return;
@@ -2375,7 +2431,15 @@ function applyTheme(theme) {
             ? "light"
 
             : "dark";
+    // Save selected theme for current student
 
+    nmSaveTheme(
+
+        state.user?.uid,
+
+        state.theme
+
+    );
     E.workspace.dataset.spTheme =
 
         state.theme;
@@ -2898,11 +2962,19 @@ export function renderStudentPortal({
 
         state.user?.uid !== user.uid;
 
+    // =====================================================
+    // RESTORE PREVIOUSLY SELECTED THEME
+    // =====================================================
+
     if (newSession) {
 
         clearStudentPortal();
 
-        state.theme = "dark";
+        state.theme = nmGetSavedTheme(
+
+            user.uid
+
+        );
 
     }
 

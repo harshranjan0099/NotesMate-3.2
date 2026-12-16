@@ -23,7 +23,7 @@ import {
 
   clearStudentPortal
 
-} from './student-portal.js?v=32';
+} from './student-portal.js?v=33';
 
 const $ = s => document.querySelector(s);
 

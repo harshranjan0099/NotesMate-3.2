@@ -1,3 +1,4 @@
+import { setupEditor } from "./bank-ui.js?v=6";
 // =====================================================
 // NOTESMATE IMPORTANT QUESTIONS BANK
 // ADMIN MANAGEMENT SYSTEM
@@ -43,7 +44,7 @@ import {
     question,
     fonts
 
-} from "./bank-ui.js?v=5";
+} from "./bank-ui.js?v=6";
 
 
 // =====================================================
@@ -508,9 +509,11 @@ async function parse(file) {
 
         return {
 
-            question: row.question.trim(),
+            question: row.question,
 
-            answer: row.answer.trim(),
+            answer: row.answer,
+
+            runs: "[]",
 
             marks: String(row.marks).trim(),
 
@@ -524,7 +527,7 @@ async function parse(file) {
 
                 ? row.font
 
-                : fonts[0],
+                : "cursive",
 
             diagrams: Array.isArray(row.diagrams)
 
@@ -2181,93 +2184,20 @@ function studio(
     answer.maxLength = 20000;
 
 
-    font.onchange = () => {
-
-        answer.style.fontFamily = font.value;
-
-    };
-
-
     // =====================================================
-    // 10. TEXT FORMATTING TOOLBAR
+    // NOTESMATE 3.3
+    // ADVANCED ANSWER FORMATTING
     // =====================================================
 
-    for (const [label, token] of [
+    const editor = setupEditor(
 
-        ["Bold", "**"],
+        answer,
 
-        ["Italic", "*"],
+        font,
 
-        ["Underline", "__"],
+        toolbar
 
-        ["Highlight", "=="],
-
-        ["Heading", "## "],
-
-        ["Point", "1. "]
-
-    ]) {
-
-        btn(toolbar, label, () => {
-
-            const start = answer.selectionStart;
-
-            const end = answer.selectionEnd;
-
-            const text = answer.value.slice(
-
-                start,
-
-                end
-
-            ) || "Text";
-
-
-            answer.setRangeText(
-
-                token +
-
-                text +
-
-                (
-
-                    token.endsWith(" ")
-
-                        ? ""
-
-                        : token
-
-                ),
-
-                start,
-
-                end,
-
-                "end"
-
-            );
-
-
-            answer.focus();
-
-
-            answer.setSelectionRange(
-
-                start + token.length,
-
-                start + token.length + text.length
-
-            );
-
-        });
-
-    }
-
-
-    // =====================================================
-    // 11. TOPIC DIAGRAM LIBRARY
-    // =====================================================
-
+    );
     const figures = el(
 
         card,
@@ -2857,9 +2787,11 @@ function studio(
 
             updated: editing?.updated,
 
-            question: prompt.value.trim(),
+            question: prompt.value,
 
-            answer: answer.value.trim(),
+            answer: answer.value,
+
+            runs: editor.save(),
 
             marks: mark.value,
 
@@ -2901,9 +2833,9 @@ function studio(
 
             row?.priority || "Important";
 
-        font.value = row?.font || fonts[0];
+        font.value = row?.font || "cursive";
 
-        font.onchange();
+        editor.load(row);
 
         attached = [
 
@@ -4116,9 +4048,13 @@ function studio(
 
                             ...row,
 
-                            question: prompt.value.trim(),
+                            question: prompt.value,
 
-                            answer: solution.value.trim(),
+                            answer: solution.value,
+
+                            runs: "[]",
+
+                            font: "cursive",
 
                             published: false
 

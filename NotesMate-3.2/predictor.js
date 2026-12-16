@@ -27,7 +27,7 @@ import {
   question,
   modal
 
-} from "./bank-ui.js?v=5";
+} from "./bank-ui.js?v=6";
 
 
 // =====================================================
@@ -1690,45 +1690,33 @@ function render(page) {
     display(response.usage);
 
 
-    if (response.progress) {
+    // =====================================================
+    // CLEAN QUESTION GENERATION INTERFACE
+    // =====================================================
 
-      notice.textContent =
+    if (
 
-        response.remaining +
+      response.progress ||
 
-        " unseen questions in this topic · " +
+      response.items.length ||
 
-        response.matched +
+      mastered
 
-        " match your selected marks.";
+    ) {
 
-    } else if (response.items.length) {
-
-      notice.textContent =
-
-        response.items.length +
-
-        " questions received · " +
-
-        response.remaining +
-
-        " remaining in this topic.";
+      notice.textContent = "";
 
     } else if (!response.usage.remaining) {
 
       notice.textContent =
 
-        "Daily limit reached. Your limit resets at 5:30 AM IST.";
-
-    } else if (!mastered) {
-
-      notice.textContent =
-
-        "No unseen questions for these marks. Try Mixed Marks.";
+        "Daily limit reached. Resets at 5:30 AM IST.";
 
     } else {
 
-      notice.textContent = "";
+      notice.textContent =
+
+        "Try Mixed Marks.";
 
     }
 

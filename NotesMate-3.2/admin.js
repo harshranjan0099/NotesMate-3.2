@@ -2740,7 +2740,7 @@ registerAdminModule(
 
             const module = await import(
 
-                "./bank-admin.js?v=5"
+                "./bank-admin.js?v=6"
 
             );
 
@@ -2884,7 +2884,7 @@ registerAdminModule(
 
             const module = await import(
 
-                "./bank-admin.js?v=5"
+                "./bank-admin.js?v=6"
 
             );
 

@@ -227,9 +227,14 @@ const appCheck = initialiseAppProtection(app);
    - No shared local authentication persistence
 ========================================================= */
 
+// =====================================================
+// NOTESMATE 3.3
+// STUDENT PERSISTENT LOGIN
+// =====================================================
+
 const auth = initializeAuth(app, {
 
-    persistence: browserSessionPersistence,
+    persistence: browserLocalPersistence,
 
     popupRedirectResolver: browserPopupRedirectResolver
 

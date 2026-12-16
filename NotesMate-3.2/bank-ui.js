@@ -25,7 +25,7 @@ css.rel = "stylesheet";
 
 css.href = new URL(
 
-    "./bank.css?v=5",
+    "./bank.css?v=6",
 
     import.meta.url
 
@@ -1299,13 +1299,31 @@ export function question(
 
     // Display formatted solution
 
-    rich(
+    if (row.runs) {
 
-        answer,
+        paintAnswer(
 
-        row.answer
+            answer,
 
-    );
+            row.answer,
+
+            JSON.parse(row.runs),
+
+            row.font
+
+        );
+
+    } else {
+
+        rich(
+
+            answer,
+
+            row.answer
+
+        );
+
+    }
 
 
     // =====================================================
@@ -1377,7 +1395,578 @@ export function question(
     };
 
 }
+// =====================================================
+// NOTESMATE 3.3
+// SELECTED TEXT FORMATTING ENGINE
+// =====================================================
 
+export function paintAnswer(
+
+    box,
+    text,
+    runs,
+    base
+
+) {
+
+    box.replaceChildren();
+
+    box.style.fontFamily = fonts.includes(base)
+
+        ? base
+
+        : "cursive";
+
+    let position = 0;
+
+
+    for (const [end, font, mask] of runs) {
+
+        const span = el(
+
+            box,
+
+            "span",
+
+            text.slice(position, end)
+
+        );
+
+
+        if (fonts.includes(font)) {
+
+            span.style.fontFamily = font;
+
+        }
+
+
+        if (mask & 1) {
+
+            span.style.fontWeight = "900";
+
+        }
+
+
+        if (mask & 2) {
+
+            span.style.fontStyle = "italic";
+
+        }
+
+
+        if (mask & 4) {
+
+            span.style.textDecoration = "underline";
+
+        }
+
+
+        if (mask & 8) {
+
+            span.style.background = "#ffeb91";
+
+            span.style.color = "#182038";
+
+        }
+
+
+        if (mask & 16) {
+
+            span.style.fontSize = "1.2em";
+
+        }
+
+
+        position = end;
+
+    }
+
+
+    box.append(
+
+        document.createTextNode(
+
+            text.slice(position)
+
+        )
+
+    );
+
+}
+
+
+// =====================================================
+// ADMIN SELECTED TEXT EDITOR
+// =====================================================
+
+export function setupEditor(
+
+    answer,
+    font,
+    toolbar
+
+) {
+
+    const panel = el(
+
+        toolbar,
+        "div",
+        "",
+        "qbTools"
+
+    );
+
+
+    const picker = field(
+
+        panel,
+
+        "Selected text",
+
+        "select",
+
+        fonts,
+
+        "Choose font"
+
+    );
+
+
+    const preview = document.createElement(
+
+        "div"
+
+    );
+
+
+    preview.className = "qbProof";
+
+
+    answer.parentElement.after(preview);
+
+
+    let styles = [];
+
+    let old = "";
+
+    let start = 0;
+
+    let end = 0;
+
+    let legacy = false;
+
+
+    const blank = ["", 0];
+
+
+    // COMPRESS FORMATTING DATA
+
+    function runs() {
+
+        const result = [];
+
+        for (
+
+            let i = 0;
+
+            i < styles.length;
+
+            i++
+
+        ) {
+
+            const [family, mask] = styles[i];
+
+            const last = result.at(-1);
+
+
+            if (
+
+                last &&
+
+                last[1] === family &&
+
+                last[2] === mask
+
+            ) {
+
+                last[0]++;
+
+            } else {
+
+                result.push([
+
+                    i + 1,
+
+                    family,
+
+                    mask
+
+                ]);
+
+            }
+
+        }
+
+        return result;
+
+    }
+
+
+    // LIVE ANSWER PREVIEW
+
+    function show() {
+
+        preview.hidden = !answer.value;
+
+        answer.style.fontFamily = font.value;
+
+        paintAnswer(
+
+            preview,
+
+            answer.value,
+
+            runs(),
+
+            font.value
+
+        );
+
+    }
+
+
+    // DETECT SELECTED TEXT
+
+    function selection() {
+
+        start = answer.selectionStart;
+
+        end = answer.selectionEnd;
+
+        panel.hidden = start === end;
+
+        picker.value = "";
+
+    }
+
+
+    for (const event of [
+
+        "select",
+
+        "keyup",
+
+        "pointerup",
+
+        "focus",
+
+        "selectionchange"
+
+    ]) {
+
+        answer.addEventListener(
+
+            event,
+
+            selection
+
+        );
+
+    }
+
+
+    // PRESERVE TEXT AND SPACING
+
+    answer.oninput = () => {
+
+        const value = answer.value;
+
+        let left = 0;
+
+        let right = 0;
+
+
+        while (
+
+            left < old.length &&
+
+            left < value.length &&
+
+            old[left] === value[left]
+
+        ) {
+
+            left++;
+
+        }
+
+
+        while (
+
+            right <
+
+            Math.min(old.length, value.length) - left
+
+            &&
+
+            old[old.length - 1 - right] ===
+
+            value[value.length - 1 - right]
+
+        ) {
+
+            right++;
+
+        }
+
+
+        styles = styles
+
+            .slice(0, left)
+
+            .concat(
+
+                Array(
+
+                    value.length - left - right
+
+                ).fill(blank),
+
+                styles.slice(
+
+                    old.length - right
+
+                )
+
+            );
+
+
+        old = value;
+
+        legacy = false;
+
+        selection();
+
+        show();
+
+    };
+
+
+    font.onchange = show;
+
+
+    // APPLY SELECTED FONT OR FORMATTING
+
+    function apply(family, bit) {
+
+        if (start >= end) return;
+
+
+        legacy = false;
+
+
+        const allSelected = styles
+
+            .slice(start, end)
+
+            .every(item => item[1] & bit);
+
+
+        for (
+
+            let i = start;
+
+            i < end;
+
+            i++
+
+        ) {
+
+            const [name, mask] = styles[i];
+
+
+            styles[i] = family !== null
+
+                ? [family, mask]
+
+                : [
+
+                    name,
+
+                    allSelected
+
+                        ? mask & ~bit
+
+                        : mask | bit
+
+                ];
+
+        }
+
+
+        show();
+
+        picker.value = "";
+
+    }
+
+
+    // SELECTED FONT
+
+    picker.onchange = () => {
+
+        if (picker.value) {
+
+            apply(picker.value, 0);
+
+        }
+
+    };
+
+
+    // RESET FONT
+
+    btn(
+
+        panel,
+
+        "Default",
+
+        () => apply("", 0)
+
+    );
+
+
+    // FORMATTING BUTTONS
+
+    for (const [index, name] of [
+
+        "Bold",
+
+        "Italic",
+
+        "Underline",
+
+        "Highlight",
+
+        "Heading"
+
+    ].entries()) {
+
+        btn(
+
+            panel,
+
+            name,
+
+            () => apply(
+
+                null,
+
+                1 << index
+
+            )
+
+        );
+
+    }
+
+
+    // ADD NUMBERED POINT
+
+    btn(
+
+        toolbar,
+
+        "Point",
+
+        () => {
+
+            answer.setRangeText(
+
+                "1. ",
+
+                answer.selectionStart,
+
+                answer.selectionStart,
+
+                "end"
+
+            );
+
+            answer.dispatchEvent(
+
+                new Event("input")
+
+            );
+
+            answer.focus();
+
+        }
+
+    );
+
+
+    return {
+
+        load(row) {
+
+            old = answer.value;
+
+            legacy = Boolean(row && !row.runs);
+
+            styles = Array(old.length).fill(blank);
+
+
+            let position = 0;
+
+
+            for (const [end, family, mask] of
+
+                JSON.parse(row?.runs || "[]")
+
+            ) {
+
+                styles.fill(
+
+                    [family, mask],
+
+                    position,
+
+                    end
+
+                );
+
+                position = end;
+
+            }
+
+
+            panel.hidden = true;
+
+            start = 0;
+
+            end = 0;
+
+            show();
+
+        },
+
+
+        save() {
+
+            return legacy
+
+                ? null
+
+                : JSON.stringify(runs());
+
+        }
+
+    };
+
+}
 
 // =====================================================
 // END OF NOTESMATE SHARED UI
