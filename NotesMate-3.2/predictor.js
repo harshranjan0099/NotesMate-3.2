@@ -163,7 +163,7 @@ function installBookmarks() {
 
     </span>
 
-    <span>Bookmarks</span>
+    <span>Revision</span>
 
   `;
 
@@ -550,6 +550,9 @@ function render(page) {
   // =====================================================
   // 12. TOP NAVIGATION BAR
   // =====================================================
+  // =====================================================
+  // 12. TOP NAVIGATION BAR
+  // =====================================================
 
   const bar = el(
 
@@ -563,28 +566,35 @@ function render(page) {
 
   );
 
+  const saved = page === "bookmarks";
+
+  /* BACK BUTTON */
 
   btn(
 
     bar,
 
-    "← NotesMate AI",
+    saved ? "← Back" : "← NotesMate AI",
 
     () => visit("all")
 
   );
 
-
-  const saved = page === "bookmarks";
-
+  /* REVISION PAGE */
 
   if (saved) {
 
-    workspace.classList.add(
+    workspace.classList.add("qbLibrary");
 
-      "qbLibrary"
+    navigation
+      ?.querySelectorAll("[data-section]")
+      .forEach(button => {
 
-    );
+        button.classList.remove("active");
+
+        button.removeAttribute("aria-current");
+
+      });
 
     $("npLibrary")?.setAttribute(
 
@@ -594,31 +604,21 @@ function render(page) {
 
     );
 
+  } else {
+
+    btn(
+
+      bar,
+
+      "Revision",
+
+      () => visit("bookmarks")
+
+    );
+
   }
 
-
-  btn(
-
-    bar,
-
-    saved
-
-      ? "Questions Predictor"
-
-      : "Bookmarks",
-
-    () => visit(
-
-      saved
-
-        ? "predictor"
-
-        : "bookmarks"
-
-    )
-
-  );
-
+  /* SCROLL TO TOP */
 
   root.scrollIntoView({
 
@@ -626,6 +626,7 @@ function render(page) {
 
   });
 
+  /* OPEN REVISION LIBRARY */
 
   if (saved) {
 
@@ -640,7 +641,6 @@ function render(page) {
     );
 
   }
-
 
   // =====================================================
   // 13. PREDICTOR HEADER
@@ -1622,7 +1622,7 @@ function render(page) {
 
       row,
 
-      "Revise Bookmarked Questions",
+      "Revise Saved Questions",
 
       () => {
 
@@ -1863,7 +1863,7 @@ function render(page) {
 
           ? "Tap a question to reveal its answer."
 
-          : "Bookmark questions for future revision.",
+          : "Save questions for future revision.",
 
         "qbHint"
 
@@ -1923,7 +1923,7 @@ function render(page) {
 
             actions,
 
-            "♡ Bookmark",
+            "	♡ Save to Revision",
 
             async () => {
 
@@ -1956,7 +1956,7 @@ function render(page) {
 
                 msg.textContent =
 
-                  "Saved to Bookmarks.";
+                  "Saved to Revision.";
 
               } catch (error) {
 
@@ -2536,6 +2536,11 @@ function render(page) {
 // 38. STUDENT BOOKMARK LIBRARY
 // =====================================================
 
+/* =====================================================
+   NOTESMATE 3.3
+   MY REVISION BOX
+===================================================== */
+
 async function library(
 
   container,
@@ -2550,6 +2555,7 @@ async function library(
 
   session.filter = null;
 
+  /* PAGE HEADING */
 
   el(
 
@@ -2557,35 +2563,33 @@ async function library(
 
     "h2",
 
-    filter
+    "My Revision Box",
 
-      ? "Revise · " + filter.topic
-
-      : "My Bookmarks"
+    "nmRevisionHeading"
 
   );
 
-
-  el(
-
-    container,
-
-    "p",
-
-    "Your saved questions and solutions for quick revision.",
-
-    "qbHint"
-
-  );
-
+  /* FILTERED REVISION */
 
   if (filter) {
+
+    el(
+
+      container,
+
+      "p",
+
+      filter.topic,
+
+      "qbHint"
+
+    );
 
     btn(
 
       container,
 
-      "View All Bookmarks",
+      "View all saved questions",
 
       () => render("bookmarks")
 
@@ -2593,15 +2597,21 @@ async function library(
 
   }
 
+  /* REVISION CARDS CONTAINER */
 
   const list = el(
 
     container,
 
-    "div"
+    "div",
+
+    "",
+
+    "nmRevisionList"
 
   );
 
+  /* STATUS MESSAGE */
 
   const note = el(
 
@@ -2609,17 +2619,19 @@ async function library(
 
     "p",
 
-    "",
+    "Loading your revision box...",
 
     "qbHint"
 
   );
 
+  note.setAttribute("role", "status");
 
   let after = "";
 
   let legacy = false;
 
+  /* LOAD MORE BUTTON */
 
   const more = btn(
 
@@ -2631,10 +2643,9 @@ async function library(
 
   );
 
-
-  // =====================================================
-  // 39. LOAD BOOKMARKED QUESTIONS
-  // =====================================================
+  /* =================================================
+     LOAD SAVED QUESTIONS
+  ================================================= */
 
   async function load() {
 
@@ -2644,11 +2655,7 @@ async function library(
 
       const response = await session.request(
 
-        legacy
-
-          ? "legacy"
-
-          : "bookmarks",
+        legacy ? "legacy" : "bookmarks",
 
         {
 
@@ -2660,14 +2667,13 @@ async function library(
 
       );
 
-
       if (!live()) return;
-
 
       for (const item of response.items) {
 
         const old = legacy;
 
+        /* OLD SAVED QUESTIONS SUPPORT */
 
         const model = old
 
@@ -2705,118 +2711,323 @@ async function library(
 
           : item;
 
+        const index = list.children.length;
 
-        const {
+        /* =====================================
+           CREATE COMPACT REVISION CARD
+        ===================================== */
 
-          actions,
-
-          msg,
-
-          page
-
-        } = question(
+        const tile = btn(
 
           list,
 
-          model,
+          "",
 
-          list.children.length,
+          () => {
 
-          figure => session.request(
-
-            "picture",
-
-            {
-
-              id: item.id,
-
-              figure
-
-            }
-
-          )
-
-        );
-
-
-        // =====================================================
-        // 40. REMOVE BOOKMARK
-        // =====================================================
-
-        const remove = btn(
-
-          actions,
-
-          "Remove Bookmark",
-
-          async () => {
-
-            if (
-
-              !confirm(
-
-                "Remove this question from your bookmarks?"
-
-              )
-
-            ) {
+            if (!live() || activeDialog) {
 
               return;
 
             }
 
+            /* =============================
+               OPEN QUESTION POPUP
+            ============================= */
 
-            remove.disabled = true;
+            const dialog = modal(
 
+              "My Revision Box",
 
-            try {
+              () => {
 
-              await session.request(
+                if (activeDialog === dialog) {
 
-                old
-
-                  ? "legacyRemove"
-
-                  : "remove",
-
-                {
-
-                  id: item.id
+                  activeDialog = null;
 
                 }
 
-              );
-
-
-              page.remove();
-
-
-              if (!list.children.length) {
-
-                note.textContent =
-
-                  "No saved questions on this page.";
-
               }
 
-            } catch (error) {
+            );
 
-              msg.textContent = error.message;
+            activeDialog = dialog;
 
-              remove.disabled = false;
+            dialog.classList.add("nmReview");
+
+            /* DISPLAY QUESTION AND ANSWER */
+
+            const {
+
+              actions,
+
+              msg,
+
+              page
+
+            } = question(
+
+              dialog,
+
+              model,
+
+              index,
+
+              figure => session.request(
+
+                "picture",
+
+                {
+
+                  id: item.id,
+
+                  figure
+
+                }
+
+              ),
+
+              true
+
+            );
+
+            /* ANSWER NOT AVAILABLE */
+
+            if (!model.answer) {
+
+              el(
+
+                page,
+
+                "p",
+
+                "No answer was included with this saved question.",
+
+                "qbHint"
+
+              );
 
             }
 
-          }
+            /* =============================
+               REMOVE FROM REVISION
+            ============================= */
+
+            const remove = btn(
+
+              actions,
+
+              "Remove from Revision",
+
+              async () => {
+
+                if (
+
+                  !confirm(
+
+                    "Remove this question from your Revision Box?"
+
+                  )
+
+                ) {
+
+                  return;
+
+                }
+
+                remove.disabled = true;
+
+                remove.textContent =
+
+                  "Removing...";
+
+                try {
+
+                  await session.request(
+
+                    old
+
+                      ? "legacyRemove"
+
+                      : "remove",
+
+                    {
+
+                      id: item.id
+
+                    }
+
+                  );
+
+                  if (!live()) return;
+
+                  tile.remove();
+
+                  if (dialog.open) {
+
+                    dialog.close();
+
+                  }
+
+                  /* UPDATE CARD NUMBERS */
+
+                  list.querySelectorAll(
+
+                    ".nmIndex"
+
+                  ).forEach((number, i) => {
+
+                    number.textContent =
+
+                      String(i + 1)
+
+                        .padStart(2, "0");
+
+                  });
+
+                  /* EMPTY REVISION BOX */
+
+                  if (!list.children.length) {
+
+                    note.textContent =
+
+                      "Your Revision Box is empty.";
+
+                  }
+
+                } catch (error) {
+
+                  msg.textContent = error.message;
+
+                  remove.disabled = false;
+
+                  remove.textContent =
+
+                    "Remove from Revision";
+
+                }
+
+              },
+
+              "nmRemoveRevision"
+
+            );
+
+          },
+
+          "nmRevisionTile"
+
+        );
+
+        /* =====================================
+           CARD NUMBER
+        ===================================== */
+
+        el(
+
+          tile,
+
+          "span",
+
+          String(index + 1).padStart(2, "0"),
+
+          "nmIndex"
+
+        );
+
+        /* SUBJECT AND TOPIC CONTAINER */
+
+        const copy = el(
+
+          tile,
+
+          "span",
+
+          "",
+
+          "nmCopy"
+
+        );
+
+        /* SUBJECT NAME */
+
+        el(
+
+          copy,
+
+          "small",
+
+          model.subject || "Saved Question",
+
+          "nmSubject"
+
+        );
+
+        /* TOPIC NAME */
+
+        el(
+
+          copy,
+
+          "strong",
+
+          model.topic ||
+
+          model.question ||
+
+          "Review Question",
+
+          "nmTopic"
+
+        );
+
+        /* MARKS BADGE */
+
+        const marksBadge = el(
+
+          tile,
+
+          "span",
+
+          model.marks
+
+            ? model.marks + " Marks"
+
+            : "Marks N/A",
+
+          "nmScore"
+
+        );
+
+        marksBadge.dataset.marks =
+
+          String(model.marks || "");
+
+        /* OPEN ARROW */
+
+        el(
+
+          tile,
+
+          "span",
+
+          "›",
+
+          "nmArrow"
+
+        ).setAttribute(
+
+          "aria-hidden",
+
+          "true"
 
         );
 
       }
 
-
-      // =====================================================
-      // 41. BOOKMARK PAGINATION
-      // =====================================================
+      /* =========================================
+         PAGINATION
+      ========================================= */
 
       after =
 
@@ -2826,9 +3037,9 @@ async function library(
 
         "";
 
-
       more.hidden = !response.more;
 
+      /* EARLIER AI SAVED QUESTIONS */
 
       if (
 
@@ -2846,18 +3057,19 @@ async function library(
 
         more.textContent =
 
-          "Earlier AI Bookmarks";
+          "Load Earlier AI Questions";
 
         more.hidden = false;
 
       }
 
+      /* EMPTY STATE */
 
       note.textContent = list.children.length
 
         ? ""
 
-        : "No questions bookmarked here yet.";
+        : "No questions saved yet. Save a question to revise it here.";
 
     } catch (error) {
 
@@ -2871,12 +3083,6 @@ async function library(
 
   }
 
-
   await load();
 
 }
-
-
-// =====================================================
-// END OF NOTESMATE AI QUESTIONS PREDICTOR
-// =====================================================

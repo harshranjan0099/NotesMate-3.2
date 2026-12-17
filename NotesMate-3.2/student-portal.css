@@ -10472,3 +10472,1029 @@ body:has(#nmFullReader[open]) {
    END — NOTESMATE PREMIUM STUDENT PORTAL CSS
    SP2.5 — DESIGN FOUNDATION COMPLETE
 ========================================================= */
+/* ==========================================
+   NOTESMATE MOBILE HEADER 3.3
+========================================== */
+
+#nmMember {
+    display: none;
+}
+
+@media (max-width: 900px) {
+
+    body:has(#workspace:not([hidden])) header.nm-header {
+
+        display: grid !important;
+
+        grid-template-columns:
+            minmax(0, 1fr) auto minmax(0, 1fr);
+
+        align-items: center;
+
+        gap: 0 !important;
+
+        padding: 0 clamp(6px, 2vw, 16px) !important;
+
+        min-height: 64px !important;
+
+    }
+
+    /* CENTER LOGO */
+
+    body:has(#workspace:not([hidden])) header.nm-header>a.logo {
+
+        grid-column: 2;
+        grid-row: 1;
+
+        justify-self: center;
+
+        display: flex !important;
+
+        align-items: center;
+
+        font-size: 19px !important;
+
+        font-weight: 900;
+
+        gap: 0 !important;
+
+        margin: 0 !important;
+
+        padding: 0 !important;
+
+        white-space: nowrap;
+
+    }
+
+    body:has(#workspace:not([hidden])) header.nm-header>a.logo span {
+
+        display: inline !important;
+
+    }
+
+    body:has(#workspace:not([hidden])) header.nm-header>a.logo b {
+
+        display: none !important;
+
+    }
+
+    /* HEADER CONTAINER */
+
+    header.nm-header #workspaceHeader:not([hidden]) {
+
+        display: contents !important;
+
+    }
+
+    /* HIDE OLD HEADER ITEMS */
+
+    #workspaceHeader .sp-header-identity,
+    #workspaceHeader #premiumBtn,
+    #workspaceHeader #spHeaderSettings {
+
+        display: none !important;
+
+    }
+
+    /* RIGHT SIDE ACTIONS */
+
+    header.nm-header #workspaceHeader .sp-header-actions {
+
+        display: flex !important;
+
+        grid-column: 3;
+        grid-row: 1;
+
+        justify-self: end;
+
+        align-items: center;
+
+        gap: 2px !important;
+
+        padding: 0 !important;
+
+        background: transparent !important;
+
+        border: none !important;
+
+        box-shadow: none !important;
+
+        position: static !important;
+
+    }
+
+    /* MENU AND NOTIFICATION */
+
+    #workspaceHeader #spMenuBtn,
+    #workspaceHeader #spNotificationBtn {
+
+        display: grid !important;
+
+        place-items: center;
+
+        width: 40px !important;
+
+        min-width: 0 !important;
+
+        height: 42px !important;
+
+        padding: 0 !important;
+
+        background: transparent !important;
+
+        border: none !important;
+
+        box-shadow: none !important;
+
+        cursor: pointer;
+
+    }
+
+    #workspaceHeader #spMenuBtn {
+
+        position: absolute;
+
+        left: 2vw;
+
+        top: 50%;
+
+        transform: translateY(-50%) !important;
+
+    }
+
+    #workspaceHeader #spMenuBtn svg {
+
+        width: 24px !important;
+
+        height: 24px !important;
+
+    }
+
+    #workspaceHeader #spNotificationBtn svg {
+
+        width: 20px !important;
+
+        height: 20px !important;
+
+    }
+
+    /* BASIC USER BADGE */
+
+    #workspaceHeader #nmMember {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        gap: 4px;
+
+        border-radius: 12px;
+
+        background: linear-gradient(135deg,
+                #e0e7ff,
+                #c7d2fe,
+                #e0e7ff);
+
+        color: #3730a3;
+
+        border: 1px solid #a5b4fc;
+
+        padding: 5px 6px;
+
+        font-family: "Inter", sans-serif;
+
+        font-size: 10px;
+
+        font-weight: 800;
+
+        line-height: 1.15;
+
+        box-sizing: border-box;
+
+        text-align: left;
+
+        box-shadow:
+            0 3px 10px #6366f120;
+
+        user-select: none;
+
+    }
+
+    #nmMember span {
+
+        width: min-content;
+
+        white-space: normal;
+
+    }
+
+    #nmMember i {
+
+        font-style: normal;
+
+        font-size: 15px;
+
+        line-height: 1;
+
+        animation: nmTwinkle 3.4s ease-in-out infinite;
+
+    }
+
+    /* PREMIUM MEMBER */
+
+    #workspaceHeader #nmMember[data-tier="premium"] {
+
+        background: linear-gradient(120deg,
+                #f8c552,
+                #fff3bd,
+                #ffd06d);
+
+        border: 1px solid #ffe3a0;
+
+        color: #633908;
+
+        box-shadow:
+            0 3px 12px #f5b43133,
+            inset 0 1px 2px #ffffff90;
+
+    }
+
+    #nmMember[data-tier="premium"] i {
+
+        color: #92400e;
+
+        font-size: 17px;
+
+    }
+
+    /* ULTRA MEMBER */
+
+    #workspaceHeader #nmMember[data-tier="ultra"] {
+
+        color: #ffffff;
+
+        background:
+            linear-gradient(125deg,
+                #241451,
+                #7132bb 64%,
+                #184591) padding-box,
+
+            linear-gradient(135deg,
+                #79f8ff,
+                #d3a6ff,
+                #ffde9a) border-box;
+
+        border: 1.5px solid transparent;
+
+        box-shadow:
+            0 2px 14px #9458fa55,
+            inset 0 1px 3px #ffffff30;
+
+    }
+
+    #nmMember[data-tier="ultra"] i {
+
+        color: #99fffa;
+
+        text-shadow: 0 0 6px #88faff;
+
+    }
+
+    /* SETTINGS INSIDE SIDEBAR */
+
+    #workspace #spSidebarSettings {
+
+        display: flex !important;
+
+        align-items: center;
+
+        gap: 12px;
+
+    }
+
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 390px) {
+
+    body:has(#workspace:not([hidden])) header.nm-header>a.logo {
+
+        font-size: 16px !important;
+
+        letter-spacing: -0.7px;
+
+    }
+
+    #workspaceHeader #nmMember {
+
+        font-size: 9px;
+
+        padding: 5px 4px;
+
+        gap: 2px;
+
+    }
+
+    #workspaceHeader #nmMember i {
+
+        font-size: 12px;
+
+    }
+
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 339px) {
+
+    body:has(#workspace:not([hidden])) header.nm-header>a.logo {
+
+        font-size: 0 !important;
+
+    }
+
+    body:has(#workspace:not([hidden])) header.nm-header>a.logo span {
+
+        display: none !important;
+
+    }
+
+    body:has(#workspace:not([hidden])) header.nm-header>a.logo b {
+
+        display: grid !important;
+
+        margin: 0 !important;
+
+    }
+
+}
+
+/* LIGHTWEIGHT BADGE ANIMATION */
+
+@keyframes nmTwinkle {
+
+    0%,
+    100% {
+
+        transform: translateY(0) rotate(0deg) scale(1);
+
+    }
+
+    50% {
+
+        transform: translateY(-1px) rotate(12deg) scale(1.1);
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #workspaceHeader #nmMember i {
+
+        animation: none !important;
+
+    }
+
+}
+
+/* ==========================================
+   NOTESMATE 3.3
+   MY REVISION BOX
+========================================== */
+
+/* REMOVE COURSE AND SEMESTER HEADING */
+
+#workspace.qbLibrary .desk-top {
+
+    display: none !important;
+
+}
+
+/* DARK THEME */
+
+#workspace.qbLibrary #qbStudent {
+
+    padding: 8px 0 35px;
+
+    --rv-bg: #151a32;
+
+    --rv-line: #303858;
+
+    --rv-accent: #bcb3ff;
+
+    --rv-text: #f4f5ff;
+
+    --rv-chip: #2b2953;
+
+    --rv-hover: #1b2140;
+
+}
+
+/* LIGHT THEME */
+
+#workspace.qbLibrary[data-sp-theme="light"] #qbStudent {
+
+    --rv-bg: #ffffff;
+
+    --rv-line: #e2e4f2;
+
+    --rv-accent: #6545c4;
+
+    --rv-text: #17213b;
+
+    --rv-chip: #efedff;
+
+    --rv-hover: #faf9ff;
+
+}
+
+/* REVISION HEADING */
+
+#workspace #qbStudent .nmRevisionHeading {
+
+    font-size: clamp(26px, 4vw, 38px);
+
+    font-weight: 900;
+
+    letter-spacing: -1px;
+
+    margin: 26px 0;
+
+    color: var(--rv-text);
+
+    line-height: 1.25;
+
+}
+
+/* CARD LIST */
+
+#workspace #qbStudent .nmRevisionList {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 14px;
+
+    width: 100%;
+
+    margin-top: 22px;
+
+    margin-bottom: 20px;
+
+}
+
+/* INDIVIDUAL REVISION CARD */
+
+#workspace #qbStudent .nmRevisionTile {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: clamp(10px, 2vw, 20px);
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 94px;
+
+    padding: clamp(15px, 2vw, 22px);
+
+    border: 1px solid var(--rv-line);
+
+    border-radius: 18px;
+
+    background: var(--rv-bg);
+
+    color: var(--rv-text);
+
+    text-align: left;
+
+    white-space: normal;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.05);
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        background-color 0.22s ease;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+/* LEFT PURPLE ACCENT */
+
+#workspace #qbStudent .nmRevisionTile::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 25%;
+
+    height: 50%;
+
+    width: 4px;
+
+    border-radius: 0 8px 8px 0;
+
+    background: linear-gradient(180deg,
+            #a78bfa,
+            #6366f1);
+
+}
+
+/* CARD HOVER */
+
+@media (hover: hover) {
+
+    #workspace #qbStudent .nmRevisionTile:hover {
+
+        transform: translateY(-3px);
+
+        border-color: #8b75ff;
+
+        background: var(--rv-hover);
+
+    }
+
+}
+
+/* MOBILE PRESS EFFECT */
+
+#workspace #qbStudent .nmRevisionTile:active {
+
+    transform: scale(0.985);
+
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+#workspace #qbStudent .nmRevisionTile:focus-visible {
+
+    outline: 3px solid #8b75ff;
+
+    outline-offset: 3px;
+
+}
+
+/* QUESTION NUMBER */
+
+.nmRevisionTile .nmIndex {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 46px;
+
+    height: 46px;
+
+    flex-shrink: 0;
+
+    border-radius: 14px;
+
+    background: var(--rv-chip);
+
+    color: var(--rv-accent);
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+}
+
+/* SUBJECT AND TOPIC */
+
+.nmRevisionTile .nmCopy {
+
+    display: grid;
+
+    flex: 1;
+
+    min-width: 0;
+
+    gap: 6px;
+
+    overflow-wrap: anywhere;
+
+}
+
+/* SUBJECT */
+
+#qbStudent .nmCopy .nmSubject {
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: var(--rv-accent);
+
+    letter-spacing: 0.2px;
+
+    text-transform: none;
+
+}
+
+/* TOPIC */
+
+#qbStudent .nmCopy .nmTopic {
+
+    font-family: "Inter", sans-serif;
+
+    font-size: clamp(15px, 2vw, 18px);
+
+    font-weight: 750;
+
+    line-height: 1.4;
+
+    color: var(--rv-text);
+
+    letter-spacing: -0.2px;
+
+}
+
+/* MARKS BADGE */
+
+.nmRevisionTile .nmScore {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    padding: 8px 13px;
+
+    border-radius: 11px;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+    background: var(--rv-chip);
+
+    color: var(--rv-accent);
+
+}
+
+/* 2 MARKS GREEN */
+
+.nmRevisionTile .nmScore[data-marks="2"] {
+
+    background: #10b98120;
+
+    color: #34d399;
+
+    border: 1px solid #10b98140;
+
+}
+
+/* 5 MARKS BLUE */
+
+.nmRevisionTile .nmScore[data-marks="5"] {
+
+    background: #3b82f620;
+
+    color: #60a5fa;
+
+    border: 1px solid #3b82f640;
+
+}
+
+/* 10 MARKS GOLD */
+
+.nmRevisionTile .nmScore[data-marks="10"] {
+
+    background: #f59e0b20;
+
+    color: #fbbf24;
+
+    border: 1px solid #f59e0b40;
+
+}
+
+/* LIGHT THEME MARKS */
+
+#workspace[data-sp-theme="light"] .nmScore[data-marks="2"] {
+
+    color: #047857;
+
+    background: #d1fae5;
+
+}
+
+#workspace[data-sp-theme="light"] .nmScore[data-marks="5"] {
+
+    color: #1d4ed8;
+
+    background: #dbeafe;
+
+}
+
+#workspace[data-sp-theme="light"] .nmScore[data-marks="10"] {
+
+    color: #92400e;
+
+    background: #fef3c7;
+
+}
+
+/* OPEN ARROW */
+
+.nmRevisionTile .nmArrow {
+
+    font-size: 27px;
+
+    font-weight: 500;
+
+    color: var(--rv-accent);
+
+    line-height: 1;
+
+    transition: transform 0.2s ease;
+
+}
+
+.nmRevisionTile:hover .nmArrow {
+
+    transform: translateX(3px);
+
+}
+
+/* ==========================================
+   REVISION POPUP
+========================================== */
+
+dialog.qb.nmReview {
+
+    width: min(780px, 96vw);
+
+    max-width: 96vw;
+
+    max-height: 92dvh;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    border-radius: 22px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.35);
+
+    animation: nmRevisionOpen 0.23s ease-out;
+
+}
+
+dialog.qb.nmReview::backdrop {
+
+    background: rgba(3, 7, 22, 0.76);
+
+}
+
+/* QUESTION PAPER */
+
+dialog.qb.nmReview .qbPage {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+
+    margin: 12px auto;
+
+    padding: clamp(15px, 4vw, 38px);
+
+    box-sizing: border-box;
+
+    border-radius: 16px;
+
+}
+
+/* POPUP ACTIONS */
+
+dialog.qb.nmReview .qbPage>.qbRow {
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+/* REMOVE BUTTON */
+
+dialog.qb.nmReview .nmRemoveRevision {
+
+    background: #fff1f2 !important;
+
+    color: #be123c !important;
+
+    border: 1px solid #fecdd3 !important;
+
+    padding: 10px 15px !important;
+
+    border-radius: 12px !important;
+
+    font-size: 12px !important;
+
+    font-weight: 700 !important;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+
+}
+
+dialog.qb.nmReview .nmRemoveRevision:hover {
+
+    background: #ffe4e6 !important;
+
+}
+
+/* RESPONSIVE DIAGRAMS */
+
+dialog.qb.nmReview img {
+
+    max-width: 100%;
+
+    height: auto;
+
+}
+
+/* POPUP ANIMATION */
+
+@keyframes nmRevisionOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(15px) scale(0.98);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+/* ==========================================
+   MOBILE REVISION CARDS
+========================================== */
+
+@media (max-width: 600px) {
+
+    #workspace #qbStudent .nmRevisionList {
+
+        gap: 11px;
+
+    }
+
+    #workspace #qbStudent .nmRevisionTile {
+
+        min-height: 82px;
+
+        padding: 15px 12px 15px 16px;
+
+        gap: 10px;
+
+        border-radius: 15px;
+
+    }
+
+    .nmRevisionTile .nmIndex {
+
+        width: 35px;
+
+        height: 35px;
+
+        font-size: 12px;
+
+        border-radius: 10px;
+
+    }
+
+    #qbStudent .nmCopy .nmSubject {
+
+        font-size: 11px;
+
+    }
+
+    #qbStudent .nmCopy .nmTopic {
+
+        font-size: 14px;
+
+    }
+
+    .nmRevisionTile .nmScore {
+
+        font-size: 11px;
+
+        padding: 7px 9px;
+
+    }
+
+    .nmRevisionTile .nmArrow {
+
+        font-size: 22px;
+
+    }
+
+    dialog.qb.nmReview {
+
+        width: 96vw;
+
+        max-height: 94dvh;
+
+        border-radius: 18px;
+
+    }
+
+    dialog.qb.nmReview .qbPage {
+
+        padding: 16px;
+
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .nmRevisionTile .nmIndex {
+
+        display: none;
+
+    }
+
+    #workspace #qbStudent .nmRevisionTile {
+
+        gap: 8px;
+
+    }
+
+    .nmRevisionTile .nmScore {
+
+        font-size: 10px;
+
+        padding: 6px 8px;
+
+    }
+
+}
+
+/* LOW MOTION SUPPORT */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #workspace #qbStudent .nmRevisionTile,
+    .nmRevisionTile .nmArrow,
+    dialog.qb.nmReview {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}

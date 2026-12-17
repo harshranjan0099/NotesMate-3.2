@@ -767,7 +767,8 @@ function updateNavigation(page) {
 
         const selected =
 
-            button.dataset.section === page;
+            button.dataset.section === page &&
+            location.hash.split("/")[1] !== "bookmarks";
 
         button.classList.toggle(
 
@@ -2983,6 +2984,7 @@ export function renderStudentPortal({
     state.user = user;
 
     state.profile = profile;
+    nmRenderBadge(profile?.plan);
 
     state.context = context;
     activateStudentTasks(user);
@@ -4096,7 +4098,63 @@ function sp91InitialiseProfileEditor() {
    NOTESMATE V3.6
    HEADER AND SETTINGS UPGRADE
 ========================================= */
+/* ==========================================
+   NOTESMATE MEMBERSHIP BADGES
+========================================== */
 
+function nmRenderBadge(plan) {
+
+    const bell = document.getElementById(
+        "spNotificationBtn"
+    );
+
+    if (!bell) return;
+
+    const key = String(plan || "")
+        .trim()
+        .toLowerCase();
+
+    const tier = ["premium", "ultra"].includes(key)
+        ? key
+        : "basic";
+
+    const badge =
+        document.getElementById("nmMember") ||
+        document.createElement("span");
+
+    if (badge.dataset.tier === tier) return;
+
+    badge.id = "nmMember";
+
+    badge.dataset.tier = tier;
+
+    const icon = document.createElement("i");
+
+    icon.setAttribute("aria-hidden", "true");
+
+    icon.textContent = {
+
+        basic: "✦",
+        premium: "♛",
+        ultra: "◆"
+
+    }[tier];
+
+    const label = document.createElement("span");
+
+    label.textContent = {
+
+        basic: "Basic User",
+        premium: "Premium Member",
+        ultra: "Ultra Member"
+
+    }[tier];
+
+    badge.replaceChildren(icon, label);
+
+    bell.after(badge);
+
+}
 function nm36UpgradeStudentLayout() {
 
     const premiumButton =
