@@ -15,34 +15,452 @@
        MEMBERSHIP DATA
     ===================================== */
 
+    /* =========================================
+   NOTESMATE PREMIUM MEMBERSHIP ICONS
+========================================= */
+
     const plans = [
 
         {
             name: "Free",
+
             price: 0,
+
             className: "nmp-free",
+
             icon: ""
         },
 
+        /* =====================================
+           LITE — EMERALD CRYSTAL
+        ===================================== */
+
         {
             name: "Lite",
+
             price: 19,
+
             className: "nmp-lite",
-            icon: "❖"
+
+            icon: `
+
+            <span class="nmp-icon">
+
+                <svg
+                    viewBox="0 0 64 64"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
+
+                    <defs>
+
+                        <linearGradient
+                            id="nmpEmerald"
+                            x1="0"
+                            y1="0"
+                            x2="1"
+                            y2="1"
+                        >
+
+                            <stop
+                                offset="0%"
+                                stop-color="#d1fae5"
+                            />
+
+                            <stop
+                                offset="45%"
+                                stop-color="#34d399"
+                            />
+
+                            <stop
+                                offset="100%"
+                                stop-color="#047857"
+                            />
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <path
+                        d="M15 10H49L60 25L32 56L4 25Z"
+                        fill="url(#nmpEmerald)"
+                        stroke="#a7f3d0"
+                        stroke-width="1.5"
+                        stroke-linejoin="round"
+                    />
+
+                    <path
+                        d="M15 10L22 25L32 10Z"
+                        fill="#d1fae5"
+                    />
+
+                    <path
+                        d="M32 10L42 25L49 10Z"
+                        fill="#6ee7b7"
+                    />
+
+                    <path
+                        d="M22 25L32 10L42 25Z"
+                        fill="#ecfdf5"
+                    />
+
+                    <path
+                        d="M4 25H22L32 56Z"
+                        fill="#10b981"
+                    />
+
+                    <path
+                        d="M42 25H60L32 56Z"
+                        fill="#047857"
+                    />
+
+                    <path
+                        d="M22 25H42L32 56Z"
+                        fill="#6ee7b7"
+                    />
+
+                    <path
+                        d="M4 25H60M15 10L22 25L32 56L42 25L49 10"
+                        stroke="#d1fae5"
+                        stroke-width="1.2"
+                        stroke-linejoin="round"
+                    />
+
+                    <path
+                        d="M49 2L51 8L57 10L51 12L49 18L47 12L41 10L47 8Z"
+                        fill="#ffffff"
+                    />
+
+                </svg>
+
+            </span>
+
+        `
         },
+
+        /* =====================================
+           PRO — GOLDEN STAR
+        ===================================== */
 
         {
             name: "Pro",
+
             price: 149,
+
             className: "nmp-pro",
-            icon: "♛"
+
+            icon: `
+
+            <span class="nmp-icon">
+
+                <svg
+                    viewBox="0 0 64 64"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
+
+                    <defs>
+
+                        <linearGradient
+                            id="nmpProGold"
+                            x1="0"
+                            y1="0"
+                            x2="1"
+                            y2="1"
+                        >
+
+                            <stop
+                                offset="0%"
+                                stop-color="#fff7c2"
+                            />
+
+                            <stop
+                                offset="45%"
+                                stop-color="#fcd34d"
+                            />
+
+                            <stop
+                                offset="100%"
+                                stop-color="#d97706"
+                            />
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <path
+                        d="
+                            M32 4
+                            L40 22
+                            L60 24
+                            L45 38
+                            L49 58
+                            L32 48
+                            L15 58
+                            L19 38
+                            L4 24
+                            L24 22
+                            Z
+                        "
+                        fill="url(#nmpProGold)"
+                        stroke="#fde68a"
+                        stroke-width="1.6"
+                        stroke-linejoin="round"
+                    />
+
+                    <path
+                        d="M32 4L32 33L24 22Z"
+                        fill="#fff8d6"
+                    />
+
+                    <path
+                        d="M32 33L40 22L60 24Z"
+                        fill="#fef3c7"
+                    />
+
+                    <path
+                        d="M32 33L45 38L49 58Z"
+                        fill="#b45309"
+                    />
+
+                    <path
+                        d="M32 33L32 48L15 58Z"
+                        fill="#f59e0b"
+                    />
+
+                    <path
+                        d="M32 33L19 38L4 24Z"
+                        fill="#fbbf24"
+                    />
+
+                    <path
+                        d="
+                            M32 20
+                            L35 29
+                            L44 32
+                            L35 35
+                            L32 44
+                            L29 35
+                            L20 32
+                            L29 29Z
+                        "
+                        fill="#fff7ce"
+                    />
+
+                    <path
+                        d="M51 3L53 9L59 11L53 13L51 19L49 13L43 11L49 9Z"
+                        fill="#fff7dc"
+                    />
+
+                </svg>
+
+            </span>
+
+        `
         },
+
+        /* =====================================
+           ULTRA — ROYAL CRYSTAL CROWN
+        ===================================== */
 
         {
             name: "Ultra",
+
             price: 299,
+
             className: "nmp-ultra",
-            icon: "✦"
+
+            icon: `
+
+            <span class="nmp-icon">
+
+                <svg
+                    viewBox="0 0 80 70"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                >
+
+                    <defs>
+
+                        <linearGradient
+                            id="nmpRoyalPurple"
+                            x1="0"
+                            y1="0"
+                            x2="1"
+                            y2="1"
+                        >
+
+                            <stop
+                                offset="0%"
+                                stop-color="#f3e8ff"
+                            />
+
+                            <stop
+                                offset="35%"
+                                stop-color="#c084fc"
+                            />
+
+                            <stop
+                                offset="70%"
+                                stop-color="#9333ea"
+                            />
+
+                            <stop
+                                offset="100%"
+                                stop-color="#581c87"
+                            />
+
+                        </linearGradient>
+
+                        <linearGradient
+                            id="nmpRoyalGold"
+                            x1="0"
+                            y1="0"
+                            x2="1"
+                            y2="1"
+                        >
+
+                            <stop
+                                offset="0%"
+                                stop-color="#fff7c2"
+                            />
+
+                            <stop
+                                offset="50%"
+                                stop-color="#fcd34d"
+                            />
+
+                            <stop
+                                offset="100%"
+                                stop-color="#d97706"
+                            />
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <!-- Crown body -->
+
+                    <path
+                        d="
+                            M6 18
+                            L24 32
+                            L40 6
+                            L56 32
+                            L74 18
+                            L65 52
+                            Q40 59 15 52
+                            Z
+                        "
+                        fill="url(#nmpRoyalPurple)"
+                        stroke="url(#nmpRoyalGold)"
+                        stroke-width="2.5"
+                        stroke-linejoin="round"
+                    />
+
+                    <!-- Crystal reflections -->
+
+                    <path
+                        d="M6 18L24 32L15 52Z"
+                        fill="#e9d5ff"
+                    />
+
+                    <path
+                        d="M24 32L40 6L40 52Z"
+                        fill="#d8b4fe"
+                    />
+
+                    <path
+                        d="M40 6L56 32L40 52Z"
+                        fill="#9333ea"
+                    />
+
+                    <path
+                        d="M56 32L74 18L65 52Z"
+                        fill="#c084fc"
+                    />
+
+                    <path
+                        d="M15 52L24 32L40 52L56 32L65 52"
+                        stroke="#f3e8ff"
+                        stroke-width="1.2"
+                        opacity=".8"
+                    />
+
+                    <!-- Central gemstone -->
+
+                    <path
+                        d="
+                            M40 22
+                            L48 33
+                            L40 44
+                            L32 33
+                            Z
+                        "
+                        fill="#f5d0fe"
+                        stroke="#fff1b0"
+                        stroke-width="1.8"
+                    />
+
+                    <path
+                        d="M40 22V44L32 33Z"
+                        fill="#a855f7"
+                    />
+
+                    <!-- Golden crown tips -->
+
+                    <circle
+                        cx="6"
+                        cy="18"
+                        r="3"
+                        fill="#fde68a"
+                    />
+
+                    <circle
+                        cx="40"
+                        cy="6"
+                        r="3.5"
+                        fill="#fff7c2"
+                    />
+
+                    <circle
+                        cx="74"
+                        cy="18"
+                        r="3"
+                        fill="#fde68a"
+                    />
+
+                    <!-- Crown base -->
+
+                    <path
+                        d="M15 51Q40 58 65 51L64 59Q40 66 16 59Z"
+                        fill="url(#nmpRoyalGold)"
+                        stroke="#fff1b0"
+                        stroke-width="1.3"
+                    />
+
+                    <path
+                        d="M19 55Q40 61 61 55"
+                        stroke="#ffffff"
+                        stroke-width="1.4"
+                        opacity=".8"
+                    />
+
+                    <!-- Royal sparkle -->
+
+                    <path
+                        d="M58 4L60 10L66 12L60 14L58 20L56 14L50 12L56 10Z"
+                        fill="#ffffff"
+                    />
+
+                </svg>
+
+            </span>
+
+        `
         }
 
     ];
@@ -155,7 +573,7 @@
         },
 
         {
-            name: "🔥 MCQ Streak",
+            name: "🔥 Daily Streak",
 
             values: [
                 false,
@@ -411,7 +829,13 @@
                             ${feature.section}
                         </th>
 
-                        <td colspan="4"></td>
+                        <td aria-hidden="true"></td>
+
+<td aria-hidden="true"></td>
+
+<td aria-hidden="true"></td>
+
+<td aria-hidden="true"></td>
 
                     </tr>
 
@@ -541,21 +965,23 @@
 
         <div class="nmp-footer">
 
-            <span class="nmp-swipe">
+    <span class="nmp-scroll-title">
 
-                ← Swipe to compare all plans →
+        ↓ Scroll down to compare all plans
 
-            </span>
+    </span>
 
-            <p>
+    <p>
 
-                Daily and monthly AI usage limits apply.
+        Ultra subscription includes
 
-                Ultra includes 200 bonus MCQs per month.
+        <strong>extra 200 MCQs</strong>
 
-            </p>
+        per month.
 
-        </div>
+    </p>
+
+</div>
 
     `;
 
@@ -585,12 +1011,13 @@
             return;
         }
 
-        previousFocus = trigger || document.activeElement;
-
-        /* Close mobile navigation */
+        previousFocus =
+            trigger || document.activeElement;
 
         const mobileMenuButton =
-            document.getElementById("lp4MenuToggle");
+            document.getElementById(
+                "lp4MenuToggle"
+            );
 
         if (
             mobileMenuButton &&
@@ -608,55 +1035,6 @@
         scrollArea.scrollTop = 0;
 
         scrollArea.scrollLeft = 0;
-
-        /* Show clicked membership on small screens */
-
-        if (
-            trigger &&
-            trigger.id === "nmMember"
-        ) {
-
-            const tier = trigger.dataset.tier;
-
-            const selector = {
-
-                basic: ".nmp-lite",
-                lite: ".nmp-lite",
-                premium: ".nmp-pro",
-                pro: ".nmp-pro",
-                ultra: ".nmp-ultra"
-
-            }[tier];
-
-            if (selector) {
-
-                const column =
-                    dialog.querySelector(selector);
-
-                const firstColumn =
-                    dialog.querySelector(
-                        "thead th:first-child"
-                    );
-
-                if (
-                    column &&
-                    firstColumn &&
-                    scrollArea.scrollWidth >
-                    scrollArea.clientWidth
-                ) {
-
-                    scrollArea.scrollLeft =
-                        Math.max(
-                            0,
-                            column.offsetLeft -
-                            firstColumn.offsetWidth
-                        );
-
-                }
-
-            }
-
-        }
 
     }
 
