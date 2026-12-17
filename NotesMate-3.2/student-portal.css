@@ -14152,3 +14152,52 @@ body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader #spHeaderSe
     }
 
 }
+
+/* ==========================================
+   NOTESMATE 3.7
+   TABLET AND LAPTOP MEMBERSHIP BADGE
+========================================== */
+
+/* TABLET */
+
+@media (min-width: 768px) and (max-width: 900px) {
+
+    body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader #nmMember {
+
+        position: absolute !important;
+
+        left: 58px !important;
+
+        right: auto !important;
+
+        top: 50% !important;
+
+        transform: translateY(-50%) !important;
+
+        margin: 0 !important;
+
+    }
+
+}
+
+/* LAPTOP AND DESKTOP */
+
+@media (min-width: 901px) {
+
+    body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader #nmMember {
+
+        position: absolute !important;
+
+        left: 24px !important;
+
+        right: auto !important;
+
+        top: 50% !important;
+
+        transform: translateY(-50%) !important;
+
+        margin: 0 !important;
+
+    }
+
+}
