@@ -1733,7 +1733,40 @@ function render() {
 // =====================================================
 // 01. LANDING PAGE REFRESH DETECTION
 // =====================================================
+/* ==========================================
+   NOTESMATE 4.2
+   FRESH SESSION HOME
+========================================== */
 
+let nm42FreshSession = false;
+
+try {
+
+  const sessionKey = "nm42_portal_session";
+
+  nm42FreshSession =
+
+    !sessionStorage.getItem(sessionKey);
+
+  sessionStorage.setItem(
+
+    sessionKey,
+
+    "active"
+
+  );
+
+} catch {
+
+  nm42FreshSession =
+
+    performance.getEntriesByType(
+
+      "navigation"
+
+    )[0]?.type !== "reload";
+
+}
 let resetLandingOnRefresh =
 
   performance.getEntriesByType(
@@ -2093,7 +2126,15 @@ function route() {
 
   if (isLoggedIn) {
 
-    const page = nmReadPage();
+    /* OPEN HOME ON A FRESH SESSION */
+
+    const page = nm42FreshSession
+
+      ? "all"
+
+      : nmReadPage();
+
+    nm42FreshSession = false;
 
 
     // Predictor and bookmarks use overview container

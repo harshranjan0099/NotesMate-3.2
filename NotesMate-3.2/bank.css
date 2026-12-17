@@ -3481,3 +3481,772 @@ body:has(dialog.qbPaper[open]) {
     }
 
 }
+
+/* ==========================================
+   NOTESMATE 4.2
+   PREDICTION POPUP
+========================================== */
+
+dialog.qb.nm42Paper {
+
+    width: min(880px, 96vw);
+
+    max-width: 96vw;
+
+    max-height: 92dvh;
+
+    border-radius: 25px;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    animation: nm42PopupEntry 0.32s cubic-bezier(.22, .8, .25, 1);
+
+}
+
+dialog.qb.nm42Paper::backdrop {
+
+    background: #020617c9;
+
+}
+
+.nm42Paper .qbBar {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 10;
+
+    padding: 17px 0;
+
+}
+
+.nm42Instruction {
+
+    font-size: 13px;
+
+    color: var(--muted, #a5b4d4);
+
+    line-height: 1.6;
+
+    margin: 18px 0;
+
+}
+
+.nm42QuestionList {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 22px;
+
+    width: 100%;
+
+}
+
+/* QUESTION AND ANSWER BORDER */
+
+.nm42Paper .qbPage.nm42QuestionCard {
+
+    width: 100%;
+
+    min-width: 0;
+
+    max-width: 100%;
+
+    margin: 0;
+
+    padding: clamp(18px, 4vw, 34px);
+
+    border: 2px solid #c4b5fd;
+
+    border-top: 5px solid #7c3aed;
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 6px 20px #02061715;
+
+    animation:
+
+        nm42CardEntry 0.35s ease-out var(--entry-delay, 0ms) backwards;
+
+    transition:
+
+        border-color 0.2s ease,
+
+        box-shadow 0.2s ease;
+
+}
+
+/* OPEN QUESTION */
+
+.nm42Paper .qbPage.nm42Expanded {
+
+    border-color: #8b5cf6;
+
+    box-shadow:
+
+        0 6px 22px #7c3aed20;
+
+}
+
+.nm42Paper .nm42QuestionCard>.qbRow {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+/* QUESTION */
+
+.nm42Paper .nm42QuestionCard summary {
+
+    cursor: pointer;
+
+    padding: 16px 0;
+
+    color: #17213b;
+
+    font-size: clamp(17px, 2.5vw, 22px);
+
+    font-weight: 800;
+
+    line-height: 1.55;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+.nm42Paper .nm42QuestionCard summary::after {
+
+    content: "Show Answer  +";
+
+    font-size: 13px;
+
+    font-weight: 750;
+
+    color: #6d28d9;
+
+    margin-top: 12px;
+
+}
+
+.nm42Paper .nm42QuestionCard details[open] summary::after {
+
+    content: "Hide Answer  −";
+
+}
+
+/* ANSWER */
+
+.qbPage .qbAnswer {
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+.nm42Paper .nm42QuestionCard .qbAnswer {
+
+    margin-top: 12px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e2e8f0;
+
+}
+
+.qb .qbPage .qbAnswer h4 {
+
+    font-size: 18px;
+
+    font-weight: 850;
+
+    color: #5b21b6;
+
+    line-height: 1.4;
+
+    margin: 25px 0 12px;
+
+}
+
+.qb .qbPage .qbAnswer p {
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    color: #273451;
+
+    margin-bottom: 12px;
+
+}
+
+.qb .qbPage .qbAnswer strong {
+
+    color: #4c1d95;
+
+    font-weight: 800;
+
+}
+
+/* ==========================================
+   RESPONSIVE ANSWER TABLE
+========================================== */
+
+.nm42TableWrap {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    margin: 18px 0;
+
+    border: 1px solid #dce1f0;
+
+    border-radius: 14px;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+
+}
+
+.nm42TableWrap table {
+
+    width: 100%;
+
+    min-width: 420px;
+
+    border-collapse: collapse;
+
+    background: #ffffff;
+
+    color: #17213b;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+}
+
+.nm42TableWrap th {
+
+    background: #ede9fe;
+
+    color: #4c1d95;
+
+    padding: 14px;
+
+    font-weight: 800;
+
+    border-right: 1px solid #ddd6fe;
+
+}
+
+.nm42TableWrap td {
+
+    padding: 14px;
+
+    border-top: 1px solid #e2e8f0;
+
+    border-right: 1px solid #e2e8f0;
+
+    vertical-align: top;
+
+    overflow-wrap: anywhere;
+
+}
+
+.nm42TableWrap tbody tr:nth-child(even) {
+
+    background: #f8f9ff;
+
+}
+
+.nm42TableWrap th:last-child,
+
+.nm42TableWrap td:last-child {
+
+    border-right: none;
+
+}
+
+/* PREVIOUS RESULT BUTTON */
+
+#qbStudent .nm42PreviousButton {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 48px;
+
+    padding: 12px 20px;
+
+    border-radius: 15px;
+
+    background: #8b5cf615;
+
+    border: 1px solid #8b5cf645;
+
+    color: var(--sp-text);
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+/* ==========================================
+   REVISION FOLDERS
+========================================== */
+
+#workspace #qbStudent .nm42Folder {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 100px;
+
+    padding: 20px;
+
+    text-align: left;
+
+    border-radius: 20px;
+
+    background: linear-gradient(120deg,
+
+            #1b2040,
+
+            #14192f);
+
+    border: 1px solid #343e65;
+
+    color: #f4f5ff;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    animation:
+
+        nm42CardEntry 0.35s ease-out var(--folder-delay, 0ms) backwards;
+
+    transition:
+
+        transform 0.22s ease,
+
+        border-color 0.22s ease;
+
+}
+
+#workspace #qbStudent .nm42Folder::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 25%;
+
+    width: 4px;
+
+    height: 50%;
+
+    border-radius: 0 8px 8px 0;
+
+    background: linear-gradient(#a78bfa,
+
+            #6366f1);
+
+}
+
+#workspace #qbStudent .nm42Folder[data-type="topic"]::before {
+
+    background: linear-gradient(#22d3ee,
+
+            #2563eb);
+
+}
+
+/* FOLDER ICON */
+
+.nm42FolderIcon {
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 54px;
+
+    height: 54px;
+
+    border-radius: 17px;
+
+    background: #8b5cf625;
+
+    color: #b6a3ff;
+
+    transition: transform 0.25s ease;
+
+}
+
+.nm42FolderIcon svg {
+
+    width: 28px;
+
+    height: 28px;
+
+}
+
+.nm42Folder[data-type="topic"] .nm42FolderIcon {
+
+    background: #0ea5e920;
+
+    color: #67e8f9;
+
+}
+
+/* FOLDER TEXT */
+
+.nm42FolderCopy {
+
+    display: grid;
+
+    flex: 1;
+
+    min-width: 0;
+
+    gap: 7px;
+
+    overflow-wrap: anywhere;
+
+    white-space: normal;
+
+}
+
+.nm42FolderCopy strong {
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    line-height: 1.4;
+
+    color: inherit;
+
+}
+
+.nm42FolderCopy small {
+
+    font-size: 13px;
+
+    font-weight: 550;
+
+    color: #a7b2d0;
+
+    letter-spacing: 0;
+
+    text-transform: none;
+
+}
+
+.nm42FolderArrow {
+
+    font-size: 28px;
+
+    color: #a78bfa;
+
+    transition: transform 0.2s ease;
+
+}
+
+/* HOVER ANIMATION */
+
+@media (hover: hover) {
+
+    #workspace #qbStudent .nm42Folder:hover {
+
+        transform: translateY(-3px);
+
+        border-color: #8b5cf6;
+
+    }
+
+    .nm42Folder:hover .nm42FolderIcon {
+
+        transform: rotate(-6deg) scale(1.08);
+
+    }
+
+    .nm42Folder:hover .nm42FolderArrow {
+
+        transform: translateX(4px);
+
+    }
+
+}
+
+#workspace #qbStudent .nm42Folder:active {
+
+    transform: scale(0.98);
+
+}
+
+/* BACK BUTTON */
+
+#workspace #qbStudent .nm42FolderBack {
+
+    padding: 11px 17px;
+
+    border: 1px solid #8b5cf640;
+
+    color: var(--sp-text);
+
+    background: #8b5cf615;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+#qbStudent .nm42FolderHeading {
+
+    margin: 24px 0 15px;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    color: var(--sp-text);
+
+    overflow-wrap: anywhere;
+
+}
+
+/* LIGHT MODE */
+
+#workspace[data-sp-theme="light"] #qbStudent .nm42Folder {
+
+    background: #ffffff;
+
+    border-color: #e0e4f2;
+
+    color: #17213b;
+
+    box-shadow: 0 5px 18px #1e293b08;
+
+}
+
+#workspace[data-sp-theme="light"] .nm42FolderCopy small {
+
+    color: #64748b;
+
+}
+
+#workspace[data-sp-theme="light"] .nm42FolderIcon {
+
+    background: #ede9fe;
+
+    color: #6d28d9;
+
+}
+
+#workspace[data-sp-theme="light"] .nm42Folder[data-type="topic"] .nm42FolderIcon {
+
+    background: #e0f2fe;
+
+    color: #0369a1;
+
+}
+
+/* ANIMATIONS */
+
+@keyframes nm42PopupEntry {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(24px) scale(0.96);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes nm42CardEntry {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(14px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    dialog.qb.nm42Paper {
+
+        width: 96vw;
+
+        max-height: 94dvh;
+
+        border-radius: 20px;
+
+    }
+
+    .nm42Paper .qbPage.nm42QuestionCard {
+
+        padding: 16px 13px;
+
+        border-radius: 16px;
+
+    }
+
+    .nm42Paper .nm42QuestionCard summary {
+
+        font-size: 17px;
+
+    }
+
+    .qb .qbPage .qbAnswer h4 {
+
+        font-size: 17px;
+
+    }
+
+    .qb .qbPage .qbAnswer p {
+
+        font-size: 15px;
+
+    }
+
+    .nm42TableWrap th,
+
+    .nm42TableWrap td {
+
+        padding: 11px;
+
+        font-size: 13px;
+
+    }
+
+    #workspace #qbStudent .nm42Folder {
+
+        padding: 15px;
+
+        gap: 12px;
+
+        min-height: 86px;
+
+        border-radius: 17px;
+
+    }
+
+    .nm42FolderIcon {
+
+        width: 44px;
+
+        height: 44px;
+
+        border-radius: 14px;
+
+    }
+
+    .nm42FolderIcon svg {
+
+        width: 23px;
+
+        height: 23px;
+
+    }
+
+    .nm42FolderCopy strong {
+
+        font-size: 15px;
+
+    }
+
+    .nm42FolderCopy small {
+
+        font-size: 11px;
+
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nm42Paper,
+
+    .nm42QuestionCard,
+
+    .nm42Folder {
+
+        animation: none !important;
+
+    }
+
+}

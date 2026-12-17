@@ -27,7 +27,7 @@ import {
   question,
   modal
 
-} from "./bank-ui.js?v=41";
+} from "./bank-ui.js?v=42";
 
 
 // =====================================================
@@ -1558,6 +1558,13 @@ onAuthStateChanged(
 ========================================== */
 
 function nm34HandleRoute(page) {
+  /* RESET REVISION FOLDER ON NAVIGATION */
+
+  if (activeSession) {
+
+    activeSession.nm42Folder = null;
+
+  }
 
   /* REDIRECT OLD PREDICTOR ROUTE */
 
@@ -2039,7 +2046,44 @@ function render(page) {
     ".nm41Usage"
 
   );
+  /* ==========================================
+     NOTESMATE 4.2
+     DYNAMIC PREDICT BUTTON
+  ========================================== */
 
+  function nm42UpdatePredictButton() {
+
+    const number = Number(count.value);
+
+    const plural = number > 1;
+
+    if (session.busy) {
+
+      generate.textContent = plural
+
+        ? "Predicting Questions..."
+
+        : "Predicting Question...";
+
+    } else {
+
+      generate.textContent = plural
+
+        ? "✦ Predict Questions"
+
+        : "✦ Predict Question";
+
+    }
+
+  }
+
+  count.addEventListener(
+
+    "change",
+
+    nm42UpdatePredictButton
+
+  );
   const output = el(
 
     root,
@@ -2059,6 +2103,7 @@ function render(page) {
   topic.value = draft.topic || "";
 
   count.value = String(draft.count || 1);
+  nm42UpdatePredictButton();
 
   if ([2, 5, 10].includes(draft.marks)) {
 
@@ -2128,9 +2173,72 @@ function render(page) {
      DISPLAY GENERATED QUESTIONS
   ========================================== */
 
+  /* ==========================================
+    NOTESMATE 4.2
+    PREDICTED QUESTIONS POPUP
+ ========================================== */
+
   function showQuestions(items) {
 
-    output.replaceChildren();
+    if (!live()) return;
+
+    if (!items?.length) return;
+
+    if (activeDialog?.open) return;
+
+    const title = items.length === 1
+
+      ? "Predicted Question"
+
+      : items.length + " Predicted Questions";
+
+    const dialog = modal(
+
+      title,
+
+      () => {
+
+        if (activeDialog === dialog) {
+
+          activeDialog = null;
+
+        }
+
+      }
+
+    );
+
+    activeDialog = dialog;
+
+    dialog.classList.add("nm42Paper");
+
+    /* INSTRUCTION */
+
+    el(
+
+      dialog,
+
+      "p",
+
+      "Tap a question to reveal its answer.",
+
+      "nm42Instruction"
+
+    );
+
+    /* QUESTIONS LIST */
+
+    const list = el(
+
+      dialog,
+
+      "div",
+
+      "",
+
+      "nm42QuestionList"
+
+    );
 
     items.forEach((item, index) => {
 
@@ -2144,7 +2252,7 @@ function render(page) {
 
       } = question(
 
-        output,
+        list,
 
         item,
 
@@ -2152,19 +2260,113 @@ function render(page) {
 
         async () => null,
 
-        true
+        false
 
       );
 
-      page.classList.add("nm41Question");
+      page.classList.add("nm42QuestionCard");
 
       page.style.setProperty(
 
-        "--nm41-delay",
+        "--entry-delay",
 
-        index * 70 + "ms"
+        Math.min(index * 65, 260) + "ms"
 
       );
+
+      /* ANSWER EXPANSION */
+
+      const details = page.querySelector(
+
+        "details"
+
+      );
+
+      if (details) {
+
+        details.open = false;
+
+        details.addEventListener(
+
+          "toggle",
+
+          () => {
+
+            page.classList.toggle(
+
+              "nm42Expanded",
+
+              details.open
+
+            );
+
+            if (!details.open) return;
+
+            const answer = details.querySelector(
+
+              ".qbAnswer"
+
+            );
+
+            if (
+
+              answer &&
+
+              answer.animate &&
+
+              !window.matchMedia(
+
+                "(prefers-reduced-motion: reduce)"
+
+              ).matches
+
+            ) {
+
+              answer.animate(
+
+                [
+
+                  {
+
+                    opacity: 0,
+
+                    transform: "translateY(-8px)"
+
+                  },
+
+                  {
+
+                    opacity: 1,
+
+                    transform: "translateY(0)"
+
+                  }
+
+                ],
+
+                {
+
+                  duration: 260,
+
+                  easing: "ease-out"
+
+                }
+
+              );
+
+            }
+
+          }
+
+        );
+
+      } else {
+
+        msg.textContent =
+
+          "Answer unavailable for this question.";
+
+      }
 
       /* SAVE TO REVISION */
 
@@ -2172,7 +2374,11 @@ function render(page) {
 
         actions,
 
-        "♡ Save to Revision",
+        item.nm42Saved
+
+          ? "✓ Saved"
+
+          : "♡ Save to Revision",
 
         async () => {
 
@@ -2200,6 +2406,8 @@ function render(page) {
 
             }
 
+            item.nm42Saved = true;
+
             nm35RefreshRevision(session);
 
             save.textContent = "✓ Saved";
@@ -2222,11 +2430,15 @@ function render(page) {
 
         },
 
-        "nm41Save"
+        "nm42SaveButton"
 
       );
 
+      save.disabled = Boolean(item.nm42Saved);
+
     });
+
+    dialog.scrollTop = 0;
 
   }
 
@@ -2280,11 +2492,29 @@ function render(page) {
 
   /* RESTORE PREVIOUS RESULTS */
 
-  if (session.nm41Results) {
+  /* VIEW PREVIOUS PREDICTION */
 
-    showQuestions(session.nm41Results);
+  function nm42PreviousButton() {
+
+    output.replaceChildren();
+
+    if (!session.nm41Results?.length) return;
+
+    btn(
+
+      output,
+
+      "View Last Prediction",
+
+      () => showQuestions(session.nm41Results),
+
+      "nm42PreviousButton"
+
+    );
 
   }
+
+  nm42PreviousButton();
 
   /* ==========================================
      GENERATE QUESTIONS
@@ -2370,11 +2600,15 @@ function render(page) {
 
     generate.classList.add("nm41Busy");
 
-    generate.textContent = "Generating...";
+    nm42UpdatePredictButton();
 
     message.textContent =
 
-      "Preparing your exam questions...";
+      fields.count === 1
+
+        ? "Predicting your question..."
+
+        : "Predicting your questions...";
 
     try {
 
@@ -2408,17 +2642,7 @@ function render(page) {
 
         "Your questions are ready.";
 
-      output.scrollIntoView({
-
-        behavior: window.matchMedia(
-
-          "(prefers-reduced-motion: reduce)"
-
-        ).matches ? "instant" : "smooth",
-
-        block: "start"
-
-      });
+      nm42PreviousButton();
 
     } catch (error) {
 
@@ -2436,9 +2660,7 @@ function render(page) {
 
         generate.classList.remove("nm41Busy");
 
-        generate.textContent =
-
-          "✦ Generate Questions";
+        nm42UpdatePredictButton();
 
         updateUsage(session.nm41Usage);
 
@@ -2711,7 +2933,390 @@ function nm35ConfirmRemoval() {
    NOTESMATE 3.5
    INSTANT REVISION BOX
 ========================================== */
+/* ==========================================
+   NOTESMATE 4.2
+   REVISION FOLDER ENGINE
+========================================== */
 
+function nm42Normalize(value) {
+
+  return String(value || "")
+
+    .normalize("NFKC")
+
+    .trim()
+
+    .replace(/\s+/g, " ")
+
+    .toLowerCase();
+
+}
+
+
+function nm42Folders(
+
+  container,
+
+  list,
+
+  questions,
+
+  session,
+
+  live,
+
+  subjectKey,
+
+  topicKey
+
+) {
+
+  const subjects = new Map();
+
+  questions.forEach(item => {
+
+    const subject = item.subject ||
+
+      "Other Subjects";
+
+    const topic = item.topic ||
+
+      "General Questions";
+
+    const sKey = nm42Normalize(subject);
+
+    const tKey = nm42Normalize(topic);
+
+    if (!subjects.has(sKey)) {
+
+      subjects.set(sKey, {
+
+        title: subject,
+
+        topics: new Map(),
+
+        items: []
+
+      });
+
+    }
+
+    const group = subjects.get(sKey);
+
+    group.items.push(item);
+
+    if (!group.topics.has(tKey)) {
+
+      group.topics.set(tKey, {
+
+        title: topic,
+
+        items: []
+
+      });
+
+    }
+
+    group.topics.get(tKey).items.push(item);
+
+  });
+
+  /* OPEN ANOTHER FOLDER */
+
+  function openFolder(subject, topic) {
+
+    if (!live()) return;
+
+    session.nm42Folder = {
+
+      subject,
+
+      topic
+
+    };
+
+    render("bookmarks");
+
+  }
+
+  /* CREATE FOLDER CARD */
+
+  function createFolder(
+
+    title,
+
+    subtitle,
+
+    number,
+
+    onClick,
+
+    type
+
+  ) {
+
+    const tile = btn(
+
+      list,
+
+      "",
+
+      onClick,
+
+      "nm42Folder"
+
+    );
+
+    tile.dataset.type = type;
+
+    tile.style.setProperty(
+
+      "--folder-delay",
+
+      Math.min(number * 55, 320) + "ms"
+
+    );
+
+    const icon = el(
+
+      tile,
+
+      "span",
+
+      "",
+
+      "nm42FolderIcon"
+
+    );
+
+    icon.innerHTML = type === "subject"
+
+      ? `
+
+                <svg viewBox="0 0 24 24"
+
+                    fill="none"
+
+                    stroke="currentColor"
+
+                    stroke-width="1.8"
+
+                    stroke-linecap="round"
+
+                    stroke-linejoin="round">
+
+                    <path d="
+                        M3 6a2 2 0 0 1 2-2h5
+                        l2 3h7a2 2 0 0 1 2 2
+                        v9a2 2 0 0 1-2 2H5
+                        a2 2 0 0 1-2-2Z
+                    "/>
+
+                    <path d="M3 10h18"/>
+
+                </svg>
+
+            `
+
+      : `
+
+                <svg viewBox="0 0 24 24"
+
+                    fill="none"
+
+                    stroke="currentColor"
+
+                    stroke-width="1.8"
+
+                    stroke-linecap="round"
+
+                    stroke-linejoin="round">
+
+                    <rect
+                        x="5"
+                        y="3"
+                        width="15"
+                        height="18"
+                        rx="3"
+                    />
+
+                    <path d="M9 8h7M9 12h7M9 16h4"/>
+
+                </svg>
+
+            `;
+
+    icon.setAttribute("aria-hidden", "true");
+
+    const copy = el(
+
+      tile,
+
+      "span",
+
+      "",
+
+      "nm42FolderCopy"
+
+    );
+
+    el(copy, "strong", title);
+
+    el(copy, "small", subtitle);
+
+    el(
+
+      tile,
+
+      "span",
+
+      "›",
+
+      "nm42FolderArrow"
+
+    );
+
+  }
+
+  const selectedSubject = subjects.get(subjectKey);
+
+  /* LEVEL 1 — SUBJECTS */
+
+  if (!selectedSubject) {
+
+    let index = 0;
+
+    subjects.forEach((group, key) => {
+
+      createFolder(
+
+        group.title,
+
+        group.topics.size +
+
+        " Topics · " +
+
+        group.items.length +
+
+        " Saved Questions",
+
+        index++,
+
+        () => openFolder(key, null),
+
+        "subject"
+
+      );
+
+    });
+
+    return null;
+
+  }
+
+  const selectedTopic =
+
+    selectedSubject.topics.get(topicKey);
+
+  /* LEVEL 2 — TOPICS */
+
+  if (!selectedTopic) {
+
+    const back = btn(
+
+      container,
+
+      "← All Subjects",
+
+      () => openFolder(null, null),
+
+      "nm42FolderBack"
+
+    );
+
+    list.before(back);
+
+    const heading = el(
+
+      container,
+
+      "h3",
+
+      selectedSubject.title,
+
+      "nm42FolderHeading"
+
+    );
+
+    list.before(heading);
+
+    let index = 0;
+
+    selectedSubject.topics.forEach(
+
+      (topic, key) => {
+
+        createFolder(
+
+          topic.title,
+
+          topic.items.length +
+
+          " Saved Questions",
+
+          index++,
+
+          () => openFolder(subjectKey, key),
+
+          "topic"
+
+        );
+
+      }
+
+    );
+
+    return null;
+
+  }
+
+  /* LEVEL 3 — SAVED QUESTIONS */
+
+  const back = btn(
+
+    container,
+
+    "← All Topics",
+
+    () => openFolder(subjectKey, null),
+
+    "nm42FolderBack"
+
+  );
+
+  list.before(back);
+
+  const heading = el(
+
+    container,
+
+    "h3",
+
+    selectedSubject.title +
+
+    " · " +
+
+    selectedTopic.title,
+
+    "nm42FolderHeading"
+
+  );
+
+  list.before(heading);
+
+  return selectedTopic.items;
+
+}
 async function library(
 
   container,
@@ -2828,27 +3433,45 @@ async function library(
 
   }
 
-  /* TOPIC FILTER */
+  /* ==========================================
+    SUBJECT AND TOPIC FOLDERS
+ ========================================== */
 
-  const questions = filter
+  if (!savedQuestions.length) {
 
-    ? savedQuestions.filter(item => {
+    note.textContent =
 
-      return (
+      "Your Revision Box is empty.";
 
-        item.tid
+    return;
 
-          ? item.tid === filter.tid
+  }
 
-          : item.topic === filter.topic &&
+  const folder = session.nm42Folder || {};
 
-          item.subject === filter.subject
+  const questions = nm42Folders(
 
-      );
+    container,
 
-    })
+    list,
 
-    : savedQuestions;
+    savedQuestions,
+
+    session,
+
+    live,
+
+    folder.subject,
+
+    folder.topic
+
+  );
+
+  if (!questions) {
+
+    return;
+
+  }
 
   /* EMPTY STATE */
 
@@ -3093,11 +3716,11 @@ async function library(
 
                 });
 
-                if (!list.children.length) {
+                if (!list.children.length && live()) {
 
-                  note.textContent =
+                  session.nm42Folder = null;
 
-                    "Your Revision Box is empty.";
+                  render("bookmarks");
 
                 }
 

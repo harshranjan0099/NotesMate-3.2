@@ -25,7 +25,7 @@ css.rel = "stylesheet";
 
 css.href = new URL(
 
-    "./bank.css?v=41",
+    "./bank.css?v=42",
 
     import.meta.url
 
@@ -669,77 +669,32 @@ export function modal(
 
 }
 
+/* ==========================================
+   NOTESMATE 4.2
+   RICH ANSWER RENDERER
+========================================== */
 
-// =====================================================
-// 12. RICH TEXT ANSWER FORMATTING
-// =====================================================
-
-export function rich(
-
-    parent,
-
-    value
-
-) {
+export function rich(parent, value) {
 
     const lines = String(value || "")
 
         .split(/\r?\n/);
 
+    /* SAFE TEXT FORMATTING */
 
-    for (const line of lines) {
+    function formatText(target, text) {
 
-
-        // Check heading
-
-        const isHeading =
-
-            line.startsWith("## ");
-
-
-        const paragraph = el(
-
-            parent,
-
-            isHeading ? "h4" : "p"
-
-        );
-
-
-        // Remove heading marker
-
-        const content = line.replace(
-
-            /^## /,
-
-            ""
-
-        );
-
-
-        // Supported formatting
-
-        // **Bold**
-        // *Italic*
-        // __Underline__
-        // ==Highlight==
-
-
-        const parts = content.split(
+        const parts = String(text).split(
 
             /(\*\*[^*]+\*\*|==[^=]+==|__[^_]+__|\*[^*]+\*)/g
 
         );
 
-
         parts.forEach((part, index) => {
-
-
-            // Plain text
 
             if (index % 2 === 0) {
 
-                paragraph.append(
+                target.append(
 
                     document.createTextNode(part)
 
@@ -748,9 +703,6 @@ export function rich(
                 return;
 
             }
-
-
-            // Formatted text
 
             const type = {
 
@@ -762,25 +714,15 @@ export function rich(
 
             }[part.slice(0, 2)] || "em";
 
-
-            const markerLength =
-
-                type === "em" ? 1 : 2;
-
+            const length = type === "em" ? 1 : 2;
 
             el(
 
-                paragraph,
+                target,
 
                 type,
 
-                part.slice(
-
-                    markerLength,
-
-                    -markerLength
-
-                )
+                part.slice(length, -length)
 
             );
 
@@ -788,8 +730,143 @@ export function rich(
 
     }
 
-}
+    /* TABLE CELLS */
 
+    function cells(line) {
+
+        return line
+
+            .trim()
+
+            .replace(/^\||\|$/g, "")
+
+            .split("|")
+
+            .map(cell => cell.trim());
+
+    }
+
+    function isTableLine(line) {
+
+        const text = String(line || "").trim();
+
+        return text.startsWith("|") &&
+
+            text.endsWith("|");
+
+    }
+
+    for (let i = 0; i < lines.length; i++) {
+
+        const line = lines[i].trim();
+
+        if (!line) continue;
+
+        /* TABLE DETECTION */
+
+        if (
+
+            isTableLine(line) &&
+
+            isTableLine(lines[i + 1]) &&
+
+            cells(lines[i + 1]).every(cell =>
+
+                /^:?-{3,}:?$/.test(cell)
+
+            )
+
+        ) {
+
+            const wrapper = el(
+
+                parent,
+
+                "div",
+
+                "",
+
+                "nm42TableWrap"
+
+            );
+
+            const table = el(wrapper, "table");
+
+            const head = el(table, "thead");
+
+            const headRow = el(head, "tr");
+
+            cells(line).forEach(text => {
+
+                const heading = el(
+
+                    headRow,
+
+                    "th"
+
+                );
+
+                heading.scope = "col";
+
+                formatText(heading, text);
+
+            });
+
+            const body = el(table, "tbody");
+
+            i += 2;
+
+            while (
+
+                i < lines.length &&
+
+                isTableLine(lines[i])
+
+            ) {
+
+                const row = el(body, "tr");
+
+                cells(lines[i]).forEach(text => {
+
+                    const cell = el(row, "td");
+
+                    formatText(cell, text);
+
+                });
+
+                i++;
+
+            }
+
+            i--;
+
+            continue;
+
+        }
+
+        /* HEADINGS */
+
+        const heading = line.startsWith("## ");
+
+        const block = el(
+
+            parent,
+
+            heading ? "h4" : "p"
+
+        );
+
+        formatText(
+
+            block,
+
+            line.replace(/^## /, "")
+
+        );
+
+    }
+
+}
 
 // =====================================================
 // 13. DIAGRAM VIEWER
