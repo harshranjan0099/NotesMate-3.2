@@ -631,110 +631,282 @@ function nm34RenderBlankPage(page) {
    SMOOTH PAGE ANIMATION
 ========================================== */
 
+/* ==========================================
+   NOTESMATE 4.0
+   OPTIMISED PAGE TRANSITIONS
+========================================== */
+
 function nm34AnimatePage(page) {
 
-  if (!workspace || workspace.hidden) return;
-
-  if (
-
-    window.matchMedia(
-
-      "(prefers-reduced-motion: reduce)"
-
-    ).matches
-
-  ) {
+  if (!workspace || workspace.hidden) {
 
     return;
 
   }
 
-  let elements = [];
+  const reducedMotion = window.matchMedia(
 
-  if (page === "all") {
+    "(prefers-reduced-motion: reduce)"
 
-    elements = [
+  ).matches;
 
-      workspace.querySelector(".desk-top"),
+  if (reducedMotion) return;
 
-      ...workspace.querySelectorAll(
+  const mobile = window.matchMedia(
 
-        "#spOverviewHero > *"
+    "(max-width: 768px)"
 
-      ),
+  ).matches;
 
-      workspace.querySelector("#dashContent")
+  /* ======================================
+     SINGLE ANIMATION ENGINE
+  ====================================== */
 
-    ];
+  function animateElement(
 
-  } else if (page === "bookmarks") {
+    element,
 
-    elements = [
+    distance = 10,
 
-      document.getElementById("qbStudent")
+    duration = 240,
 
-    ];
+    delay = 0
 
-  } else {
+  ) {
 
-    elements = [
+    if (!element || !element.animate) {
 
-      document.getElementById("nm34BlankPage")
-
-    ];
-
-  }
-
-  elements.filter(Boolean).forEach(
-
-    (element, index) => {
-
-      if (!element.animate) return;
-
-      element.nm34Animation?.cancel();
-
-      element.nm34Animation = element.animate(
-
-        [
-
-          {
-
-            opacity: 0,
-
-            transform: "translateY(16px)"
-
-          },
-
-          {
-
-            opacity: 1,
-
-            transform: "translateY(0)"
-
-          }
-
-        ],
-
-        {
-
-          duration: 360,
-
-          delay: Math.min(index * 65, 260),
-
-          easing: "cubic-bezier(.2,.8,.2,1)",
-
-          fill: "backwards"
-
-        }
-
-      );
+      return;
 
     }
 
-  );
+    /* CANCEL PREVIOUS ANIMATION */
+
+    element.nm34Animation?.cancel();
+
+    const animation = element.animate(
+
+      [
+
+        {
+
+          opacity: 0.35,
+
+          transform:
+
+            "translate3d(0," +
+
+            distance +
+
+            "px,0)"
+
+        },
+
+        {
+
+          opacity: 1,
+
+          transform:
+
+            "translate3d(0,0,0)"
+
+        }
+
+      ],
+
+      {
+
+        duration,
+
+        delay,
+
+        easing:
+
+          "cubic-bezier(.22,.8,.25,1)",
+
+        fill: "backwards"
+
+      }
+
+    );
+
+    element.nm34Animation = animation;
+
+    animation.onfinish = () => {
+
+      if (
+
+        element.nm34Animation === animation
+
+      ) {
+
+        element.nm34Animation = null;
+
+      }
+
+    };
+
+  }
+
+  /* ======================================
+     HOME PAGE
+  ====================================== */
+
+  if (page === "all") {
+
+    const heading = workspace.querySelector(
+
+      ".desk-top"
+
+    );
+
+    const hero = workspace.querySelector(
+
+      "#spOverviewHero"
+
+    );
+
+    const content = workspace.querySelector(
+
+      "#dashContent"
+
+    );
+
+    animateElement(
+
+      heading,
+
+      7,
+
+      210,
+
+      0
+
+    );
+
+    animateElement(
+
+      hero,
+
+      10,
+
+      250,
+
+      25
+
+    );
+
+    animateElement(
+
+      content,
+
+      10,
+
+      260,
+
+      45
+
+    );
+
+    return;
+
+  }
+
+  /* ======================================
+     WORKING PREDICTOR
+  ====================================== */
+
+  if (
+
+    page === "predictor" ||
+
+    page === "ai-predictor"
+
+  ) {
+
+    const predictor = document.getElementById(
+
+      "qbStudent"
+
+    );
+
+    animateElement(
+
+      predictor,
+
+      mobile ? 8 : 12,
+
+      mobile ? 210 : 260,
+
+      0
+
+    );
+
+    return;
+
+  }
+
+  /* ======================================
+     MCQ AND FLASHCARDS
+  ====================================== */
+
+  if (
+
+    page === "ai-mcq" ||
+
+    page === "ai-flashcards"
+
+  ) {
+
+    const screen = document.getElementById(
+
+      "nm34BlankPage"
+
+    );
+
+    animateElement(
+
+      screen,
+
+      mobile ? 8 : 12,
+
+      mobile ? 210 : 260,
+
+      0
+
+    );
+
+    return;
+
+  }
+
+  /* ======================================
+     REVISION
+  ====================================== */
+
+  if (page === "bookmarks") {
+
+    const heading = workspace.querySelector(
+
+      ".nmRevisionHeading"
+
+    );
+
+    animateElement(
+
+      heading,
+
+      8,
+
+      220,
+
+      0
+
+    );
+
+  }
 
 }
-
 
 /* ==========================================
    HEADER LOGO CLICK TO HOME
@@ -1616,11 +1788,6 @@ function render(page) {
 
   /* SCROLL TO TOP */
 
-  root.scrollIntoView({
-
-    block: "start"
-
-  });
 
   /* OPEN REVISION LIBRARY */
 

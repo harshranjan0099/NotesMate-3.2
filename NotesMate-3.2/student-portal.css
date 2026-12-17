@@ -14275,3 +14275,168 @@ html body #workspaceHeader button#spHeaderSettings {
     }
 
 }
+
+/* ==========================================
+   NOTESMATE 4.0
+   PERFORMANCE OPTIMISATION
+========================================== */
+
+/* RESET OLD PREDICTOR CSS ANIMATIONS */
+
+#workspace.qbOpen:not(.qbLibrary) #qbStudent,
+
+#workspace.qbOpen:not(.qbLibrary) #qbStudent>.qbRow,
+
+#workspace.qbOpen:not(.qbLibrary) #qbStudent>.qbCard {
+
+    animation: none !important;
+
+}
+
+/* REMOVE DUPLICATE AI ICON ANIMATION */
+
+#workspace #nm34BlankPage .nm34PageIcon svg {
+
+    animation: none !important;
+
+}
+
+/* QUICK NAVIGATION RESPONSE */
+
+#workspace #nm34BottomBar .nm34BottomButton,
+
+#workspace #sideLinks .sp-nav-button {
+
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+
+        transform 150ms ease,
+
+        background-color 150ms ease,
+
+        border-color 150ms ease,
+
+        color 150ms ease;
+
+}
+
+/* CONTROL ICON ANIMATION */
+
+#workspace #nm34BottomBar .nm34Active .nm34Icon {
+
+    animation:
+
+        nm40QuickIcon 240ms cubic-bezier(.22, .8, .25, 1);
+
+}
+
+#workspace #sideLinks .nm34Active .nm34Icon svg {
+
+    animation:
+
+        nm40QuickIcon 240ms cubic-bezier(.22, .8, .25, 1);
+
+}
+
+@keyframes nm40QuickIcon {
+
+    0% {
+
+        transform: scale(0.92);
+
+    }
+
+    55% {
+
+        transform: scale(1.08);
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+    }
+
+}
+
+/* FAST TOUCH FEEDBACK */
+
+#workspace #nm34BottomBar .nm34BottomButton:active {
+
+    transform: scale(0.95);
+
+    transition-duration: 70ms;
+
+}
+
+#workspace #sideLinks .sp-nav-button:active {
+
+    transform: scale(0.98);
+
+    transition-duration: 70ms;
+
+}
+
+/* OPTIMISE REVISION ANIMATION */
+
+#workspace #qbStudent .nmRevisionTile.nm35RevisionEntry {
+
+    animation-duration: 280ms;
+
+}
+
+/* MOBILE PERFORMANCE */
+
+@media (max-width: 768px) {
+
+    #workspace #nm34BottomBar::after {
+
+        animation: none !important;
+
+        filter: none !important;
+
+        opacity: 0.22;
+
+    }
+
+    #workspace #nm34BottomBar::before {
+
+        animation-duration: 8s;
+
+    }
+
+    #workspace #nm34BottomBar {
+
+        box-shadow:
+
+            0 6px 20px #02061740,
+
+            0 0 10px #2563eb35;
+
+    }
+
+    #workspace #nm34BottomBar .nm34Active .nm34Icon {
+
+        filter: none !important;
+
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #workspace #nm34BottomBar .nm34Active .nm34Icon,
+
+    #workspace #sideLinks .nm34Active .nm34Icon svg {
+
+        animation: none !important;
+
+    }
+
+}
