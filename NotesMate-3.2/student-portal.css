@@ -14006,3 +14006,149 @@ body:has(#workspace[data-sp-theme="light"]:not([hidden])) #workspaceHeader #spHe
     }
 
 }
+
+/* ==========================================
+   NOTESMATE 3.6
+   REMOVE HEADER SETTINGS
+========================================== */
+
+body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader #spHeaderSettings {
+
+    display: none !important;
+
+    visibility: hidden !important;
+
+    pointer-events: none !important;
+
+}
+
+/* ==========================================
+   NOTESMATE 3.6
+   PREDICTOR PREMIUM ENTRY ANIMATION
+========================================== */
+
+/* MAIN PREDICTOR SCREEN */
+
+#workspace.qbOpen:not(.qbLibrary) #qbStudent {
+
+    animation: nm36PredictorEntry 0.48s cubic-bezier(.22, 1, .36, 1) backwards;
+
+}
+
+/* TOP NAVIGATION */
+
+#workspace.qbOpen:not(.qbLibrary) #qbStudent>.qbRow {
+
+    animation: nm36PredictorNavigation 0.4s cubic-bezier(.22, 1, .36, 1) 0.05s backwards;
+
+}
+
+/* PREDICTOR CARDS */
+
+#workspace.qbOpen:not(.qbLibrary) #qbStudent>.qbCard {
+
+    animation: nm36PredictorCard 0.55s cubic-bezier(.22, 1, .36, 1) 0.12s backwards;
+
+}
+
+/* MAIN SCREEN ANIMATION */
+
+@keyframes nm36PredictorEntry {
+
+    0% {
+
+        opacity: 0;
+
+        transform: translateY(18px);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/* NAVIGATION ANIMATION */
+
+@keyframes nm36PredictorNavigation {
+
+    0% {
+
+        opacity: 0;
+
+        transform: translateX(-15px);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+}
+
+/* CARD ANIMATION */
+
+@keyframes nm36PredictorCard {
+
+    0% {
+
+        opacity: 0;
+
+        transform: translateY(22px) scale(0.98);
+
+    }
+
+    100% {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+/* MOBILE PERFORMANCE OPTIMISATION */
+
+@media (max-width: 600px) {
+
+    #workspace.qbOpen:not(.qbLibrary) #qbStudent {
+
+        animation-duration: 0.35s;
+
+    }
+
+    #workspace.qbOpen:not(.qbLibrary) #qbStudent>.qbCard {
+
+        animation-duration: 0.4s;
+
+        animation-delay: 0.08s;
+
+    }
+
+}
+
+/* REDUCED MOTION SUPPORT */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #workspace.qbOpen:not(.qbLibrary) #qbStudent,
+
+    #workspace.qbOpen:not(.qbLibrary) #qbStudent>.qbRow,
+
+    #workspace.qbOpen:not(.qbLibrary) #qbStudent>.qbCard {
+
+        animation: none !important;
+
+    }
+
+}
