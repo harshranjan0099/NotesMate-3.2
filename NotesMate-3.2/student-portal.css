@@ -14201,3 +14201,77 @@ body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader #spHeaderSe
     }
 
 }
+
+/* ==========================================
+   NOTESMATE 3.8 FINAL HEADER FIX
+========================================== */
+
+/* REMOVE HEADER SETTINGS ON ALL DEVICES */
+
+html body header.nm-header #workspaceHeader.sp-header-actions #spHeaderSettings,
+
+html body header.nm-header #workspaceHeader .sp-header-actions #spHeaderSettings,
+
+html body #workspaceHeader button#spHeaderSettings {
+
+    display: none !important;
+
+    visibility: hidden !important;
+
+    pointer-events: none !important;
+
+}
+
+/* TABLET AND LAPTOP BADGE LEFT */
+
+@media (min-width: 768px) {
+
+    html body header.nm-header #workspaceHeader .sp-header-actions #nmMember {
+
+        position: absolute !important;
+
+        left: 24px !important;
+
+        right: auto !important;
+
+        top: 50% !important;
+
+        transform: translateY(-50%) !important;
+
+        margin: 0 !important;
+
+    }
+
+}
+
+/* TABLET WITH HAMBURGER MENU */
+
+@media (min-width: 768px) and (max-width: 900px) {
+
+    html body header.nm-header #workspaceHeader .sp-header-actions #nmMember {
+
+        left: 58px !important;
+
+    }
+
+}
+
+/* MOBILE BADGE RIGHT */
+
+@media (max-width: 767px) {
+
+    html body header.nm-header #workspaceHeader .sp-header-actions #nmMember {
+
+        position: relative !important;
+
+        left: auto !important;
+
+        right: auto !important;
+
+        top: auto !important;
+
+        transform: none !important;
+
+    }
+
+}
