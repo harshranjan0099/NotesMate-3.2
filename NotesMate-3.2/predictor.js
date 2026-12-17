@@ -57,6 +57,13 @@ let epoch = 0;
 // =====================================================
 
 function visit(page) {
+  /* NOTESMATE 3.5 PREDICTOR ROUTE FIX */
+
+  if (page === "ai-predictor") {
+
+    page = "predictor";
+
+  }
 
   window.dispatchEvent(
 
@@ -885,7 +892,316 @@ function closeScreen() {
 // =====================================================
 // 07. ACCOUNT BASED SESSION
 // =====================================================
+/* ==========================================
+   NOTESMATE 3.5
+   REVISION SESSION CACHE
+========================================== */
 
+function nm35ClearRevision(session) {
+
+  if (!session) return;
+
+  session.nm35RevisionVersion =
+
+    (session.nm35RevisionVersion || 0) + 1;
+
+  session.nm35RevisionCache = null;
+
+  session.nm35RevisionPromise = null;
+
+}
+
+
+/* ==========================================
+   FETCH ALL AVAILABLE REVISION PAGES
+========================================== */
+
+async function nm35FetchRevisionPages(
+
+  session,
+
+  action,
+
+  legacy,
+
+  version
+
+) {
+
+  const result = [];
+
+  const seenCursors = new Set();
+
+  let after = "";
+
+  while (true) {
+
+    if (
+
+      session !== activeSession ||
+
+      session.user !== auth.currentUser ||
+
+      session.nm35RevisionVersion !== version
+
+    ) {
+
+      throw new Error("Session changed.");
+
+    }
+
+    const response = await session.request(
+
+      action,
+
+      {
+
+        after
+
+      }
+
+    );
+
+    const items = Array.isArray(response.items)
+
+      ? response.items
+
+      : [];
+
+    items.forEach(item => {
+
+      result.push({
+
+        ...item,
+
+        nm35Legacy: legacy
+
+      });
+
+    });
+
+    if (!response.more) break;
+
+    const cursor =
+
+      response.after ||
+
+      items.at(-1)?.id;
+
+    if (
+
+      !cursor ||
+
+      seenCursors.has(cursor)
+
+    ) {
+
+      throw new Error(
+
+        "Unable to retrieve all saved questions."
+
+      );
+
+    }
+
+    seenCursors.add(cursor);
+
+    after = cursor;
+
+  }
+
+  return result;
+
+}
+
+
+/* ==========================================
+   PRELOAD REVISION
+========================================== */
+
+function nm35PreloadRevision(session) {
+
+  if (!session) {
+
+    return Promise.resolve([]);
+
+  }
+
+  /* RETURN EXISTING CACHE */
+
+  if (Array.isArray(session.nm35RevisionCache)) {
+
+    return Promise.resolve(
+
+      session.nm35RevisionCache
+
+    );
+
+  }
+
+  /* PREVENT DUPLICATE REQUESTS */
+
+  if (session.nm35RevisionPromise) {
+
+    return session.nm35RevisionPromise;
+
+  }
+
+  const version =
+
+    session.nm35RevisionVersion || 0;
+
+  session.nm35RevisionVersion = version;
+
+  const request = (async () => {
+
+    const current = await nm35FetchRevisionPages(
+
+      session,
+
+      "bookmarks",
+
+      false,
+
+      version
+
+    );
+
+    const previous = await nm35FetchRevisionPages(
+
+      session,
+
+      "legacy",
+
+      true,
+
+      version
+
+    );
+
+    if (
+
+      session !== activeSession ||
+
+      session.user !== auth.currentUser ||
+
+      session.nm35RevisionVersion !== version
+
+    ) {
+
+      throw new Error("Session changed.");
+
+    }
+
+    const combined = [
+
+      ...current,
+
+      ...previous
+
+    ];
+
+    /* PREVENT DUPLICATES */
+
+    const uniqueItems = new Map();
+
+    combined.forEach(item => {
+
+      const key =
+
+        (item.nm35Legacy ? "old:" : "new:") +
+
+        item.id;
+
+      uniqueItems.set(key, item);
+
+    });
+
+    session.nm35RevisionCache = [
+
+      ...uniqueItems.values()
+
+    ];
+
+    return session.nm35RevisionCache;
+
+  })();
+
+  session.nm35RevisionPromise = request;
+
+  const finish = () => {
+
+    if (
+
+      session.nm35RevisionPromise === request
+
+    ) {
+
+      session.nm35RevisionPromise = null;
+
+    }
+
+  };
+
+  request.then(finish, finish);
+
+  return request;
+
+}
+
+
+/* ==========================================
+   REFRESH AFTER SAVING A QUESTION
+========================================== */
+
+function nm35RefreshRevision(session) {
+
+  if (!session) return;
+
+  nm35ClearRevision(session);
+
+  nm35PreloadRevision(session)
+
+    .catch(() => { });
+
+}
+
+
+/* ==========================================
+   REMOVE ITEM FROM MEMORY
+========================================== */
+
+function nm35RemoveCachedQuestion(
+
+  session,
+
+  id,
+
+  legacy
+
+) {
+
+  if (!Array.isArray(session.nm35RevisionCache)) {
+
+    return;
+
+  }
+
+  session.nm35RevisionCache =
+
+    session.nm35RevisionCache.filter(item => {
+
+      return !(
+
+        item.id === id &&
+
+        item.nm35Legacy === legacy
+
+      );
+
+    });
+
+}
 function getSession() {
 
   if (!auth.currentUser) return null;
@@ -1054,7 +1370,73 @@ onAuthStateChanged(
    NOTESMATE 3.4 ROUTE LISTENER
 ========================================== */
 
+/* ==========================================
+   NOTESMATE 3.5
+   UNIFIED NAVIGATION
+========================================== */
+
 function nm34HandleRoute(page) {
+
+  /* REDIRECT OLD PREDICTOR ROUTE */
+
+  if (page === "ai-predictor") {
+
+    history.replaceState(
+
+      {
+
+        nmPage: "predictor"
+
+      },
+
+      "",
+
+      "#dashboard/predictor"
+
+    );
+
+    page = "predictor";
+
+  }
+
+  /* CLEAR REVISION CACHE ON LOGOUT */
+
+  if (page === "logout") {
+
+    if (activeSession) {
+
+      nm35ClearRevision(activeSession);
+
+    }
+
+    nm35CloseConfirmation();
+
+  }
+
+  /* BACKGROUND REVISION PRELOAD */
+
+  if (
+
+    page !== "logout" &&
+
+    auth.currentUser
+
+  ) {
+
+    const session = getSession();
+
+    if (session) {
+
+      nm35PreloadRevision(session)
+        .catch(() => { });
+
+    }
+
+  }
+
+  /* RENDER CURRENT PAGE */
+
+  nm35CloseConfirmation();
 
   render(page);
 
@@ -2566,6 +2948,9 @@ function render(page) {
                 saveButton.textContent =
 
                   "✓ Saved";
+                /* Refresh Revision after successful save */
+
+                nm35RefreshRevision(session);
 
 
                 msg.textContent =
@@ -3154,6 +3539,250 @@ function render(page) {
    NOTESMATE 3.3
    MY REVISION BOX
 ===================================================== */
+/* ==========================================
+   NOTESMATE 3.5
+   CUSTOM CONFIRMATION POPUP
+========================================== */
+
+function nm35CloseConfirmation() {
+
+  const dialog = document.getElementById(
+
+    "nm35ConfirmDialog"
+
+  );
+
+  if (dialog?.open) {
+
+    dialog.close("cancel");
+
+  }
+
+}
+
+
+function nm35ConfirmRemoval() {
+
+  return new Promise(resolve => {
+
+    nm35CloseConfirmation();
+
+    const dialog = document.createElement(
+
+      "dialog"
+
+    );
+
+    dialog.id = "nm35ConfirmDialog";
+
+    dialog.dataset.spTheme =
+
+      workspace?.dataset.spTheme || "dark";
+
+    dialog.setAttribute(
+
+      "aria-labelledby",
+
+      "nm35ConfirmTitle"
+
+    );
+
+    dialog.setAttribute(
+
+      "aria-describedby",
+
+      "nm35ConfirmDescription"
+
+    );
+
+    dialog.innerHTML = `
+
+            <div class="nm35ConfirmBody">
+
+                <div class="nm35DeleteIcon">
+
+                    <svg
+
+                        viewBox="0 0 24 24"
+
+                        fill="none"
+
+                        stroke="currentColor"
+
+                        stroke-width="1.8"
+
+                        stroke-linecap="round"
+
+                        stroke-linejoin="round"
+
+                        aria-hidden="true"
+
+                    >
+
+                        <path d="M3 6h18"/>
+
+                        <path d="M9 6V4h6v2"/>
+
+                        <path d="M5 6l1 14h12l1-14"/>
+
+                        <path d="M10 10v6M14 10v6"/>
+
+                    </svg>
+
+                </div>
+
+                <h3 id="nm35ConfirmTitle">
+
+                    Remove from Revision?
+
+                </h3>
+
+                <p id="nm35ConfirmDescription">
+
+                    This question will be removed
+                    from your Revision Box.
+
+                </p>
+
+                <div class="nm35ConfirmActions">
+
+                    <button
+
+                        type="button"
+
+                        class="nm35CancelBtn"
+
+                        autofocus
+
+                    >
+
+                        Keep it
+
+                    </button>
+
+                    <button
+
+                        type="button"
+
+                        class="nm35DeleteBtn"
+
+                    >
+
+                        Remove
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    document.body.append(dialog);
+
+    const cancel = dialog.querySelector(
+
+      ".nm35CancelBtn"
+
+    );
+
+    const remove = dialog.querySelector(
+
+      ".nm35DeleteBtn"
+
+    );
+
+    let closing = false;
+
+    function finish(value) {
+
+      if (closing) return;
+
+      closing = true;
+
+      cancel.disabled = true;
+
+      remove.disabled = true;
+
+      dialog.classList.add("nm35Closing");
+
+      const reduced = window.matchMedia(
+
+        "(prefers-reduced-motion: reduce)"
+
+      ).matches;
+
+      setTimeout(() => {
+
+        if (dialog.open) {
+
+          dialog.close(value);
+
+        }
+
+      }, reduced ? 0 : 160);
+
+    }
+
+    cancel.addEventListener("click", () => {
+
+      finish("cancel");
+
+    });
+
+    remove.addEventListener("click", () => {
+
+      finish("remove");
+
+    });
+
+    /* ESCAPE BUTTON */
+
+    dialog.addEventListener("cancel", event => {
+
+      event.preventDefault();
+
+      finish("cancel");
+
+    });
+
+    /* CLICK OUTSIDE */
+
+    dialog.addEventListener("click", event => {
+
+      if (event.target === dialog) {
+
+        finish("cancel");
+
+      }
+
+    });
+
+    dialog.addEventListener("close", () => {
+
+      const confirmed =
+
+        dialog.returnValue === "remove";
+
+      dialog.remove();
+
+      resolve(confirmed);
+
+    }, {
+
+      once: true
+
+    });
+
+    dialog.showModal();
+
+  });
+
+}
+/* ==========================================
+   NOTESMATE 3.5
+   INSTANT REVISION BOX
+========================================== */
 
 async function library(
 
@@ -3169,8 +3798,6 @@ async function library(
 
   session.filter = null;
 
-  /* PAGE HEADING */
-
   el(
 
     container,
@@ -3182,8 +3809,6 @@ async function library(
     "nmRevisionHeading"
 
   );
-
-  /* FILTERED REVISION */
 
   if (filter) {
 
@@ -3211,8 +3836,6 @@ async function library(
 
   }
 
-  /* REVISION CARDS CONTAINER */
-
   const list = el(
 
     container,
@@ -3225,15 +3848,13 @@ async function library(
 
   );
 
-  /* STATUS MESSAGE */
-
   const note = el(
 
     container,
 
     "p",
 
-    "Loading your revision box...",
+    "",
 
     "qbHint"
 
@@ -3241,462 +3862,455 @@ async function library(
 
   note.setAttribute("role", "status");
 
-  let after = "";
+  /* ======================================
+     GET SESSION CACHE
+  ====================================== */
 
-  let legacy = false;
+  let savedQuestions;
 
-  /* LOAD MORE BUTTON */
+  try {
 
-  const more = btn(
+    savedQuestions = await nm35PreloadRevision(
 
-    container,
+      session
 
-    "Load More",
+    );
 
-    load
+    if (!live()) return;
 
-  );
+  } catch (error) {
 
-  /* =================================================
-     LOAD SAVED QUESTIONS
-  ================================================= */
+    if (!live()) return;
 
-  async function load() {
+    note.textContent =
 
-    more.disabled = true;
+      "Couldn't open your Revision Box.";
 
-    try {
+    btn(
 
-      const response = await session.request(
+      container,
 
-        legacy ? "legacy" : "bookmarks",
+      "Try Again",
 
-        {
+      () => render("bookmarks")
 
-          after,
+    );
 
-          tid: filter?.tid
+    return;
 
-        }
+  }
+
+  /* TOPIC FILTER */
+
+  const questions = filter
+
+    ? savedQuestions.filter(item => {
+
+      return (
+
+        item.tid
+
+          ? item.tid === filter.tid
+
+          : item.topic === filter.topic &&
+
+          item.subject === filter.subject
 
       );
 
-      if (!live()) return;
+    })
 
-      for (const item of response.items) {
+    : savedQuestions;
 
-        const old = legacy;
+  /* EMPTY STATE */
 
-        /* OLD SAVED QUESTIONS SUPPORT */
+  if (!questions.length) {
 
-        const model = old
+    note.textContent =
 
-          ? {
+      "Your Revision Box is empty.";
 
-            ...item,
+    return;
 
-            answer: Array.isArray(item.points)
+  }
 
-              ? item.points.map(
+  /* ======================================
+     CREATE QUESTION CARDS
+  ====================================== */
 
-                (point, index) =>
+  const fragment = document.createDocumentFragment();
 
-                  (index + 1) +
+  questions.forEach((item, index) => {
 
-                  ". " +
+    const old = item.nm35Legacy;
 
-                  (
+    const model = old
 
-                    Array.isArray(point)
+      ? {
 
-                      ? point.join(" ")
+        ...item,
 
-                      : String(point)
+        answer: Array.isArray(item.points)
 
-                  )
+          ? item.points.map(
 
-              ).join("\n")
+            (point, i) =>
 
-              : item.answer || "",
+              (i + 1) +
 
-            diagrams: []
+              ". " +
 
-          }
+              (
 
-          : item;
+                Array.isArray(point)
 
-        const index = list.children.length;
+                  ? point.join(" ")
 
-        /* =====================================
-           CREATE COMPACT REVISION CARD
-        ===================================== */
+                  : String(point)
 
-        const tile = btn(
+              )
 
-          list,
+          ).join("\n")
 
-          "",
+          : item.answer || "",
+
+        diagrams: []
+
+      }
+
+      : item;
+
+    /* CREATE TILE */
+
+    const tile = btn(
+
+      fragment,
+
+      "",
+
+      () => {
+
+        if (!live() || activeDialog) return;
+
+        const dialog = modal(
+
+          "My Revision Box",
 
           () => {
 
-            if (!live() || activeDialog) {
+            if (activeDialog === dialog) {
+
+              activeDialog = null;
+
+            }
+
+          }
+
+        );
+
+        activeDialog = dialog;
+
+        dialog.classList.add("nmReview");
+
+        const {
+
+          actions,
+
+          msg,
+
+          page
+
+        } = question(
+
+          dialog,
+
+          model,
+
+          Array.from(list.children)
+            .indexOf(tile),
+
+          figure => session.request(
+
+            "picture",
+
+            {
+
+              id: item.id,
+
+              figure
+
+            }
+
+          ),
+
+          true
+
+        );
+
+        if (!model.answer) {
+
+          el(
+
+            page,
+
+            "p",
+
+            "No answer was included with this saved question.",
+
+            "qbHint"
+
+          );
+
+        }
+
+        /* ==========================
+           REMOVE FROM REVISION
+        ========================== */
+
+        const remove = btn(
+
+          actions,
+
+          "Remove from Revision",
+
+          async () => {
+
+            const confirmed =
+
+              await nm35ConfirmRemoval();
+
+            if (
+
+              !confirmed ||
+
+              !live() ||
+
+              !dialog.open
+
+            ) {
 
               return;
 
             }
 
-            /* =============================
-               OPEN QUESTION POPUP
-            ============================= */
+            remove.disabled = true;
 
-            const dialog = modal(
+            remove.textContent =
 
-              "My Revision Box",
+              "Removing...";
 
-              () => {
+            try {
 
-                if (activeDialog === dialog) {
+              await session.request(
 
-                  activeDialog = null;
+                old
 
-                }
+                  ? "legacyRemove"
 
-              }
-
-            );
-
-            activeDialog = dialog;
-
-            dialog.classList.add("nmReview");
-
-            /* DISPLAY QUESTION AND ANSWER */
-
-            const {
-
-              actions,
-
-              msg,
-
-              page
-
-            } = question(
-
-              dialog,
-
-              model,
-
-              index,
-
-              figure => session.request(
-
-                "picture",
+                  : "remove",
 
                 {
 
-                  id: item.id,
-
-                  figure
+                  id: item.id
 
                 }
-
-              ),
-
-              true
-
-            );
-
-            /* ANSWER NOT AVAILABLE */
-
-            if (!model.answer) {
-
-              el(
-
-                page,
-
-                "p",
-
-                "No answer was included with this saved question.",
-
-                "qbHint"
 
               );
 
+              /* UPDATE MEMORY CACHE */
+
+              nm35RemoveCachedQuestion(
+
+                session,
+
+                item.id,
+
+                old
+
+              );
+
+              if (!live()) return;
+
+              if (dialog.open) {
+
+                dialog.close();
+
+              }
+
+              /* REMOVE ANIMATION */
+
+              tile.classList.add(
+
+                "nm35Removing"
+
+              );
+
+              tile.disabled = true;
+
+              setTimeout(() => {
+
+                tile.remove();
+
+                list.querySelectorAll(
+
+                  ".nmIndex"
+
+                ).forEach((number, i) => {
+
+                  number.textContent =
+
+                    String(i + 1)
+
+                      .padStart(2, "0");
+
+                });
+
+                if (!list.children.length) {
+
+                  note.textContent =
+
+                    "Your Revision Box is empty.";
+
+                }
+
+              }, 220);
+
+            } catch (error) {
+
+              msg.textContent = error.message;
+
+              remove.disabled = false;
+
+              remove.textContent =
+
+                "Remove from Revision";
+
             }
-
-            /* =============================
-               REMOVE FROM REVISION
-            ============================= */
-
-            const remove = btn(
-
-              actions,
-
-              "Remove from Revision",
-
-              async () => {
-
-                if (
-
-                  !confirm(
-
-                    "Remove this question from your Revision Box?"
-
-                  )
-
-                ) {
-
-                  return;
-
-                }
-
-                remove.disabled = true;
-
-                remove.textContent =
-
-                  "Removing...";
-
-                try {
-
-                  await session.request(
-
-                    old
-
-                      ? "legacyRemove"
-
-                      : "remove",
-
-                    {
-
-                      id: item.id
-
-                    }
-
-                  );
-
-                  if (!live()) return;
-
-                  tile.remove();
-
-                  if (dialog.open) {
-
-                    dialog.close();
-
-                  }
-
-                  /* UPDATE CARD NUMBERS */
-
-                  list.querySelectorAll(
-
-                    ".nmIndex"
-
-                  ).forEach((number, i) => {
-
-                    number.textContent =
-
-                      String(i + 1)
-
-                        .padStart(2, "0");
-
-                  });
-
-                  /* EMPTY REVISION BOX */
-
-                  if (!list.children.length) {
-
-                    note.textContent =
-
-                      "Your Revision Box is empty.";
-
-                  }
-
-                } catch (error) {
-
-                  msg.textContent = error.message;
-
-                  remove.disabled = false;
-
-                  remove.textContent =
-
-                    "Remove from Revision";
-
-                }
-
-              },
-
-              "nmRemoveRevision"
-
-            );
 
           },
 
-          "nmRevisionTile"
+          "nmRemoveRevision"
 
         );
 
-        /* =====================================
-           CARD NUMBER
-        ===================================== */
+      },
 
-        el(
+      "nmRevisionTile nm35RevisionEntry"
 
-          tile,
+    );
 
-          "span",
+    /* STAGGERED ANIMATION DELAY */
 
-          String(index + 1).padStart(2, "0"),
+    tile.style.setProperty(
 
-          "nmIndex"
+      "--nm35-delay",
 
-        );
+      Math.min(index * 60, 420) + "ms"
 
-        /* SUBJECT AND TOPIC CONTAINER */
+    );
 
-        const copy = el(
+    /* QUESTION NUMBER */
 
-          tile,
+    el(
 
-          "span",
+      tile,
 
-          "",
+      "span",
 
-          "nmCopy"
+      String(index + 1).padStart(2, "0"),
 
-        );
+      "nmIndex"
 
-        /* SUBJECT NAME */
+    );
 
-        el(
+    /* SUBJECT AND TOPIC */
 
-          copy,
+    const copy = el(
 
-          "small",
+      tile,
 
-          model.subject || "Saved Question",
+      "span",
 
-          "nmSubject"
+      "",
 
-        );
+      "nmCopy"
 
-        /* TOPIC NAME */
+    );
 
-        el(
+    el(
 
-          copy,
+      copy,
 
-          "strong",
+      "small",
 
-          model.topic ||
+      model.subject || "Saved Question",
 
-          model.question ||
+      "nmSubject"
 
-          "Review Question",
+    );
 
-          "nmTopic"
+    el(
 
-        );
+      copy,
 
-        /* MARKS BADGE */
+      "strong",
 
-        const marksBadge = el(
+      model.topic ||
 
-          tile,
+      model.question ||
 
-          "span",
+      "Review Question",
 
-          model.marks
+      "nmTopic"
 
-            ? model.marks + " Marks"
+    );
 
-            : "Marks N/A",
+    /* MARKS */
 
-          "nmScore"
+    const marks = el(
 
-        );
+      tile,
 
-        marksBadge.dataset.marks =
+      "span",
 
-          String(model.marks || "");
+      model.marks
 
-        /* OPEN ARROW */
+        ? model.marks + " Marks"
 
-        el(
+        : "Marks N/A",
 
-          tile,
+      "nmScore"
 
-          "span",
+    );
 
-          "›",
+    marks.dataset.marks =
 
-          "nmArrow"
+      String(model.marks || "");
 
-        ).setAttribute(
+    /* ARROW */
 
-          "aria-hidden",
+    el(
 
-          "true"
+      tile,
 
-        );
+      "span",
 
-      }
+      "›",
 
-      /* =========================================
-         PAGINATION
-      ========================================= */
+      "nmArrow"
 
-      after =
+    ).setAttribute(
 
-        response.after ||
+      "aria-hidden",
 
-        response.items.at(-1)?.id ||
+      "true"
 
-        "";
+    );
 
-      more.hidden = !response.more;
+  });
 
-      /* EARLIER AI SAVED QUESTIONS */
+  /* INSERT ALL QUESTIONS TOGETHER */
 
-      if (
-
-        !response.more &&
-
-        !legacy &&
-
-        !filter
-
-      ) {
-
-        legacy = true;
-
-        after = "";
-
-        more.textContent =
-
-          "Load Earlier AI Questions";
-
-        more.hidden = false;
-
-      }
-
-      /* EMPTY STATE */
-
-      note.textContent = list.children.length
-
-        ? ""
-
-        : "No questions saved yet. Save a question to revise it here.";
-
-    } catch (error) {
-
-      note.textContent = error.message;
-
-    } finally {
-
-      more.disabled = false;
-
-    }
-
-  }
-
-  await load();
+  list.append(fragment);
 
 }
