@@ -2123,7 +2123,23 @@ function render(page) {
 
     session.nm41Usage = usage;
 
+    const membershipName = {
+
+      free: "Basic",
+
+      basic: "Basic",
+
+      premium: "Premium",
+
+      ultra: "Ultra"
+
+    }[usage.plan] || "Basic";
+
     usageBadge.textContent =
+
+      membershipName +
+
+      " • " +
 
       usage.remaining +
 
@@ -2132,11 +2148,20 @@ function render(page) {
       usage.limit +
 
       " left today";
-
     /* NOTESMATE 4.3
     SERVER VERIFIED 10 MARK ACCESS */
 
-    ten.disabled = !usage.canTen;
+    /* ULTRA AND PREMIUM ACCESS */
+
+    ten.disabled = !(
+
+      usage.plan === "ultra" ||
+
+      usage.plan === "premium" ||
+
+      usage.canTen === true
+
+    );
 
     form.querySelector(".nm41Ten").textContent =
 
