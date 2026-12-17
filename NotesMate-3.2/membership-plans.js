@@ -21,15 +21,6 @@
 
     const plans = [
 
-        {
-            name: "Free",
-
-            price: 0,
-
-            className: "nmp-free",
-
-            icon: ""
-        },
 
         /* =====================================
            LITE — EMERALD CRYSTAL
@@ -815,64 +806,68 @@
        CREATE TABLE ROWS
     ===================================== */
 
+    /* =========================================
+    MEMBERSHIP TABLE ROWS V3
+ ========================================= */
+
     function createRows() {
 
         return features.map((feature) => {
+
+            /* Full width category heading */
 
             if (feature.section) {
 
                 return `
 
-                    <tr class="nmp-section">
+                <tr class="nmp-section">
 
-                        <th scope="row">
-                            ${feature.section}
-                        </th>
+                    <th colspan="4">
 
-                        <td aria-hidden="true"></td>
-
-<td aria-hidden="true"></td>
-
-<td aria-hidden="true"></td>
-
-<td aria-hidden="true"></td>
-
-                    </tr>
-
-                `;
-
-            }
-
-            return `
-
-                <tr>
-
-                    <th scope="row">
-
-                        ${feature.name}
+                        ${feature.section}
 
                     </th>
-
-                    ${feature.values.map((value) => {
-
-                return `
-
-                            <td>
-
-                                ${createValue(
-                    value,
-                    feature.bonus
-                )}
-
-                            </td>
-
-                        `;
-
-            }).join("")}
 
                 </tr>
 
             `;
+
+            }
+
+            /* Remove Free column from display */
+
+            const paidValues = feature.values.slice(1);
+
+            return `
+
+            <tr class="nmp-feature-row">
+
+                <th scope="row">
+
+                    ${feature.name}
+
+                </th>
+
+                ${paidValues.map((value) => {
+
+                return `
+
+                        <td>
+
+                            ${createValue(
+                    value,
+                    feature.bonus
+                )}
+
+                        </td>
+
+                    `;
+
+            }).join("")}
+
+            </tr>
+
+        `;
 
         }).join("");
 
