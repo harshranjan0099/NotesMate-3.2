@@ -688,66 +688,47 @@ function makeNavButton(id, title, iconName) {
 }
 
 
+/* ==========================================
+   NOTESMATE 3.4
+   NEW STUDENT SIDEBAR
+========================================== */
+
 function buildNavigation() {
 
     E.navigation.replaceChildren();
 
     E.navigation.setAttribute(
-
         "role",
-
         "navigation"
-
     );
 
     E.navigation.setAttribute(
-
         "aria-label",
-
         "Student workspace navigation"
-
     );
+
+    /* HOME */
 
     E.navigation.append(
 
         makeNavButton(
 
             "all",
-
-            "NotesMate AI",
-
+            "Home",
             "overview"
 
         )
 
     );
 
-    for (const section of SECTIONS) {
-
-        E.navigation.append(
-
-            makeNavButton(
-
-                section.id,
-
-                section.sidebarTitle || section.title,
-
-                section.icon
-
-            )
-
-        );
-
-    }
+    /* SERVICE ORDERS */
 
     E.navigation.append(
 
         makeNavButton(
 
             "services",
-
             "Service Orders",
-
             "services"
 
         )
@@ -4144,12 +4125,11 @@ function nmRenderBadge(plan) {
 
     label.textContent = {
 
-        basic: "Basic User",
-        premium: "Premium Member",
-        ultra: "Ultra Member"
+        basic: "Basic",
+        premium: "Premium",
+        ultra: "Ultra"
 
     }[tier];
-
     badge.replaceChildren(icon, label);
 
     bell.after(badge);

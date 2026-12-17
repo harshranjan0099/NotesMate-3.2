@@ -94,24 +94,547 @@ function uuid() {
 
 
 // =====================================================
-// 04. BOOKMARK SIDEBAR BUTTON
-// =====================================================
+/* ==========================================
+   NOTESMATE 3.4
+   SMART NAVIGATION SYSTEM
+========================================== */
+
+const nmNavigationItems = [
+
+  {
+
+    id: "all",
+
+    title: "Home",
+
+    short: "Home",
+
+    icon: `
+
+            <path d="M3 10.5 12 3l9 7.5"/>
+
+            <path d="M5 9.5V20h5v-6h4v6h5V9.5"/>
+
+        `
+
+  },
+
+  {
+
+    id: "ai-predictor",
+
+    title: "AI Question Predictor",
+
+    short: "Predictor",
+
+    icon: `
+
+            <path d="
+                M10 3
+                L12.5 9.5
+                L19 12
+                L12.5 14.5
+                L10 21
+                L7.5 14.5
+                L1 12
+                L7.5 9.5
+                Z
+            "/>
+
+            <path d="M19 2v6M16 5h6"/>
+
+            <path d="M20 17v4M18 19h4"/>
+
+        `
+
+  },
+
+  {
+
+    id: "ai-mcq",
+
+    title: "AI MCQ Practice",
+
+    short: "MCQs",
+
+    icon: `
+
+            <rect
+                x="4"
+                y="3"
+                width="16"
+                height="18"
+                rx="4"
+            />
+
+            <path d="m7 9 1.5 1.5L11 8"/>
+
+            <path d="M14 9h3"/>
+
+            <path d="m7 15 1.5 1.5L11 14"/>
+
+            <path d="M14 15h3"/>
+
+        `
+
+  },
+
+  {
+
+    id: "ai-flashcards",
+
+    title: "AI Flashcards",
+
+    short: "Flashcards",
+
+    icon: `
+
+            <rect
+                x="3"
+                y="7"
+                width="16"
+                height="14"
+                rx="3"
+            />
+
+            <path d="
+                M7 4h11
+                a3 3 0 0 1 3 3
+                v9
+            "/>
+
+            <path d="M7 12h8M7 16h5"/>
+
+        `
+
+  },
+
+  {
+
+    id: "bookmarks",
+
+    title: "Revision",
+
+    short: "Revision",
+
+    icon: `
+
+            <path d="
+                M6 3h12
+                a2 2 0 0 1 2 2
+                v16
+                l-8-5
+                -8 5
+                V5
+                a2 2 0 0 1 2-2
+                Z
+            "/>
+
+            <path d="m9 10 2 2 4-4"/>
+
+        `
+
+  }
+
+];
+
+
+/* ==========================================
+   CREATE CUSTOM SVG
+========================================== */
+
+function nmGetNavigationIcon(item) {
+
+  return `
+
+        <svg
+
+            viewBox="0 0 24 24"
+
+            fill="none"
+
+            stroke="currentColor"
+
+            stroke-width="1.8"
+
+            stroke-linecap="round"
+
+            stroke-linejoin="round"
+
+            aria-hidden="true"
+
+        >
+
+            ${item.icon}
+
+        </svg>
+
+    `;
+
+}
+
+
+/* ==========================================
+   SIDEBAR BUTTONS
+========================================== */
 
 function installBookmarks() {
 
   if (!navigation) return;
 
-  const first = navigation.querySelector(
+  const home = navigation.querySelector(
 
     '[data-section="all"]'
 
   );
 
+  const services = navigation.querySelector(
+
+    '[data-section="services"]'
+
+  );
+
+  if (!home || !services) return;
+
+  if (navigation.querySelector("#npLibrary")) {
+
+    return;
+
+  }
+
+  /* HOME ICON */
+
+  const homeData = nmNavigationItems[0];
+
+  home.dataset.nmRoute = "all";
+
+  home.innerHTML = `
+
+        <span class="sp-nav-icon nm34Icon">
+
+            ${nmGetNavigationIcon(homeData)}
+
+        </span>
+
+        <span>Home</span>
+
+    `;
+
+  home.setAttribute("aria-label", "Home");
+
+
+  /* AI AND REVISION BUTTONS */
+
+  nmNavigationItems.slice(1).forEach(item => {
+
+    const button = document.createElement(
+      "button"
+    );
+
+    button.type = "button";
+
+    button.className = "sp-nav-button nm34SideButton";
+
+    button.dataset.nmRoute = item.id;
+
+    button.setAttribute(
+      "aria-label",
+      item.title
+    );
+
+    if (item.id === "bookmarks") {
+
+      button.id = "npLibrary";
+
+    }
+
+    button.innerHTML = `
+
+            <span class="sp-nav-icon nm34Icon">
+
+                ${nmGetNavigationIcon(item)}
+
+            </span>
+
+            <span>${item.title}</span>
+
+        `;
+
+    button.addEventListener("click", () => {
+
+      visit(item.id);
+
+    });
+
+    services.before(button);
+
+  });
+
+  nm34UpdateNavigation(currentRoute());
+
+}
+
+
+/* ==========================================
+   BOTTOM NAVIGATION
+========================================== */
+
+function nm34InstallBottomBar() {
+
+  if (!workspace) return;
+
+  if (document.getElementById("nm34BottomBar")) {
+
+    return;
+
+  }
+
+  const bar = document.createElement("nav");
+
+  bar.id = "nm34BottomBar";
+
+  bar.setAttribute(
+
+    "aria-label",
+
+    "Quick study navigation"
+
+  );
+
+  /* FIRST FOUR ITEMS ONLY */
+
+  nmNavigationItems.slice(0, 4).forEach(item => {
+
+    const button = document.createElement(
+      "button"
+    );
+
+    button.type = "button";
+
+    button.className = "nm34BottomButton";
+
+    button.dataset.nmRoute = item.id;
+
+    button.setAttribute(
+
+      "aria-label",
+
+      item.title
+
+    );
+
+    button.innerHTML = `
+
+            <span class="nm34Icon">
+
+                ${nmGetNavigationIcon(item)}
+
+            </span>
+
+            <span class="nm34Label">
+
+                ${item.short}
+
+            </span>
+
+        `;
+
+    button.addEventListener("click", () => {
+
+      visit(item.id);
+
+    });
+
+    bar.append(button);
+
+  });
+
+  workspace.append(bar);
+
+}
+
+
+/* ==========================================
+   ACTIVE NAVIGATION MANAGEMENT
+========================================== */
+
+function nm34UpdateNavigation(page) {
+
+  let selected = page;
+
   if (
 
-    !first ||
+    page === "predictor" ||
 
-    $("npLibrary")
+    page === "paper"
+
+  ) {
+
+    selected = "ai-predictor";
+
+  }
+
+  document.querySelectorAll(
+
+    "#sideLinks [data-nm-route], " +
+
+    "#nm34BottomBar [data-nm-route]"
+
+  ).forEach(button => {
+
+    const active =
+
+      button.dataset.nmRoute === selected;
+
+    button.classList.toggle(
+
+      "active",
+
+      active
+
+    );
+
+    button.classList.toggle(
+
+      "nm34Active",
+
+      active
+
+    );
+
+    if (active) {
+
+      button.setAttribute(
+
+        "aria-current",
+
+        "page"
+
+      );
+
+    } else {
+
+      button.removeAttribute(
+
+        "aria-current"
+
+      );
+
+    }
+
+  });
+
+}
+
+
+/* ==========================================
+   BLANK AI PAGES
+========================================== */
+
+function nm34RenderBlankPage(page) {
+
+  if (!workspace) return;
+
+  const desk = workspace.querySelector(
+
+    ".sp-desk"
+
+  );
+
+  if (!desk) return;
+
+  document.getElementById(
+
+    "nm34BlankPage"
+
+  )?.remove();
+
+  workspace.classList.remove(
+
+    "nm34BlankMode"
+
+  );
+
+  const blankPages = [
+
+    "ai-predictor",
+
+    "ai-mcq",
+
+    "ai-flashcards"
+
+  ];
+
+  if (!blankPages.includes(page)) return;
+
+  const item = nmNavigationItems.find(
+
+    entry => entry.id === page
+
+  );
+
+  if (!item) return;
+
+  workspace.classList.add(
+
+    "nm34BlankMode"
+
+  );
+
+  const section = document.createElement(
+
+    "section"
+
+  );
+
+  section.id = "nm34BlankPage";
+
+  section.setAttribute(
+
+    "aria-label",
+
+    item.title
+
+  );
+
+  section.innerHTML = `
+
+        <div class="nm34PageHeading">
+
+            <span class="nm34PageIcon">
+
+                ${nmGetNavigationIcon(item)}
+
+            </span>
+
+            <h2>${item.title}</h2>
+
+        </div>
+
+        <div class="nm34FutureContent"></div>
+
+    `;
+
+  desk.append(section);
+
+}
+
+
+/* ==========================================
+   SMOOTH PAGE ANIMATION
+========================================== */
+
+function nm34AnimatePage(page) {
+
+  if (!workspace || workspace.hidden) return;
+
+  if (
+
+    window.matchMedia(
+
+      "(prefers-reduced-motion: reduce)"
+
+    ).matches
 
   ) {
 
@@ -119,58 +642,129 @@ function installBookmarks() {
 
   }
 
-  const button = btn(
+  let elements = [];
 
-    navigation,
+  if (page === "all") {
 
-    "",
+    elements = [
 
-    () => visit("bookmarks"),
+      workspace.querySelector(".desk-top"),
 
-    "sp-nav-button"
+      ...workspace.querySelectorAll(
+
+        "#spOverviewHero > *"
+
+      ),
+
+      workspace.querySelector("#dashContent")
+
+    ];
+
+  } else if (page === "bookmarks") {
+
+    elements = [
+
+      document.getElementById("qbStudent")
+
+    ];
+
+  } else {
+
+    elements = [
+
+      document.getElementById("nm34BlankPage")
+
+    ];
+
+  }
+
+  elements.filter(Boolean).forEach(
+
+    (element, index) => {
+
+      if (!element.animate) return;
+
+      element.nm34Animation?.cancel();
+
+      element.nm34Animation = element.animate(
+
+        [
+
+          {
+
+            opacity: 0,
+
+            transform: "translateY(16px)"
+
+          },
+
+          {
+
+            opacity: 1,
+
+            transform: "translateY(0)"
+
+          }
+
+        ],
+
+        {
+
+          duration: 360,
+
+          delay: Math.min(index * 65, 260),
+
+          easing: "cubic-bezier(.2,.8,.2,1)",
+
+          fill: "backwards"
+
+        }
+
+      );
+
+    }
 
   );
-
-  button.id = "npLibrary";
-
-  button.setAttribute(
-
-    "aria-label",
-
-    "Bookmarks"
-
-  );
-
-  button.innerHTML = `
-
-    <span class="sp-nav-icon">
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-
-        <path
-          d="M6 4h12v17l-6-4-6 4Z"
-        />
-
-      </svg>
-
-    </span>
-
-    <span>Revision</span>
-
-  `;
-
-  first.after(button);
 
 }
 
+
+/* ==========================================
+   HEADER LOGO CLICK TO HOME
+========================================== */
+
+document.addEventListener(
+
+  "click",
+
+  event => {
+
+    const logo = event.target.closest(
+
+      "header.nm-header > a.logo"
+
+    );
+
+    if (!logo) return;
+
+    if (!workspace || workspace.hidden) return;
+
+    event.preventDefault();
+
+    event.stopImmediatePropagation();
+
+    visit("all");
+
+  },
+
+  true
+
+);
+
+
+/* ==========================================
+   INITIALISE NAVIGATION
+========================================== */
 
 if (navigation) {
 
@@ -198,6 +792,9 @@ if (navigation) {
 
 }
 
+nm34InstallBottomBar();
+
+nm34UpdateNavigation(currentRoute());
 
 // =====================================================
 // 05. OPEN QUESTIONS PREDICTOR
@@ -453,22 +1050,39 @@ onAuthStateChanged(
 // 10. ROUTE LISTENER
 // =====================================================
 
+/* ==========================================
+   NOTESMATE 3.4 ROUTE LISTENER
+========================================== */
+
+function nm34HandleRoute(page) {
+
+  render(page);
+
+  nm34RenderBlankPage(page);
+
+  nm34UpdateNavigation(page);
+
+  if (page === "logout") return;
+
+  nm34AnimatePage(page);
+
+}
+
 window.addEventListener(
 
   "nm:route",
 
   event => {
 
-    render(event.detail);
+    nm34HandleRoute(event.detail);
 
   }
 
 );
 
-
 if (workspace && !workspace.hidden) {
 
-  render(currentRoute());
+  nm34HandleRoute(currentRoute());
 
 }
 

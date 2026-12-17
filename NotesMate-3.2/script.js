@@ -1753,7 +1753,13 @@ const NM_BANK_PAGES = [
 
   "paper",
 
-  "bookmarks"
+  "bookmarks",
+
+  "ai-predictor",
+
+  "ai-mcq",
+
+  "ai-flashcards"
 
 ];
 
@@ -1909,7 +1915,13 @@ window.addEventListener(
 
         "paper",
 
-        "bookmarks"
+        "bookmarks",
+
+        "ai-predictor",
+
+        "ai-mcq",
+
+        "ai-flashcards"
 
       ].includes(page)
 

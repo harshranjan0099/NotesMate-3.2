@@ -1295,7 +1295,21 @@ function openEditor(task = null) {
 
     }
 
-    E.title.focus();
+    /* Prevent automatic mobile keyboard */
+
+    const closeButton = E.dialog.querySelector(
+        '[data-sp-close="spTaskDialog"]'
+    );
+
+    if (closeButton) {
+
+        closeButton.focus({
+
+            preventScroll: true
+
+        });
+
+    }
 
 }
 
