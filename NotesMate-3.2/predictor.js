@@ -1971,25 +1971,80 @@ function render(page) {
 
         </div>
 
-        <label class="nm41Count">
+       <!-- NOTESMATE 5.4 PREMIUM QUESTION SELECTION -->
 
-            Number of Questions
+<fieldset class="nm54Count">
 
-            <select name="count">
+    <legend>
+        Number of Questions
+    </legend>
 
-                <option value="1">1 Question</option>
+    <div class="nm54Choices">
 
-                <option value="2">2 Questions</option>
+        <label>
 
-                <option value="3">3 Questions</option>
+            <input
+                type="radio"
+                name="count"
+                value="1"
+                checked
+            >
 
-                <option value="4">4 Questions</option>
-
-                <option value="5">5 Questions</option>
-
-            </select>
+            <span>1</span>
 
         </label>
+
+        <label>
+
+            <input
+                type="radio"
+                name="count"
+                value="2"
+            >
+
+            <span>2</span>
+
+        </label>
+
+        <label>
+
+            <input
+                type="radio"
+                name="count"
+                value="3"
+            >
+
+            <span>3</span>
+
+        </label>
+
+        <label>
+
+            <input
+                type="radio"
+                name="count"
+                value="4"
+            >
+
+            <span>4</span>
+
+        </label>
+
+        <label>
+
+            <input
+                type="radio"
+                name="count"
+                value="5"
+            >
+
+            <span>5</span>
+
+        </label>
+
+    </div>
+
+</fieldset>
 
         <p class="nm41Cost">
 
@@ -2027,7 +2082,7 @@ function render(page) {
 
   const ten = form.querySelector(
 
-    'input[value="10"]'
+    'input[name="marks"][value="10"]'
 
   );
 
@@ -2079,13 +2134,17 @@ function render(page) {
 
   }
 
-  count.addEventListener(
+  /* ==========================================
+     NOTESMATE 5.4
+     PREMIUM QUESTION COUNT HANDLER
+  ========================================== */
 
-    "change",
+  form.querySelector(".nm54Count")
+    .addEventListener("change", () => {
 
-    nm42UpdatePredictButton
+      nm42UpdatePredictButton();
 
-  );
+    });
   const output = el(
 
     root,
@@ -2177,7 +2236,7 @@ function render(page) {
 
       form.querySelector(
 
-        'input[value="2"]'
+        'input[name="marks"][value="2"]'
 
       ).checked = true;
 
@@ -2668,17 +2727,93 @@ function render(page) {
 
       showQuestions(response.items);
 
-      message.textContent =
+      /* ==========================================
+    NOTESMATE 5.3
+    SMART GENERATION RESULT
+ ========================================== */
 
-        "Your questions are ready.";
+      const ready = response.items.length;
+
+      if (ready === fields.count) {
+
+        message.textContent =
+
+          ready === 1
+
+            ? "Your question is ready."
+
+            : "All " + ready +
+            " questions are ready.";
+
+      } else {
+
+        const remaining = fields.count - ready;
+
+        message.textContent =
+
+          ready + " of " +
+
+          fields.count +
+
+          " questions are ready. " +
+
+          "Only " + ready +
+
+          " usage(s) deducted. " +
+
+          "Request " + remaining +
+
+          " more to complete your set.";
+
+      }
 
       nm42PreviousButton();
 
     } catch (error) {
 
+      if (session !== activeSession) {
+
+        return;
+
+      }
+
       if (live()) {
 
         message.textContent = error.message;
+
+      }
+
+      /* REFRESH REAL SERVER USAGE */
+
+      try {
+
+        const result = await session.request(
+
+          "examUsage"
+
+        );
+
+        if (
+
+          session === activeSession &&
+
+          result?.usage
+
+        ) {
+
+          session.nm41Usage = result.usage;
+
+        }
+
+      } catch {
+
+        if (live()) {
+
+          message.textContent +=
+
+            " Usage could not be refreshed.";
+
+        }
 
       }
 
@@ -3792,19 +3927,10 @@ async function library(
 
     /* QUESTION NUMBER */
 
-    el(
-
-      tile,
-
-      "span",
-
-      String(index + 1).padStart(2, "0"),
-
-      "nmIndex"
-
-    );
-
-    /* SUBJECT AND TOPIC */
+    /* ==========================================
+    NOTESMATE 5.4
+    REVISION QUESTION BOXES
+ ========================================== */
 
     const copy = el(
 
@@ -3814,21 +3940,11 @@ async function library(
 
       "",
 
-      "nmCopy"
+      "nmCopy nm54QuestionCopy"
 
     );
 
-    el(
-
-      copy,
-
-      "small",
-
-      model.subject || "Saved Question",
-
-      "nmSubject"
-
-    );
+    /* QUESTION NUMBER */
 
     el(
 
@@ -3836,13 +3952,11 @@ async function library(
 
       "strong",
 
-      model.topic ||
+      "Question " +
 
-      model.question ||
+      String(index + 1).padStart(2, "0"),
 
-      "Review Question",
-
-      "nmTopic"
+      "nmTopic nm54QuestionTitle"
 
     );
 
