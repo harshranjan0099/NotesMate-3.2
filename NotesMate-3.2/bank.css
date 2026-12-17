@@ -2921,3 +2921,563 @@ body:has(dialog.qbPaper[open]) {
 /* =====================================================
    END OF NOTESMATE 3.3 CSS
 ===================================================== */
+/* ==========================================
+   NOTESMATE 4.1
+   AI QUESTION PREDICTOR
+========================================== */
+
+#workspace #qbStudent .nm41Predictor {
+
+    --nm41-bg: #141930;
+
+    --nm41-input: #0d1227;
+
+    --nm41-border: #303958;
+
+    --nm41-text: #f5f6ff;
+
+    --nm41-muted: #aab4d2;
+
+    --nm41-accent: #b6a5ff;
+
+    background:
+
+        radial-gradient(ellipse at 0% 0%,
+
+            #8b5cf617,
+
+            transparent 55%),
+
+        var(--nm41-bg);
+
+    padding: clamp(18px, 4vw, 36px);
+
+    border: 1px solid var(--nm41-border);
+
+    border-radius: 26px;
+
+    margin-top: 20px;
+
+    color: var(--nm41-text);
+
+    box-sizing: border-box;
+
+}
+
+/* LIGHT THEME */
+
+#workspace[data-sp-theme="light"] #qbStudent .nm41Predictor {
+
+    --nm41-bg: #ffffff;
+
+    --nm41-input: #f8f9ff;
+
+    --nm41-border: #dfe3f2;
+
+    --nm41-text: #17213b;
+
+    --nm41-muted: #64748b;
+
+    --nm41-accent: #6d28d9;
+
+}
+
+/* TOP BAR */
+
+.nm41Top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+}
+
+.nm41AI {
+
+    font-size: 12px;
+
+    font-weight: 850;
+
+    letter-spacing: 1.5px;
+
+    color: var(--nm41-accent);
+
+}
+
+.nm41Usage {
+
+    display: inline-flex;
+
+    padding: 8px 13px;
+
+    background: #8b5cf616;
+
+    border: 1px solid #8b5cf635;
+
+    color: var(--nm41-accent);
+
+    border-radius: 50px;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+}
+
+/* HEADING */
+
+#qbStudent .nm41Predictor h2 {
+
+    font-size: clamp(25px, 4vw, 36px);
+
+    line-height: 1.25;
+
+    font-weight: 900;
+
+    letter-spacing: -1px;
+
+    color: var(--nm41-text);
+
+    margin: 22px 0 10px;
+
+}
+
+.nm41Description {
+
+    color: var(--nm41-muted);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+/* FORM */
+
+.nm41Predictor .nm41Form {
+
+    display: grid;
+
+    gap: 24px;
+
+    margin-top: 28px;
+
+}
+
+.nm41Fields {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+}
+
+#qbStudent .nm41Form label,
+
+.nm41Group strong {
+
+    display: block;
+
+    min-width: 0;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: var(--nm41-text);
+
+}
+
+/* INPUTS */
+
+#workspace #qbStudent .nm41Form input[type="text"],
+
+#workspace #qbStudent .nm41Form select {
+
+    display: block;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 54px;
+
+    margin-top: 10px;
+
+    padding: 14px 16px;
+
+    border: 1px solid var(--nm41-border);
+
+    border-radius: 15px;
+
+    background: var(--nm41-input);
+
+    color: var(--nm41-text);
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    box-sizing: border-box;
+
+    transition:
+
+        border-color 0.2s ease,
+
+        box-shadow 0.2s ease;
+
+}
+
+#workspace #qbStudent .nm41Form input[type="text"]:focus,
+
+#workspace #qbStudent .nm41Form select:focus {
+
+    border-color: #8b5cf6;
+
+    outline: none;
+
+    box-shadow: 0 0 0 4px #8b5cf618;
+
+}
+
+/* MARKS */
+
+.nm41Marks {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin-top: 12px;
+
+}
+
+.nm41Marks label {
+
+    position: relative;
+
+    cursor: pointer;
+
+}
+
+.nm41Marks input {
+
+    position: absolute;
+
+    width: 1px !important;
+
+    height: 1px !important;
+
+    opacity: 0;
+
+}
+
+.nm41Marks span {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 50px;
+
+    padding: 8px;
+
+    background: var(--nm41-input);
+
+    color: var(--nm41-text);
+
+    border: 1px solid var(--nm41-border);
+
+    border-radius: 15px;
+
+    font-weight: 750;
+
+    font-size: 14px;
+
+    text-align: center;
+
+    box-sizing: border-box;
+
+    transition:
+
+        transform 0.2s ease,
+
+        background-color 0.2s ease,
+
+        border-color 0.2s ease;
+
+}
+
+.nm41Marks input:checked+span {
+
+    background: #8b5cf622;
+
+    border-color: #8b5cf6;
+
+    color: var(--nm41-accent);
+
+    box-shadow: inset 0 0 0 1px #8b5cf650;
+
+}
+
+.nm41Marks input:focus-visible+span {
+
+    outline: 3px solid #a78bfa;
+
+    outline-offset: 3px;
+
+}
+
+.nm41Marks input:disabled+span {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+/* GENERATE BUTTON */
+
+#workspace #qbStudent .nm41Form .nm41Generate {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-height: 58px;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 17px;
+
+    background: linear-gradient(120deg,
+
+            #7c3aed,
+
+            #6366f1,
+
+            #4f46e5);
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow: 0 6px 20px #6366f130;
+
+    transition:
+
+        transform 0.2s ease,
+
+        box-shadow 0.2s ease;
+
+}
+
+@media (hover: hover) {
+
+    #workspace #qbStudent .nm41Generate:not(:disabled):hover {
+
+        transform: translateY(-3px);
+
+        box-shadow: 0 10px 25px #6366f155;
+
+    }
+
+}
+
+#workspace #qbStudent .nm41Generate:disabled {
+
+    opacity: 0.65;
+
+    cursor: default;
+
+}
+
+/* LOADING ANIMATION */
+
+.nm41Generate.nm41Busy::before {
+
+    content: "";
+
+    width: 18px;
+
+    height: 18px;
+
+    border: 2px solid #ffffff45;
+
+    border-top-color: white;
+
+    border-radius: 50%;
+
+    animation: nm41Spin 0.8s linear infinite;
+
+}
+
+@keyframes nm41Spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+/* MESSAGES */
+
+.nm41Cost,
+
+.nm41Message {
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    margin: 0;
+
+    color: var(--nm41-muted);
+
+}
+
+.nm41Message:empty {
+
+    display: none;
+
+}
+
+/* OUTPUT */
+
+.nm41Output {
+
+    display: grid;
+
+    gap: 18px;
+
+    margin: 24px 0;
+
+    scroll-margin-top: 100px;
+
+    min-width: 0;
+
+}
+
+.nm41Question {
+
+    animation: nm41Entry 0.32s ease var(--nm41-delay, 0ms) backwards;
+
+}
+
+@keyframes nm41Entry {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(14px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .nm41Fields {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+
+    }
+
+    .nm41Marks {
+
+        gap: 8px;
+
+    }
+
+    .nm41Marks span {
+
+        font-size: 12px;
+
+        padding: 8px 4px;
+
+        border-radius: 12px;
+
+    }
+
+    #workspace #qbStudent .nm41Predictor {
+
+        padding: 18px 14px;
+
+        border-radius: 20px;
+
+    }
+
+    .nm41Predictor .nm41Form {
+
+        gap: 20px;
+
+    }
+
+    .nm41AI {
+
+        font-size: 10px;
+
+    }
+
+    .nm41Usage {
+
+        font-size: 11px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nm41Question,
+
+    .nm41Generate.nm41Busy::before {
+
+        animation: none !important;
+
+    }
+
+}

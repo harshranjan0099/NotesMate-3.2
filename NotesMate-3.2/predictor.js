@@ -27,7 +27,7 @@ import {
   question,
   modal
 
-} from "./bank-ui.js?v=6";
+} from "./bank-ui.js?v=41";
 
 
 // =====================================================
@@ -1519,13 +1519,23 @@ onAuthStateChanged(
     if (!session) return;
 
 
-    if (!session.catalog) {
+    /* PRELOAD AI USAGE */
 
-      session.catalog = session
+    if (!session.nm41Usage) {
 
-        .request("catalog")
+      session.request("examUsage")
 
-        .catch(() => null);
+        .then(response => {
+
+          if (session === activeSession) {
+
+            session.nm41Usage = response.usage;
+
+          }
+
+        })
+
+        .catch(() => { });
 
     }
 
@@ -1805,9 +1815,10 @@ function render(page) {
 
   }
 
-  // =====================================================
-  // 13. PREDICTOR HEADER
-  // =====================================================
+  /* ==========================================
+    NOTESMATE 4.1
+    MANUAL AI PREDICTOR
+ ========================================== */
 
   const card = el(
 
@@ -1817,1519 +1828,603 @@ function render(page) {
 
     "",
 
-    "qbCard"
+    "qbCard nm41Predictor"
 
   );
 
+  const draft = session.nm41Draft || {};
 
-  const header = el(
+  card.innerHTML = `
 
-    card,
+    <div class="nm41Top">
 
-    "div",
+        <span class="nm41AI">
 
-    "",
+            ✦ NOTESMATE AI
 
-    "qbRow"
+        </span>
+
+        <span class="nm41Usage">
+
+            Checking usage...
+
+        </span>
+
+    </div>
+
+    <h2>AI Question Predictor</h2>
+
+    <p class="nm41Description">
+
+        Enter a subject and topic to generate
+        exam-oriented questions.
+
+    </p>
+
+    <form class="nm41Form">
+
+        <div class="nm41Fields">
+
+            <label>
+
+                Subject
+
+                <input
+
+                    type="text"
+
+                    name="subject"
+
+                    maxlength="80"
+
+                    placeholder="e.g. Biochemistry"
+
+                    autocomplete="off"
+
+                    required
+
+                >
+
+            </label>
+
+            <label>
+
+                Topic
+
+                <input
+
+                    type="text"
+
+                    name="topic"
+
+                    maxlength="140"
+
+                    placeholder="e.g. Carbohydrates"
+
+                    autocomplete="off"
+
+                    required
+
+                >
+
+            </label>
+
+        </div>
+
+        <div class="nm41Group">
+
+            <strong>Marks per Question</strong>
+
+            <div class="nm41Marks">
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="marks"
+                        value="2"
+                        checked
+                    >
+
+                    <span>2 Marks</span>
+
+                </label>
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="marks"
+                        value="5"
+                    >
+
+                    <span>5 Marks</span>
+
+                </label>
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="marks"
+                        value="10"
+                    >
+
+                    <span class="nm41Ten">
+
+                        10 Marks
+
+                    </span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+        <label class="nm41Count">
+
+            Number of Questions
+
+            <select name="count">
+
+                <option value="1">1 Question</option>
+
+                <option value="2">2 Questions</option>
+
+                <option value="3">3 Questions</option>
+
+                <option value="4">4 Questions</option>
+
+                <option value="5">5 Questions</option>
+
+            </select>
+
+        </label>
+
+        <p class="nm41Cost">
+
+            1 question = 1 usage
+
+        </p>
+
+        <button
+
+            type="submit"
+
+            class="nm41Generate"
+
+            disabled
+
+        >
+
+            ✦ Generate Questions
+
+        </button>
+
+        <p class="nm41Message" role="status"></p>
+
+    </form>
+
+`;
+
+  const form = card.querySelector(".nm41Form");
+
+  const subject = form.elements.namedItem("subject");
+
+  const topic = form.elements.namedItem("topic");
+
+  const count = form.elements.namedItem("count");
+
+  const ten = form.querySelector(
+
+    'input[value="10"]'
 
   );
 
+  const generate = form.querySelector(
 
-  el(
-
-    header,
-
-    "small",
-
-    "✦ NOTESMATE AI / EXAM PREP"
+    ".nm41Generate"
 
   );
 
+  const message = form.querySelector(
 
-  const quota = el(
-
-    header,
-
-    "strong",
-
-    "",
-
-    "qbBadge"
+    ".nm41Message"
 
   );
 
-  quota.hidden = true;
+  const usageBadge = card.querySelector(
 
-
-  el(
-
-    card,
-
-    "h2",
-
-    "AI Questions Predictor"
+    ".nm41Usage"
 
   );
 
-
-  const info = el(
-
-    card,
-
-    "p",
-
-    "",
-
-    "qbHint"
-
-  );
-
-
-  // =====================================================
-  // 14. ACADEMIC SELECTION FORM
-  // =====================================================
-
-  const form = el(
-
-    card,
-
-    "form"
-
-  );
-
-
-  const grid = el(
-
-    form,
-
-    "div",
-
-    "",
-
-    "qbGrid"
-
-  );
-
-
-  const subject = field(
-
-    grid,
-
-    "Subject",
-
-    "select",
-
-    [],
-
-    "Choose subject"
-
-  );
-
-
-  const unit = field(
-
-    grid,
-
-    "Unit",
-
-    "select",
-
-    [],
-
-    "Choose unit"
-
-  );
-
-
-  const topic = field(
-
-    form,
-
-    "Topic",
-
-    "select",
-
-    [],
-
-    "Choose topic"
-
-  );
-
-
-  subject.disabled = true;
-
-  unit.disabled = true;
-
-  topic.disabled = true;
-
-
-  for (const input of [
-
-    subject,
-
-    unit,
-
-    topic
-
-  ]) {
-
-    input.required = true;
-
-  }
-
-
-  // =====================================================
-  // 15. MARKS AND QUESTION COUNT
-  // =====================================================
-
-  const settings = el(
-
-    form,
-
-    "div",
-
-    "",
-
-    "qbGrid"
-
-  );
-
-
-  const marks = field(
-
-    settings,
-
-    "Marks per question",
-
-    "select",
-
-    [
-
-      ["all", "Mixed Marks"],
-
-      ["2", "2 Marks"],
-
-      ["5", "5 Marks"],
-
-      ["10", "10 Marks"]
-
-    ]
-
-  );
-
-
-  const count = field(
-
-    settings,
-
-    "Number of questions",
-
-    "select",
-
-    [
-
-      ["1", "1 Question"],
-
-      ["2", "2 Questions"],
-
-      ["5", "5 Questions"],
-
-      ["10", "10 Questions"]
-
-    ]
-
-  );
-
-
-  // =====================================================
-  // 16. ANSWER MODE
-  // =====================================================
-
-  const mode = field(
-
-    form,
-
-    "Choose question format",
-
-    "select",
-
-    [
-
-      [
-
-        "answer",
-
-        "Question with Answer"
-
-      ],
-
-      [
-
-        "question",
-
-        "Question Only"
-
-      ]
-
-    ]
-
-  );
-
-
-  const generate = el(
-
-    form,
-
-    "button",
-
-    "✦ Predict Questions",
-
-    "primary"
-
-  );
-
-  generate.type = "submit";
-
-  generate.disabled = true;
-
-
-  const notice = el(
-
-    card,
-
-    "p",
-
-    "",
-
-    "qbHint"
-
-  );
-
-  notice.setAttribute(
-
-    "role",
-
-    "status"
-
-  );
-
-
-  const refresh = btn(
-
-    card,
-
-    "Refresh topics & limits",
-
-    () => {
-
-      if (session.busy) return;
-
-      session.catalog = null;
-
-      session.last = null;
-
-      render("predictor");
-
-    }
-
-  );
-
-
-  // =====================================================
-  // 17. TOPIC MASTERED SECTION
-  // =====================================================
-
-  const finished = el(
+  const output = el(
 
     root,
 
-    "section",
+    "div",
 
     "",
 
-    "qbCard mastered"
+    "nm41Output"
 
   );
 
-  finished.hidden = true;
+  /* RESTORE PREVIOUS INPUT */
 
+  subject.value = draft.subject || "";
 
-  // =====================================================
-  // 18. STUDENT CONTENT REQUEST FORM
-  // =====================================================
+  topic.value = draft.topic || "";
 
-  const box = el(
+  count.value = String(draft.count || 1);
 
-    root,
+  if ([2, 5, 10].includes(draft.marks)) {
 
-    "section",
+    form.elements.namedItem("marks").value =
 
-    "",
-
-    "qbCard"
-
-  );
-
-  box.id = "qbRequest";
-
-
-  el(
-
-    box,
-
-    "small",
-
-    "CONTENT REQUEST"
-
-  );
-
-
-  el(
-
-    box,
-
-    "h3",
-
-    "Need more questions?"
-
-  );
-
-
-  el(
-
-    box,
-
-    "p",
-
-    "Request a missing topic or ask for additional exam practice questions.",
-
-    "qbHint"
-
-  );
-
-
-  const requestForm = el(
-
-    box,
-
-    "form"
-
-  );
-
-
-  const topicName = field(
-
-    requestForm,
-
-    "Topic name",
-
-    "input",
-
-    null,
-
-    "Enter the topic you need"
-
-  );
-
-  topicName.required = true;
-
-  topicName.maxLength = 150;
-
-
-  const message = field(
-
-    requestForm,
-
-    "Message",
-
-    "textarea",
-
-    null,
-
-    "Mention your subject, unit and the questions you need."
-
-  );
-
-  message.required = true;
-
-  message.maxLength = 800;
-
-
-  const sendButton = el(
-
-    requestForm,
-
-    "button",
-
-    "Send Request",
-
-    "primary"
-
-  );
-
-  sendButton.type = "submit";
-
-
-  const requestStatus = el(
-
-    requestForm,
-
-    "p",
-
-    "",
-
-    "qbHint"
-
-  );
-
-  requestStatus.setAttribute(
-
-    "role",
-
-    "status"
-
-  );
-
-
-  // =====================================================
-  // 19. SEND REQUEST TO ADMIN
-  // =====================================================
-
-  requestForm.onsubmit = async event => {
-
-    event.preventDefault();
-
-    if (sendButton.disabled) return;
-
-
-    if (
-
-      !topicName.value.trim() ||
-
-      !message.value.trim()
-
-    ) {
-
-      requestStatus.textContent =
-
-        "Enter the topic and your message.";
-
-      return;
-
-    }
-
-
-    sendButton.disabled = true;
-
-    sendButton.textContent = "Sending…";
-
-    requestStatus.textContent = "";
-
-
-    try {
-
-      await session.request(
-
-        "request",
-
-        {
-
-          topic: topicName.value.trim(),
-
-          subject: subject.value,
-
-          unit: unit.value,
-
-          message: message.value.trim()
-
-        }
-
-      );
-
-
-      if (!live()) return;
-
-
-      requestStatus.textContent =
-
-        "✓ Your request has been sent to NotesMate.";
-
-      message.value = "";
-
-    } catch (error) {
-
-      if (live()) {
-
-        requestStatus.textContent = error.message;
-
-      }
-
-    } finally {
-
-      sendButton.disabled = false;
-
-      sendButton.textContent = "Send Request";
-
-    }
-
-  };
-
-
-  // =====================================================
-  // 20. CURRENT TOPIC AND CATALOG
-  // =====================================================
-
-  let catalog = null;
-
-  let version = 0;
-
-  let mastered = false;
-
-
-  function selectedTopic() {
-
-    return catalog?.topics.find(
-
-      item => item.tid === topic.value
-
-    );
+      String(draft.marks);
 
   }
 
+  /* ==========================================
+     UPDATE USAGE DISPLAY
+  ========================================== */
 
-  function updateButton() {
+  function updateUsage(usage) {
 
-    generate.disabled =
+    if (!usage || !live()) return;
 
-      !selectedTopic() ||
+    session.nm41Usage = usage;
 
-      !catalog?.usage.remaining ||
-
-      session.busy ||
-
-      mastered;
-
-
-    refresh.disabled = session.busy;
-
-
-    if (session.busy) {
-
-      generate.textContent =
-
-        "Preparing questions…";
-
-    } else if (mastered) {
-
-      generate.textContent =
-
-        "✓ Topic Mastered";
-
-    } else if (
-
-      catalog &&
-
-      !catalog.usage.remaining
-
-    ) {
-
-      generate.textContent =
-
-        "Daily Limit Reached";
-
-    } else {
-
-      generate.textContent =
-
-        "✦ Predict Questions";
-
-    }
-
-  }
-
-
-  // =====================================================
-  // 21. TOPIC PROGRESS CHECK
-  // =====================================================
-
-  function change() {
-
-    const current = ++version;
-
-    mastered = false;
-
-    finished.hidden = true;
-
-    notice.textContent = "";
-
-    const meta = selectedTopic();
-
-
-    if (meta) {
-
-      topicName.value = meta.topic;
-
-    }
-
-
-    updateButton();
-
-
-    if (
-
-      meta &&
-
-      page !== "paper" &&
-
-      !session.busy
-
-    ) {
-
-      session.request(
-
-        "progress",
-
-        {
-
-          tid: meta.tid,
-
-          count: 1,
-
-          mode: "question",
-
-          marks: marks.value,
-
-          rid: uuid()
-
-        }
-
-      )
-
-        .then(response => {
-
-          if (
-
-            live() &&
-
-            version === current &&
-
-            !session.busy &&
-
-            response.progress
-
-          ) {
-
-            result(
-
-              response,
-
-              meta
-
-            );
-
-          }
-
-        })
-
-        .catch(() => {
-
-          // Student can still submit a request
-
-        });
-
-    }
-
-  }
-
-
-  // =====================================================
-  // 22. SUBJECT WISE UNIT FILTER
-  // =====================================================
-
-  function loadUnits() {
-
-    if (!catalog) return;
-
-
-    const available = catalog.topics
-
-      .filter(
-
-        item =>
-
-          item.subject === subject.value
-
-      )
-
-      .map(
-
-        item => item.unit
-
-      );
-
-
-    options(
-
-      unit,
-
-      unique(available),
-
-      "Choose unit"
-
-    );
-
-
-    unit.disabled =
-
-      !subject.value ||
-
-      session.busy;
-
-
-    loadTopics();
-
-  }
-
-
-  // =====================================================
-  // 23. UNIT WISE TOPIC FILTER
-  // =====================================================
-
-  function loadTopics() {
-
-    if (!catalog) return;
-
-
-    const available = catalog.topics
-
-      .filter(
-
-        item =>
-
-          item.subject === subject.value &&
-
-          item.unit === unit.value
-
-      )
-
-      .sort(
-
-        (a, b) =>
-
-          a.topic.localeCompare(b.topic)
-
-      )
-
-      .map(
-
-        item => [
-
-          item.tid,
-
-          item.topic
-
-        ]
-
-      );
-
-
-    options(
-
-      topic,
-
-      available,
-
-      "Choose topic"
-
-    );
-
-
-    topic.disabled =
-
-      !unit.value ||
-
-      session.busy;
-
-
-    change();
-
-  }
-
-
-  // =====================================================
-  // 24. SELECTION EVENTS
-  // =====================================================
-
-  subject.onchange = () => {
-
-    unit.value = "";
-
-    topic.value = "";
-
-    loadUnits();
-
-  };
-
-
-  unit.onchange = () => {
-
-    topic.value = "";
-
-    loadTopics();
-
-  };
-
-
-  topic.onchange = change;
-
-  marks.onchange = change;
-
-
-  // =====================================================
-  // 25. MEMBERSHIP USAGE DISPLAY
-  // =====================================================
-
-  function display(usage) {
-
-    if (!catalog || !usage) return;
-
-
-    catalog.usage = usage;
-
-    quota.hidden = false;
-
-
-    quota.textContent =
-
-      usage.plan.toUpperCase() +
-
-      " · " +
+    usageBadge.textContent =
 
       usage.remaining +
 
-      "/" +
+      " / " +
 
       usage.limit +
 
-      " left";
+      " left today";
 
+    ten.disabled = usage.plan === "free";
 
-    // Premium answer restriction
+    form.querySelector(".nm41Ten").textContent =
 
-    mode.options[0].disabled =
+      ten.disabled
 
-      !usage.answers;
+        ? "🔒 10 Marks"
 
+        : "10 Marks";
 
-    if (!usage.answers) {
+    if (ten.disabled && ten.checked) {
 
-      mode.value = "question";
+      form.querySelector(
 
-      mode.options[0].text =
+        'input[value="2"]'
 
-        "🔒 Question with Answer · Premium";
-
-    } else {
-
-      mode.options[0].text =
-
-        "Question with Answer";
+      ).checked = true;
 
     }
 
+    generate.disabled =
 
-    info.textContent =
+      session.busy ||
 
-      catalog.course +
+      usage.remaining <= 0;
 
-      " · Semester " +
+    if (usage.remaining <= 0) {
 
-      catalog.sem +
+      message.textContent =
 
-      " · Resets at 5:30 AM IST";
+        "Daily usage limit reached.";
 
-
-    updateButton();
+    }
 
   }
 
+  /* ==========================================
+     DISPLAY GENERATED QUESTIONS
+  ========================================== */
 
-  // =====================================================
-  // 26. TOPIC MASTERED ACTIONS
-  // =====================================================
+  function showQuestions(items) {
 
-  function masteryActions(
+    output.replaceChildren();
 
-    parent,
+    items.forEach((item, index) => {
 
-    meta,
+      const {
 
-    popup = null
+        actions,
 
-  ) {
+        msg,
 
-    const row = el(
+        page
 
-      parent,
+      } = question(
 
-      "div",
+        output,
 
-      "",
+        item,
 
-      "qbActions"
+        index,
 
-    );
+        async () => null,
 
-
-    btn(
-
-      row,
-
-      "Revise Saved Questions",
-
-      () => {
-
-        session.filter = meta;
-
-        visit("bookmarks");
-
-      }
-
-    );
-
-
-    btn(
-
-      row,
-
-      "Request More Questions From This Topic",
-
-      () => {
-
-        if (popup) {
-
-          session.focusRequest = true;
-
-          popup.close();
-
-          return;
-
-        }
-
-
-        topicName.value = meta.topic;
-
-
-        box.scrollIntoView({
-
-          block: "center"
-
-        });
-
-
-        message.focus({
-
-          preventScroll: true
-
-        });
-
-      },
-
-      "primary"
-
-    );
-
-  }
-
-
-  // =====================================================
-  // 27. QUESTION PAPER RESULT
-  // =====================================================
-
-  function result(response, meta) {
-
-    mastered = response.mastered === true;
-
-    display(response.usage);
-
-
-    // =====================================================
-    // CLEAN QUESTION GENERATION INTERFACE
-    // =====================================================
-
-    if (
-
-      response.progress ||
-
-      response.items.length ||
-
-      mastered
-
-    ) {
-
-      notice.textContent = "";
-
-    } else if (!response.usage.remaining) {
-
-      notice.textContent =
-
-        "Daily limit reached. Resets at 5:30 AM IST.";
-
-    } else {
-
-      notice.textContent =
-
-        "Try Mixed Marks.";
-
-    }
-
-
-    // =====================================================
-    // 28. SHOW TOPIC MASTERED CARD
-    // =====================================================
-
-    finished.replaceChildren();
-
-    finished.hidden = !mastered;
-
-
-    if (mastered) {
-
-      el(
-
-        finished,
-
-        "small",
-
-        "ALL AVAILABLE QUESTIONS COMPLETED"
+        true
 
       );
 
+      page.classList.add("nm41Question");
 
-      el(
+      page.style.setProperty(
 
-        finished,
+        "--nm41-delay",
 
-        "h3",
-
-        "Topic Mastered"
-
-      );
-
-
-      el(
-
-        finished,
-
-        "p",
-
-        meta.topic
+        index * 70 + "ms"
 
       );
 
+      /* SAVE TO REVISION */
 
-      el(
+      const save = btn(
 
-        finished,
+        actions,
 
-        "p",
+        "♡ Save to Revision",
 
-        "You have completed all currently available questions from this topic.",
+        async () => {
 
-        "qbHint"
+          save.disabled = true;
 
-      );
+          save.textContent = "Saving...";
 
+          try {
 
-      masteryActions(
+            await session.request(
 
-        finished,
-
-        meta
-
-      );
-
-    }
-
-
-    // =====================================================
-    // 29. PDF STYLE POPUP READER
-    // =====================================================
-
-    if (
-
-      response.items.length &&
-
-      currentRoute() === "paper"
-
-    ) {
-
-      const dialog = modal(
-
-        meta.topic +
-
-        " · " +
-
-        response.items.length +
-
-        " Questions",
-
-        () => {
-
-          if (!live()) return;
-
-
-          activeDialog = null;
-
-
-          if (
-
-            history.state?.nmFrom ===
-
-            "#dashboard/predictor"
-
-          ) {
-
-            history.back();
-
-          } else {
-
-            history.replaceState(
-
-              {},
-
-              "",
-
-              "#dashboard/predictor"
-
-            );
-
-            render("predictor");
-
-          }
-
-        }
-
-      );
-
-
-      activeDialog = dialog;
-
-
-      el(
-
-        dialog,
-
-        "p",
-
-        session.draft?.mode === "answer"
-
-          ? "Tap a question to reveal its answer."
-
-          : "Save questions for future revision.",
-
-        "qbHint"
-
-      );
-
-
-      response.items.forEach(
-
-        (item, index) => {
-
-          const {
-
-            actions,
-
-            msg
-
-          } = question(
-
-            dialog,
-
-            {
-
-              ...item,
-
-              subject: meta.subject,
-
-              unit: meta.unit,
-
-              topic: meta.topic
-
-            },
-
-            index,
-
-            figure => session.request(
-
-              "picture",
+              "examSave",
 
               {
 
-                id: item.id,
-
-                figure
+                id: item.id
 
               }
 
-            )
+            );
 
-          );
+            if (session !== activeSession) {
 
-
-          // =====================================================
-          // 30. SAVE INDIVIDUAL QUESTION
-          // =====================================================
-
-          const saveButton = btn(
-
-            actions,
-
-            "	♡ Save to Revision",
-
-            async () => {
-
-              saveButton.disabled = true;
-
-              saveButton.textContent =
-
-                "Saving…";
-
-
-              try {
-
-                await session.request(
-
-                  "bookmark",
-
-                  {
-
-                    id: item.id
-
-                  }
-
-                );
-
-
-                saveButton.textContent =
-
-                  "✓ Saved";
-                /* Refresh Revision after successful save */
-
-                nm35RefreshRevision(session);
-
-
-                msg.textContent =
-
-                  "Saved to Revision.";
-
-              } catch (error) {
-
-                msg.textContent = error.message;
-
-                saveButton.textContent =
-
-                  "♡ Bookmark";
-
-                saveButton.disabled = false;
-
-              }
+              return;
 
             }
 
-          );
+            nm35RefreshRevision(session);
 
-        }
+            save.textContent = "✓ Saved";
+
+            msg.textContent =
+
+              "Saved to Revision.";
+
+          } catch (error) {
+
+            save.disabled = false;
+
+            save.textContent =
+
+              "♡ Save to Revision";
+
+            msg.textContent = error.message;
+
+          }
+
+        },
+
+        "nm41Save"
 
       );
 
+    });
 
-      // =====================================================
-      // 31. POPUP TOPIC MASTERED MESSAGE
-      // =====================================================
+  }
 
-      if (mastered) {
+  /* ==========================================
+     LOAD MEMBERSHIP AND USAGE
+  ========================================== */
 
-        const complete = el(
+  async function refreshUsage() {
 
-          dialog,
+    try {
 
-          "section",
+      if (session.nm41Usage) {
 
-          "",
-
-          "qbCard mastered"
-
-        );
-
-
-        el(
-
-          complete,
-
-          "h3",
-
-          "Topic Mastered"
-
-        );
-
-
-        el(
-
-          complete,
-
-          "p",
-
-          "You have viewed all available questions from this topic."
-
-        );
-
-
-        masteryActions(
-
-          complete,
-
-          meta,
-
-          dialog
-
-        );
+        updateUsage(session.nm41Usage);
 
       }
+
+      const response = await session.request(
+
+        "examUsage"
+
+      );
+
+      if (!live()) return;
+
+      updateUsage(response.usage);
+
+    } catch (error) {
+
+      if (!live()) return;
+
+      message.textContent = error.message;
+
+      usageBadge.textContent = "Usage unavailable";
+
+      btn(
+
+        card,
+
+        "Retry",
+
+        () => render("predictor")
+
+      );
 
     }
 
   }
 
+  refreshUsage();
 
-  // =====================================================
-  // 32. REQUEST QUESTIONS FROM BACKEND
-  // =====================================================
+  /* RESTORE PREVIOUS RESULTS */
 
-  async function issue(
+  if (session.nm41Results) {
 
-    body,
+    showQuestions(session.nm41Results);
 
-    restore = false
+  }
 
-  ) {
+  /* ==========================================
+     GENERATE QUESTIONS
+  ========================================== */
 
-    const meta = selectedTopic();
+  form.onsubmit = async event => {
 
+    event.preventDefault();
 
-    if (
-
-      !meta ||
-
-      session.busy
-
-    ) {
+    if (session.busy || generate.disabled) {
 
       return;
 
     }
 
+    const fields = {
 
-    version++;
+      subject: subject.value.trim(),
 
-    session.busy = true;
+      topic: topic.value.trim(),
 
-    notice.textContent = "";
+      marks: Number(
 
-    updateButton();
+        form.elements.namedItem("marks").value
 
+      ),
 
-    for (const input of form.querySelectorAll(
+      count: Number(count.value)
 
-      "select"
+    };
 
-    )) {
+    if (!fields.subject || !fields.topic) {
 
-      input.disabled = true;
+      message.textContent =
+
+        "Please enter subject and topic.";
+
+      return;
 
     }
 
+    if (
+
+      fields.count >
+
+      session.nm41Usage.remaining
+
+    ) {
+
+      message.textContent =
+
+        "You don't have enough usages remaining.";
+
+      return;
+
+    }
+
+    session.nm41Draft = fields;
+
+    const signature = JSON.stringify(fields);
+
+    if (
+
+      !session.nm41Pending ||
+
+      session.nm41Pending.signature !== signature
+
+    ) {
+
+      session.nm41Pending = {
+
+        signature,
+
+        rid: uuid()
+
+      };
+
+    }
+
+    session.busy = true;
+
+    generate.disabled = true;
+
+    generate.classList.add("nm41Busy");
+
+    generate.textContent = "Generating...";
+
+    message.textContent =
+
+      "Preparing your exam questions...";
 
     try {
 
       const response = await session.request(
 
-        "draw",
+        "examGenerate",
 
         {
 
-          ...body,
+          ...fields,
 
-          restore
+          rid: session.nm41Pending.rid
 
         }
 
       );
 
-
       if (session !== activeSession) return;
 
+      session.nm41Pending = null;
 
-      session.last = {
+      session.nm41Results = response.items;
 
-        body,
-
-        res: response
-
-      };
-
-
-      catalog.usage = response.usage;
-
+      session.nm41Usage = response.usage;
 
       if (!live()) return;
 
+      showQuestions(response.items);
 
-      session.catalog = Promise.resolve(
+      message.textContent =
 
-        catalog
+        "Your questions are ready.";
 
-      );
+      output.scrollIntoView({
 
+        behavior: window.matchMedia(
 
-      if (
+          "(prefers-reduced-motion: reduce)"
 
-        response.items.length &&
+        ).matches ? "instant" : "smooth",
 
-        !restore
+        block: "start"
 
-      ) {
-
-        visit("paper");
-
-        return;
-
-      }
-
-
-      result(
-
-        response,
-
-        meta
-
-      );
+      });
 
     } catch (error) {
 
       if (live()) {
 
-        notice.textContent = error.message;
-
-
-        // Reuse request ID during retry
-
-        if (!restore) {
-
-          session.pending = body;
-
-        }
+        message.textContent = error.message;
 
       }
 
@@ -3337,29 +2432,19 @@ function render(page) {
 
       session.busy = false;
 
-
       if (live()) {
 
-        subject.disabled = false;
+        generate.classList.remove("nm41Busy");
 
-        unit.disabled = !subject.value;
+        generate.textContent =
 
-        topic.disabled = !unit.value;
+          "✦ Generate Questions";
 
-        count.disabled = false;
-
-        marks.disabled = false;
-
-        mode.disabled = false;
-
-
-        display(catalog.usage);
+        updateUsage(session.nm41Usage);
 
       } else if (
 
-        activeSession === session &&
-
-        root?.isConnected &&
+        session === activeSession &&
 
         currentRoute() === "predictor"
 
@@ -3371,333 +2456,9 @@ function render(page) {
 
     }
 
-  }
-
-
-  // =====================================================
-  // 33. GENERATE BUTTON SUBMISSION
-  // =====================================================
-
-  form.onsubmit = event => {
-
-    event.preventDefault();
-
-
-    if (
-
-      generate.disabled ||
-
-      session.busy
-
-    ) {
-
-      return;
-
-    }
-
-
-    if (
-
-      !subject.value ||
-
-      !unit.value ||
-
-      !topic.value
-
-    ) {
-
-      notice.textContent =
-
-        "Please select subject, unit and topic.";
-
-      return;
-
-    }
-
-
-    const fields = {
-
-      tid: topic.value,
-
-      count: Number(count.value),
-
-      marks: marks.value,
-
-      mode: mode.value
-
-    };
-
-
-    const body = {
-
-      ...fields,
-
-      rid: uuid()
-
-    };
-
-
-    if (
-
-      session.pending &&
-
-      Object.keys(fields).every(
-
-        key =>
-
-          fields[key] === session.pending[key]
-
-      )
-
-    ) {
-
-      body.rid = session.pending.rid;
-
-    }
-
-
-    session.pending = null;
-
-
-    remember(
-
-      session,
-
-      body
-
-    );
-
-
-    issue(body);
-
   };
 
-
-  // =====================================================
-  // 34. LOAD AVAILABLE QUESTION BANK
-  // =====================================================
-
-  (async () => {
-
-    try {
-
-      const preload = session.catalog;
-
-      session.catalog = null;
-
-
-      catalog =
-
-        (preload && await preload) ||
-
-        await session.request("catalog");
-
-
-      if (!live()) return;
-
-
-      if (!catalog.topics.length) {
-
-        notice.textContent =
-
-          "No published questions are available for your course yet. You can request a topic below.";
-
-      }
-
-
-      options(
-
-        subject,
-
-        unique(
-
-          catalog.topics.map(
-
-            item => item.subject
-
-          )
-
-        ),
-
-        "Choose subject"
-
-      );
-
-
-      subject.disabled =
-
-        !catalog.topics.length;
-
-
-      // =====================================================
-      // 35. RESTORE PREVIOUS SELECTION
-      // =====================================================
-
-      const draft = session.draft;
-
-
-      const meta = catalog.topics.find(
-
-        item => item.tid === draft?.tid
-
-      );
-
-
-      if (meta) {
-
-        subject.value = meta.subject;
-
-        loadUnits();
-
-
-        unit.value = meta.unit;
-
-        loadTopics();
-
-
-        topic.value = meta.tid;
-
-        marks.value = draft.marks;
-
-        mode.value = draft.mode;
-
-        count.value = String(draft.count);
-
-
-        change();
-
-      }
-
-
-      display(catalog.usage);
-
-
-      // =====================================================
-      // 36. AUTOMATIC REQUEST BOX SCROLL
-      // =====================================================
-
-      if (
-
-        session.focusRequest &&
-
-        page === "predictor"
-
-      ) {
-
-        session.focusRequest = false;
-
-
-        if (meta) {
-
-          topicName.value = meta.topic;
-
-        }
-
-
-        box.scrollIntoView({
-
-          block: "center"
-
-        });
-
-
-        message.focus({
-
-          preventScroll: true
-
-        });
-
-      }
-
-
-      // =====================================================
-      // 37. RESTORE QUESTION PAPER AFTER REFRESH
-      // =====================================================
-
-      if (
-
-        meta &&
-
-        page === "paper" &&
-
-        session.last?.body.rid === draft.rid &&
-
-        session.last.body.mode === mode.value
-
-      ) {
-
-        result(
-
-          {
-
-            ...session.last.res,
-
-            usage: catalog.usage
-
-          },
-
-          meta
-
-        );
-
-      } else if (
-
-        meta &&
-
-        page === "paper"
-
-      ) {
-
-        await issue(
-
-          draft,
-
-          true
-
-        );
-
-      } else if (
-
-        !meta &&
-
-        page === "paper"
-
-      ) {
-
-        history.replaceState(
-
-          {},
-
-          "",
-
-          "#dashboard/predictor"
-
-        );
-
-        notice.textContent =
-
-          "Select a topic to prepare a question set.";
-
-      }
-
-    } catch (error) {
-
-      if (!live()) return;
-
-
-      notice.textContent =
-
-        error.message ||
-
-        "Unable to load topics. Please refresh.";
-
-    }
-
-  })();
-
 }
-
-
 // =====================================================
 // 38. STUDENT BOOKMARK LIBRARY
 // =====================================================
