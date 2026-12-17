@@ -25,7 +25,7 @@ css.rel = "stylesheet";
 
 css.href = new URL(
 
-    "./bank.css?v=42",
+    "./bank.css?v=43",
 
     import.meta.url
 

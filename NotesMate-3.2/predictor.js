@@ -27,7 +27,7 @@ import {
   question,
   modal
 
-} from "./bank-ui.js?v=42";
+} from "./bank-ui.js?v=43";
 
 
 // =====================================================
@@ -2133,7 +2133,10 @@ function render(page) {
 
       " left today";
 
-    ten.disabled = usage.plan === "free";
+    /* NOTESMATE 4.3
+    SERVER VERIFIED 10 MARK ACCESS */
+
+    ten.disabled = !usage.canTen;
 
     form.querySelector(".nm41Ten").textContent =
 

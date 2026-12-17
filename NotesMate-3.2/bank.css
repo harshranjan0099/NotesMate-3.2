@@ -4250,3 +4250,214 @@ dialog.qb.nm42Paper::backdrop {
     }
 
 }
+
+/* ==========================================
+   NOTESMATE 4.3
+   PROFESSIONAL ACADEMIC TABLES
+========================================== */
+
+.qb .qbPage .nm42TableWrap {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    margin: 22px 0;
+
+    border-radius: 16px;
+
+    border: 1px solid #dce3f2;
+
+    background: #ffffff;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #a78bfa #f1f5f9;
+
+    -webkit-overflow-scrolling: touch;
+
+}
+
+.qb .qbPage .nm42TableWrap table {
+
+    width: 100%;
+
+    min-width: 530px;
+
+    table-layout: auto;
+
+    border-collapse: collapse;
+
+    background: #ffffff;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+}
+
+/* TABLE HEADINGS */
+
+.qb .qbPage .nm42TableWrap th {
+
+    padding: 16px;
+
+    text-align: left;
+
+    font-size: 15px;
+
+    font-weight: 800;
+
+    line-height: 1.5;
+
+    color: #4c1d95;
+
+    background: #ede9fe;
+
+    border-right: 1px solid #ddd6fe;
+
+    word-break: normal !important;
+
+    overflow-wrap: normal !important;
+
+    hyphens: none;
+
+}
+
+/* TABLE CONTENT */
+
+.qb .qbPage .nm42TableWrap td {
+
+    padding: 16px;
+
+    vertical-align: top;
+
+    color: #24324b;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    line-height: 1.7;
+
+    border-top: 1px solid #e2e8f0;
+
+    border-right: 1px solid #e2e8f0;
+
+    word-break: normal !important;
+
+    overflow-wrap: normal !important;
+
+    hyphens: none;
+
+    white-space: normal;
+
+}
+
+/* FIRST COLUMN */
+
+.qb .qbPage .nm42TableWrap th:first-child,
+
+.qb .qbPage .nm42TableWrap td:first-child {
+
+    min-width: 125px;
+
+    width: 24%;
+
+    font-weight: 750;
+
+    color: #312e81;
+
+}
+
+/* OTHER COLUMNS */
+
+.qb .qbPage .nm42TableWrap td:nth-child(2),
+
+.qb .qbPage .nm42TableWrap td:nth-child(3) {
+
+    min-width: 170px;
+
+}
+
+/* ALTERNATING ROWS */
+
+.qb .qbPage .nm42TableWrap tbody tr:nth-child(even) {
+
+    background: #f8f9ff;
+
+}
+
+.qb .qbPage .nm42TableWrap tbody tr:nth-child(odd) {
+
+    background: #ffffff;
+
+}
+
+/* ROW HOVER */
+
+@media (hover: hover) {
+
+    .qb .qbPage .nm42TableWrap tbody tr:hover {
+
+        background: #f0edff;
+
+    }
+
+}
+
+/* REMOVE LAST BORDER */
+
+.qb .qbPage .nm42TableWrap th:last-child,
+
+.qb .qbPage .nm42TableWrap td:last-child {
+
+    border-right: none;
+
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .qb .qbPage .nm42TableWrap table {
+
+        min-width: 480px;
+
+    }
+
+    .qb .qbPage .nm42TableWrap th,
+
+    .qb .qbPage .nm42TableWrap td {
+
+        padding: 12px;
+
+        font-size: 13px;
+
+        line-height: 1.65;
+
+    }
+
+    .qb .qbPage .nm42TableWrap th:first-child,
+
+    .qb .qbPage .nm42TableWrap td:first-child {
+
+        min-width: 110px;
+
+    }
+
+    .qb .qbPage .nm42TableWrap td:nth-child(2),
+
+    .qb .qbPage .nm42TableWrap td:nth-child(3) {
+
+        min-width: 155px;
+
+    }
+
+}
