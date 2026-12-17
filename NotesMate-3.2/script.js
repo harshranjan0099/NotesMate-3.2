@@ -2228,11 +2228,81 @@ function route() {
 
     if (target) {
 
-      target.scrollIntoView({
+      /* NOTESMATE 3.9 FOUNDER CENTER */
 
-        block: "start"
+      if (target.id === "founder") {
 
-      });
+        const founderCard = target.querySelector(
+
+          ".lp47-profile-card"
+
+        );
+
+        if (founderCard) {
+
+          const header = document.querySelector(
+
+            "header.nm-header"
+
+          );
+
+          const headerHeight =
+
+            header?.getBoundingClientRect().height || 0;
+
+          const rect =
+
+            founderCard.getBoundingClientRect();
+
+          const availableHeight =
+
+            window.innerHeight - headerHeight;
+
+          const top =
+
+            rect.top +
+
+            window.scrollY -
+
+            headerHeight -
+
+            Math.max(
+
+              16,
+
+              (availableHeight - rect.height) / 2
+
+            );
+
+          const reduced = window.matchMedia(
+
+            "(prefers-reduced-motion: reduce)"
+
+          ).matches;
+
+          window.scrollTo({
+
+            top: Math.max(0, top),
+
+            behavior: reduced
+
+              ? "instant"
+
+              : "smooth"
+
+          });
+
+        }
+
+      } else {
+
+        target.scrollIntoView({
+
+          block: "start"
+
+        });
+
+      }
 
     }
 

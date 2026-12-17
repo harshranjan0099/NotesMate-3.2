@@ -19984,3 +19984,1123 @@ html.lp411-scrolling #landing .lp4-floating-card {
 
 
 /* END — LP4.1 */
+/* ==========================================
+   NOTESMATE 3.9
+   PREMIUM FOUNDER EXPERIENCE
+========================================== */
+
+/* FOUNDER SECTION */
+
+#landing #founder {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
+    width: 100%;
+
+    padding: 110px 32px 65px !important;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    scroll-margin-top: 0 !important;
+
+}
+
+/* REMOVE EXISTING HEADING AND JOURNEY */
+
+#landing #founder>.lp47-heading,
+
+#landing #founder>.lp47-journey {
+
+    display: none !important;
+
+}
+
+/* SINGLE COLUMN LAYOUT */
+
+#landing #founder .lp47-founder-layout {
+
+    display: grid !important;
+
+    grid-template-columns: minmax(0, 1fr) !important;
+
+    place-items: center !important;
+
+    align-items: center !important;
+
+    width: 100%;
+
+    max-width: 650px !important;
+
+    margin: 0 auto !important;
+
+    padding: 0 !important;
+
+    gap: 0 !important;
+
+}
+
+/* CENTER CARD */
+
+#landing #founder .lp47-profile-stage {
+
+    position: relative;
+
+    display: grid !important;
+
+    place-items: center !important;
+
+    align-self: center !important;
+
+    width: 100%;
+
+    max-width: 530px;
+
+    min-width: 0;
+
+    margin: 0 auto !important;
+
+    padding: 30px !important;
+
+    box-sizing: border-box;
+
+    isolation: isolate;
+
+}
+
+/* WARM AMBIENT GLOW */
+
+#landing #founder .lp47-profile-stage::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 135%;
+
+    height: 135%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(ellipse,
+
+            #ff6a001a 0%,
+
+            #f973160d 42%,
+
+            transparent 72%);
+
+    pointer-events: none;
+
+    z-index: -2;
+
+}
+
+/* MAIN PROFILE CARD */
+
+#landing #founder .lp47-profile-card {
+
+    position: relative;
+
+    width: 100% !important;
+
+    max-width: 450px !important;
+
+    height: auto !important;
+
+    padding: 36px 30px !important;
+
+    border-radius: 32px !important;
+
+    border: 1.5px solid #ff9d42 !important;
+
+    background: linear-gradient(145deg,
+
+            #20213e 0%,
+
+            #15182f 50%,
+
+            #101328 100%) !important;
+
+    box-shadow:
+
+        0 0 5px #ffb347,
+
+        0 0 15px #ff6a0045,
+
+        0 0 35px #ff550025,
+
+        0 25px 70px #00000050,
+
+        inset 0 0 22px #ff8c000b,
+
+        inset 0 1px 1px #ffffff15 !important;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    z-index: 2;
+
+    transition:
+
+        box-shadow 0.4s ease,
+
+        border-color 0.4s ease;
+
+}
+
+/* REMOVE OLD TOP BORDER */
+
+#landing #founder .lp47-profile-card::before {
+
+    display: none !important;
+
+}
+
+/* KEEP FIRE ALIGNED ON HOVER */
+
+#landing #founder .lp47-profile-card:hover {
+
+    transform: none !important;
+
+    border-color: #ffd28c !important;
+
+    box-shadow:
+
+        0 0 8px #ffb347,
+
+        0 0 24px #ff730060,
+
+        0 0 50px #ff550035,
+
+        0 30px 80px #00000050,
+
+        inset 0 0 25px #ff8c0010 !important;
+
+}
+
+/* DECORATIVE ICONS */
+
+#landing #founder .lp47-floating-code,
+
+#landing #founder .lp47-floating-star {
+
+    z-index: 4;
+
+    pointer-events: none;
+
+}
+
+/* DEVELOPER BADGE */
+
+#landing #founder .lp47-developer-badge {
+
+    background: linear-gradient(120deg,
+
+            #ff8c0017,
+
+            #ffb3470d);
+
+    border: 1px solid #ffad5245;
+
+    color: #ffca8a;
+
+    border-radius: 100px;
+
+    font-weight: 750;
+
+    letter-spacing: 1.4px;
+
+}
+
+#landing #founder .lp47-developer-badge span {
+
+    background: #ff9d42;
+
+    box-shadow: 0 0 10px #ff8c00;
+
+}
+
+/* FOUNDER NAME */
+
+#landing #founder .lp47-profile-card>h3 {
+
+    font-size: clamp(29px, 4vw, 38px);
+
+    font-weight: 900;
+
+    line-height: 1.2;
+
+    letter-spacing: -1.2px;
+
+    margin: 24px 0 12px;
+
+    color: #ffffff;
+
+}
+
+/* DESIGNATION */
+
+#landing #founder .lp47-founder-role {
+
+    color: #c4b5fd;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    line-height: 1.6;
+
+    margin-bottom: 14px;
+
+}
+
+/* EDUCATION */
+
+#landing #founder .lp47-profile-card>p {
+
+    color: #b8c1db;
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    margin: 0;
+
+}
+
+/* DIVIDER */
+
+#landing #founder .lp47-profile-divider {
+
+    height: 1px;
+
+    width: 85%;
+
+    margin: 24px auto !important;
+
+    background: linear-gradient(90deg,
+
+            transparent,
+
+            #ff9d4255,
+
+            transparent);
+
+}
+
+/* ==========================================
+   ANIMATED FIRE CANVAS
+========================================== */
+
+#nm39FireCanvas {
+
+    position: absolute;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    max-width: none !important;
+
+    max-height: none !important;
+
+}
+
+/* ==========================================
+   READ ABOUT ME BUTTON
+========================================== */
+
+#landing #founder #nm39ReadAbout {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    width: min(100%, 235px);
+
+    min-height: 53px;
+
+    padding: 14px 24px;
+
+    margin: 0 auto 22px;
+
+    border: 1px solid #ffd59a;
+
+    border-radius: 16px;
+
+    background: linear-gradient(120deg,
+
+            #ff8a25,
+
+            #ffba66,
+
+            #ffdc9c,
+
+            #ff9d42);
+
+    background-size: 200% 100%;
+
+    color: #482000;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 850;
+
+    letter-spacing: 0.1px;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    -webkit-tap-highlight-color: transparent;
+
+    box-shadow:
+
+        0 6px 20px #ff7a002d,
+
+        inset 0 1px 2px #ffffff95;
+
+    transition:
+
+        transform 0.25s ease,
+
+        box-shadow 0.25s ease;
+
+}
+
+/* MOVING SHINE */
+
+#nm39ReadAbout::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -60%;
+
+    left: -55%;
+
+    width: 30%;
+
+    height: 220%;
+
+    pointer-events: none;
+
+    background: linear-gradient(90deg,
+
+            transparent,
+
+            #ffffff90,
+
+            transparent);
+
+    transform: skewX(-22deg);
+
+    animation: nm39ButtonShine 3.6s ease-in-out infinite;
+
+}
+
+@keyframes nm39ButtonShine {
+
+    0%,
+    25% {
+
+        transform: translateX(0) skewX(-22deg);
+
+    }
+
+    70%,
+    100% {
+
+        transform: translateX(620%) skewX(-22deg);
+
+    }
+
+}
+
+/* BUTTON ICON */
+
+#nm39ReadAbout svg {
+
+    width: 20px;
+
+    height: 20px;
+
+    flex-shrink: 0;
+
+    transition: transform 0.3s ease;
+
+}
+
+@media (hover: hover) {
+
+    #landing #founder #nm39ReadAbout:hover {
+
+        transform: translateY(-4px);
+
+        box-shadow:
+
+            0 10px 28px #ff7a0050,
+
+            inset 0 1px 2px #ffffff95;
+
+    }
+
+    #nm39ReadAbout:hover svg {
+
+        transform: translateX(4px);
+
+    }
+
+}
+
+#landing #founder #nm39ReadAbout:active {
+
+    transform: scale(0.95);
+
+}
+
+#nm39ReadAbout:focus-visible {
+
+    outline: 3px solid #ffb347;
+
+    outline-offset: 5px;
+
+}
+
+/* INSTAGRAM */
+
+#landing #founder .lp411-follow {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: 0 auto !important;
+
+    padding: 0 !important;
+
+}
+
+/* ==========================================
+   ABOUT ME POPUP
+========================================== */
+
+#nm39AboutDialog {
+
+    position: fixed;
+
+    inset: 0;
+
+    margin: auto;
+
+    width: min(760px, calc(100vw - 36px));
+
+    max-width: 760px;
+
+    max-height: 88vh;
+
+    max-height: 88dvh;
+
+    padding: 0;
+
+    border-radius: 30px;
+
+    border: 1px solid #ffad5250;
+
+    background: linear-gradient(145deg,
+
+            #191b35,
+
+            #101329 55%,
+
+            #0c1022);
+
+    color: #ffffff;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    box-shadow:
+
+        0 35px 100px #00000085,
+
+        0 0 40px #ff8c0015,
+
+        inset 0 1px 0 #ffffff12;
+
+}
+
+#nm39AboutDialog[open] {
+
+    display: flex;
+
+    flex-direction: column;
+
+    animation: nm39DialogOpen 0.42s cubic-bezier(.2, .8, .2, 1);
+
+}
+
+#nm39AboutDialog::backdrop {
+
+    background: rgba(3, 5, 18, 0.82);
+
+    animation: nm39FadeIn 0.3s ease;
+
+}
+
+/* POPUP HEADER */
+
+.nm39DialogHeader {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: 15px;
+
+    padding: 18px 28px;
+
+    border-bottom: 1px solid #ffffff10;
+
+    background: #ffffff03;
+
+}
+
+.nm39DialogHeader strong {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    color: #ffbd73;
+
+}
+
+.nm39DialogHeader strong::before {
+
+    content: "";
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #ff9d42;
+
+    box-shadow: 0 0 12px #ff8c00;
+
+}
+
+/* CLOSE BUTTON */
+
+#nm39CloseAbout {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 43px;
+
+    height: 43px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    background: #ffffff08;
+
+    color: #dce3fc;
+
+    border: 1px solid #ffffff18;
+
+    border-radius: 13px;
+
+    font-size: 26px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+
+        background-color 0.2s ease,
+
+        transform 0.3s ease;
+
+}
+
+#nm39CloseAbout:hover {
+
+    background: #ef444423;
+
+    color: #fda4af;
+
+    transform: rotate(90deg);
+
+}
+
+/* SCROLL AREA */
+
+#nm39AboutContent {
+
+    position: relative;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    padding: clamp(24px, 5vw, 48px);
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #ff9d4260 transparent;
+
+}
+
+/* ORIGINAL STORY */
+
+#nm39AboutContent .lp47-founder-story {
+
+    display: block !important;
+
+    width: 100% !important;
+
+    max-width: none !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    opacity: 1 !important;
+
+    transform: none !important;
+
+    text-align: left !important;
+
+}
+
+/* STORY LABEL */
+
+#nm39AboutContent .lp47-story-label {
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 2.5px;
+
+    color: #fbbf78;
+
+    margin-bottom: 15px;
+
+}
+
+/* NAME HEADING */
+
+#nm39AboutContent .lp47-founder-story>h3 {
+
+    font-size: clamp(28px, 4vw, 43px);
+
+    font-weight: 900;
+
+    line-height: 1.2;
+
+    color: #ffffff;
+
+    letter-spacing: -1.2px;
+
+    margin: 0 0 28px;
+
+}
+
+#nm39AboutContent .lp47-founder-story>h3 span {
+
+    background: linear-gradient(110deg,
+
+            #c4b5fd,
+
+            #a78bfa,
+
+            #818cf8);
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+/* HANDWRITTEN PARAGRAPHS */
+
+#landing #nm39AboutContent .lp411-founder-letter>p {
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(23px, 3vw, 29px);
+
+    font-weight: 500;
+
+    line-height: 1.55;
+
+    color: #dce1f6;
+
+    margin: 0 0 22px;
+
+}
+
+/* ORIGINAL QUOTE */
+
+#nm39AboutContent .lp411-founder-quote {
+
+    margin: 28px 0;
+
+    padding: 15px 20px;
+
+    background: #a78bfa0b;
+
+    border-left: 3px solid #a78bfa;
+
+    border-radius: 0 15px 15px 0;
+
+    font-family: "Caveat", cursive;
+
+    font-size: clamp(23px, 3vw, 29px);
+
+    line-height: 1.5;
+
+    color: #ede9fe;
+
+}
+
+/* POPUP TEXT ENTRY */
+
+#nm39AboutDialog[open] .lp411-founder-letter>p {
+
+    animation: nm39TextEntry 0.45s ease backwards;
+
+}
+
+#nm39AboutDialog[open] .lp411-founder-letter>p:nth-child(2) {
+
+    animation-delay: 0.08s;
+
+}
+
+#nm39AboutDialog[open] .lp411-founder-letter>p:nth-child(3) {
+
+    animation-delay: 0.16s;
+
+}
+
+#nm39AboutDialog[open] .lp411-founder-letter>p:nth-child(4) {
+
+    animation-delay: 0.24s;
+
+}
+
+/* PREVENT BACKGROUND SCROLL */
+
+html:has(#nm39AboutDialog[open]) {
+
+    overflow: hidden;
+
+}
+
+/* SCROLLBAR */
+
+#nm39AboutContent::-webkit-scrollbar {
+
+    width: 5px;
+
+}
+
+#nm39AboutContent::-webkit-scrollbar-thumb {
+
+    background: #ff9d4260;
+
+    border-radius: 30px;
+
+}
+
+/* ==========================================
+   POPUP ANIMATIONS
+========================================== */
+
+@keyframes nm39DialogOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(35px) scale(0.92);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes nm39FadeIn {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+@keyframes nm39TextEntry {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(16px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+#nm39AboutDialog.nm39Closing {
+
+    animation: nm39DialogClose 0.2s ease forwards;
+
+}
+
+@keyframes nm39DialogClose {
+
+    to {
+
+        opacity: 0;
+
+        transform: translateY(18px) scale(0.95);
+
+    }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    #landing #founder {
+
+        padding: 90px 12px 60px !important;
+
+    }
+
+    #landing #founder .lp47-profile-stage {
+
+        padding: 25px 18px !important;
+
+    }
+
+    #landing #founder .lp47-profile-card {
+
+        padding: 30px 20px !important;
+
+        border-radius: 26px !important;
+
+    }
+
+    #landing #founder .lp47-profile-card>h3 {
+
+        font-size: 29px;
+
+    }
+
+    #landing #founder .lp47-founder-role {
+
+        font-size: 14px;
+
+    }
+
+    #landing #founder .lp47-profile-card>p {
+
+        font-size: 14px;
+
+    }
+
+    #landing #founder .lp47-developer-badge {
+
+        font-size: 10px;
+
+        letter-spacing: 1px;
+
+    }
+
+    #nm39AboutDialog {
+
+        width: calc(100vw - 22px);
+
+        max-height: 90dvh;
+
+        border-radius: 23px;
+
+    }
+
+    .nm39DialogHeader {
+
+        padding: 14px 18px;
+
+    }
+
+    #nm39AboutContent {
+
+        padding: 24px 20px;
+
+    }
+
+    #nm39AboutContent .lp47-founder-story>h3 {
+
+        font-size: 29px;
+
+    }
+
+    #landing #nm39AboutContent .lp411-founder-letter>p {
+
+        font-size: 23px !important;
+
+        line-height: 1.55 !important;
+
+    }
+
+    #landing #founder #nm39ReadAbout {
+
+        font-size: 14px;
+
+        min-height: 49px;
+
+        margin-bottom: 18px;
+
+    }
+
+}
+
+/* VERY SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+    #landing #founder .lp47-profile-card {
+
+        padding: 25px 14px !important;
+
+    }
+
+    #landing #founder .lp47-profile-stage {
+
+        padding: 22px 13px !important;
+
+    }
+
+    #landing #founder .lp47-profile-card>h3 {
+
+        font-size: 26px;
+
+    }
+
+    #landing #founder .lp47-floating-code,
+
+    #landing #founder .lp47-floating-star {
+
+        display: none !important;
+
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #nm39FireCanvas {
+
+        display: none !important;
+
+    }
+
+    #nm39ReadAbout::before,
+
+    #nm39AboutDialog,
+
+    #nm39AboutDialog::backdrop,
+
+    #nm39AboutDialog .lp411-founder-letter>p {
+
+        animation: none !important;
+
+    }
+
+}

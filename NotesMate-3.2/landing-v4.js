@@ -5512,7 +5512,1320 @@
     });
 
 })();
+/* ==========================================
+   NOTESMATE 3.9
+   FOUNDER PREMIUM POPUP
+========================================== */
 
+(function nm39FounderExperience() {
+
+    function initialise() {
+
+        const founder = document.getElementById(
+
+            "founder"
+
+        );
+
+        if (!founder) return;
+
+        const card = founder.querySelector(
+
+            ".lp47-profile-card"
+
+        );
+
+        const story = founder.querySelector(
+
+            ".lp47-founder-story"
+
+        );
+
+        const instagram = founder.querySelector(
+
+            ".lp411-follow"
+
+        );
+
+        if (!card || !story || !instagram) return;
+
+        if (document.getElementById("nm39ReadAbout")) {
+
+            return;
+
+        }
+
+        /* CREATE BUTTON */
+
+        const button = document.createElement(
+
+            "button"
+
+        );
+
+        button.id = "nm39ReadAbout";
+
+        button.type = "button";
+
+        button.setAttribute(
+
+            "aria-haspopup",
+
+            "dialog"
+
+        );
+
+        button.setAttribute(
+
+            "aria-controls",
+
+            "nm39AboutDialog"
+
+        );
+
+        button.innerHTML = `
+
+            <span>Read About Me</span>
+
+            <svg
+
+                viewBox="0 0 24 24"
+
+                fill="none"
+
+                stroke="currentColor"
+
+                stroke-width="2"
+
+                stroke-linecap="round"
+
+                stroke-linejoin="round"
+
+                aria-hidden="true"
+
+            >
+
+                <path d="M5 12h14"/>
+
+                <path d="m12 5 7 7-7 7"/>
+
+            </svg>
+
+        `;
+
+        /* BUTTON ABOVE INSTAGRAM */
+
+        instagram.before(button);
+
+        /* CREATE POPUP */
+
+        const dialog = document.createElement(
+
+            "dialog"
+
+        );
+
+        dialog.id = "nm39AboutDialog";
+
+        dialog.setAttribute(
+
+            "aria-labelledby",
+
+            "nm39DialogTitle"
+
+        );
+
+        dialog.innerHTML = `
+
+            <div class="nm39DialogHeader">
+
+                <strong id="nm39DialogTitle">
+
+                    About Me
+
+                </strong>
+
+                <button
+
+                    type="button"
+
+                    id="nm39CloseAbout"
+
+                    aria-label="Close About Me"
+
+                    autofocus
+
+                >
+
+                    ×
+
+                </button>
+
+            </div>
+
+            <div id="nm39AboutContent"></div>
+
+        `;
+
+        founder.append(dialog);
+
+        const content = dialog.querySelector(
+
+            "#nm39AboutContent"
+
+        );
+
+        /* PRESERVE ORIGINAL PARAGRAPH */
+
+        story.classList.remove(
+
+            "lp47-reveal",
+
+            "lp47-waiting",
+
+            "lp47-active"
+
+        );
+
+        content.append(story);
+
+        /* OPEN POPUP */
+
+        button.addEventListener("click", () => {
+
+            if (dialog.open) return;
+
+            dialog.classList.remove("nm39Closing");
+
+            dialog.showModal();
+
+            content.scrollTop = 0;
+
+        });
+
+        /* CLOSE POPUP */
+
+        function closeAbout() {
+
+            if (!dialog.open) return;
+
+            if (
+
+                dialog.classList.contains(
+
+                    "nm39Closing"
+
+                )
+
+            ) return;
+
+            const reduced = window.matchMedia(
+
+                "(prefers-reduced-motion: reduce)"
+
+            ).matches;
+
+            dialog.classList.add("nm39Closing");
+
+            setTimeout(() => {
+
+                if (dialog.open) {
+
+                    dialog.close();
+
+                }
+
+                dialog.classList.remove(
+
+                    "nm39Closing"
+
+                );
+
+            }, reduced ? 0 : 200);
+
+        }
+
+        dialog.querySelector(
+
+            "#nm39CloseAbout"
+
+        ).addEventListener(
+
+            "click",
+
+            closeAbout
+
+        );
+
+        /* ESCAPE KEY */
+
+        dialog.addEventListener("cancel", event => {
+
+            event.preventDefault();
+
+            closeAbout();
+
+        });
+
+        /* CLICK OUTSIDE DIALOG */
+
+        dialog.addEventListener("click", event => {
+
+            if (event.target !== dialog) return;
+
+            const rect = dialog.getBoundingClientRect();
+
+            if (
+
+                event.clientX < rect.left ||
+
+                event.clientX > rect.right ||
+
+                event.clientY < rect.top ||
+
+                event.clientY > rect.bottom
+
+            ) {
+
+                closeAbout();
+
+            }
+
+        });
+
+        dialog.addEventListener("close", () => {
+
+            if (!document.getElementById("landing")?.hidden) {
+
+                button.focus({
+
+                    preventScroll: true
+
+                });
+
+            }
+
+        });
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            initialise,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        initialise();
+
+    }
+
+})();
+/* ==========================================
+   NOTESMATE 3.9
+   ORANGE FLAME BORDER ENGINE
+========================================== */
+
+(function nm39FounderFire() {
+
+    function initialiseFire() {
+
+        const stage = document.querySelector(
+
+            "#founder .lp47-profile-stage"
+
+        );
+
+        const card = document.querySelector(
+
+            "#founder .lp47-profile-card"
+
+        );
+
+        if (!stage || !card) return;
+
+        if (document.getElementById("nm39FireCanvas")) {
+
+            return;
+
+        }
+
+        const canvas = document.createElement(
+
+            "canvas"
+
+        );
+
+        canvas.id = "nm39FireCanvas";
+
+        canvas.setAttribute(
+
+            "aria-hidden",
+
+            "true"
+
+        );
+
+        stage.prepend(canvas);
+
+        const ctx = canvas.getContext("2d");
+
+        if (!ctx) return;
+
+        const motion = window.matchMedia(
+
+            "(prefers-reduced-motion: reduce)"
+
+        );
+
+        let width = 0;
+
+        let height = 0;
+
+        let radius = 30;
+
+        let padding = 45;
+
+        let pixelRatio = 1;
+
+        let particles = [];
+
+        let running = false;
+
+        let visible = false;
+
+        let frameId = 0;
+
+        let previousTime = 0;
+
+        let lastSpawn = 0;
+
+        let mobile = false;
+
+        let perimeter = 0;
+
+        /* ======================================
+           CANVAS SIZE
+        ====================================== */
+
+        function resize() {
+
+            mobile = window.innerWidth <= 600;
+
+            padding = mobile ? 32 : 48;
+
+            width = card.offsetWidth;
+
+            height = card.offsetHeight;
+
+            if (!width || !height) return;
+
+            radius = parseFloat(
+
+                getComputedStyle(card)
+
+                    .borderTopLeftRadius
+
+            ) || 28;
+
+            radius = Math.min(
+
+                radius,
+
+                width / 2,
+
+                height / 2
+
+            );
+
+            perimeter =
+
+                2 * (width + height - 4 * radius) +
+
+                2 * Math.PI * radius;
+
+            pixelRatio = Math.min(
+
+                window.devicePixelRatio || 1,
+
+                mobile ? 1.25 : 1.5
+
+            );
+
+            const canvasWidth = width + padding * 2;
+
+            const canvasHeight = height + padding * 2;
+
+            canvas.width = Math.round(
+
+                canvasWidth * pixelRatio
+
+            );
+
+            canvas.height = Math.round(
+
+                canvasHeight * pixelRatio
+
+            );
+
+            canvas.style.width = canvasWidth + "px";
+
+            canvas.style.height = canvasHeight + "px";
+
+            canvas.style.left =
+
+                card.offsetLeft - padding + "px";
+
+            canvas.style.top =
+
+                card.offsetTop - padding + "px";
+
+            ctx.setTransform(
+
+                pixelRatio,
+
+                0,
+
+                0,
+
+                pixelRatio,
+
+                0,
+
+                0
+
+            );
+
+            particles = [];
+
+        }
+
+        /* ======================================
+           ROUND RECTANGLE BORDER POINTS
+        ====================================== */
+
+        function borderPoint(distance) {
+
+            const w = width;
+
+            const h = height;
+
+            const r = radius;
+
+            const horizontal = w - 2 * r;
+
+            const vertical = h - 2 * r;
+
+            const arc = Math.PI * r / 2;
+
+            let d = distance % perimeter;
+
+            function corner(cx, cy, angle) {
+
+                return {
+
+                    x: cx + Math.cos(angle) * r,
+
+                    y: cy + Math.sin(angle) * r,
+
+                    nx: Math.cos(angle),
+
+                    ny: Math.sin(angle)
+
+                };
+
+            }
+
+            /* TOP */
+
+            if (d < horizontal) {
+
+                return {
+
+                    x: r + d,
+
+                    y: 0,
+
+                    nx: 0,
+
+                    ny: -1
+
+                };
+
+            }
+
+            d -= horizontal;
+
+            /* TOP RIGHT */
+
+            if (d < arc) {
+
+                return corner(
+
+                    w - r,
+
+                    r,
+
+                    -Math.PI / 2 + d / r
+
+                );
+
+            }
+
+            d -= arc;
+
+            /* RIGHT */
+
+            if (d < vertical) {
+
+                return {
+
+                    x: w,
+
+                    y: r + d,
+
+                    nx: 1,
+
+                    ny: 0
+
+                };
+
+            }
+
+            d -= vertical;
+
+            /* BOTTOM RIGHT */
+
+            if (d < arc) {
+
+                return corner(
+
+                    w - r,
+
+                    h - r,
+
+                    d / r
+
+                );
+
+            }
+
+            d -= arc;
+
+            /* BOTTOM */
+
+            if (d < horizontal) {
+
+                return {
+
+                    x: w - r - d,
+
+                    y: h,
+
+                    nx: 0,
+
+                    ny: 1
+
+                };
+
+            }
+
+            d -= horizontal;
+
+            /* BOTTOM LEFT */
+
+            if (d < arc) {
+
+                return corner(
+
+                    r,
+
+                    h - r,
+
+                    Math.PI / 2 + d / r
+
+                );
+
+            }
+
+            d -= arc;
+
+            /* LEFT */
+
+            if (d < vertical) {
+
+                return {
+
+                    x: 0,
+
+                    y: h - r - d,
+
+                    nx: -1,
+
+                    ny: 0
+
+                };
+
+            }
+
+            d -= vertical;
+
+            /* TOP LEFT */
+
+            return corner(
+
+                r,
+
+                r,
+
+                Math.PI + d / r
+
+            );
+
+        }
+
+        /* ======================================
+           CREATE FIRE PARTICLES
+        ====================================== */
+
+        function createParticle() {
+
+            const point = borderPoint(
+
+                Math.random() * perimeter
+
+            );
+
+            const spark = Math.random() < 0.16;
+
+            const size = mobile
+
+                ? 3 + Math.random() * 5
+
+                : 4 + Math.random() * 7;
+
+            return {
+
+                x: point.x + padding,
+
+                y: point.y + padding,
+
+                nx: point.nx,
+
+                ny: point.ny,
+
+                life: 0,
+
+                duration: spark
+
+                    ? 500 + Math.random() * 400
+
+                    : 250 + Math.random() * 350,
+
+                size,
+
+                spark,
+
+                speed: mobile
+
+                    ? 11 + Math.random() * 10
+
+                    : 15 + Math.random() * 17,
+
+                drift: Math.random() * 10 - 5,
+
+                phase: Math.random() * Math.PI * 2
+
+            };
+
+        }
+
+        /* ======================================
+           DRAW INDIVIDUAL FLAME
+        ====================================== */
+
+        function drawParticle(particle, time) {
+
+            const progress =
+
+                particle.life / particle.duration;
+
+            const fade = 1 - progress;
+
+            const wave = Math.sin(
+
+                time * 0.008 +
+
+                particle.phase
+
+            );
+
+            const travel =
+
+                particle.speed * progress;
+
+            const sideways =
+
+                wave * 3 * progress +
+
+                particle.drift * progress;
+
+            const x =
+
+                particle.x +
+
+                particle.nx * travel -
+
+                particle.ny * sideways;
+
+            const y =
+
+                particle.y +
+
+                particle.ny * travel +
+
+                particle.nx * sideways -
+
+                progress * progress * 7;
+
+            /* SPARKS */
+
+            if (particle.spark) {
+
+                ctx.globalAlpha = fade * 0.9;
+
+                ctx.fillStyle = "#ffcf72";
+
+                ctx.beginPath();
+
+                ctx.arc(
+
+                    x,
+
+                    y,
+
+                    0.5 + fade * 1.1,
+
+                    0,
+
+                    Math.PI * 2
+
+                );
+
+                ctx.fill();
+
+                return;
+
+            }
+
+            /* FLAME BODY */
+
+            const size = particle.size * fade;
+
+            if (size < 0.2) return;
+
+            ctx.save();
+
+            ctx.translate(x, y);
+
+            ctx.rotate(
+
+                Math.atan2(
+
+                    particle.ny,
+
+                    particle.nx
+
+                ) + Math.PI / 2
+
+            );
+
+            const flameHeight =
+
+                size * (1.7 + wave * 0.3);
+
+            const gradient = ctx.createLinearGradient(
+
+                0,
+
+                size,
+
+                0,
+
+                -flameHeight
+
+            );
+
+            gradient.addColorStop(
+
+                0,
+
+                "#ffdc88"
+
+            );
+
+            gradient.addColorStop(
+
+                0.25,
+
+                "#ffab32"
+
+            );
+
+            gradient.addColorStop(
+
+                0.6,
+
+                "#ff6000"
+
+            );
+
+            gradient.addColorStop(
+
+                1,
+
+                "rgba(255,55,0,0)"
+
+            );
+
+            ctx.globalAlpha = fade * 0.72;
+
+            ctx.fillStyle = gradient;
+
+            ctx.beginPath();
+
+            ctx.moveTo(
+
+                -size * 0.65,
+
+                size * 0.3
+
+            );
+
+            ctx.quadraticCurveTo(
+
+                -size,
+
+                -size * 0.7,
+
+                wave * size * 0.5,
+
+                -flameHeight
+
+            );
+
+            ctx.quadraticCurveTo(
+
+                size * 0.9,
+
+                -size * 0.5,
+
+                size * 0.65,
+
+                size * 0.3
+
+            );
+
+            ctx.closePath();
+
+            ctx.fill();
+
+            ctx.restore();
+
+        }
+
+        /* ======================================
+           FIRE ANIMATION LOOP
+        ====================================== */
+
+        function animate(time) {
+
+            if (!running) return;
+
+            frameId = requestAnimationFrame(
+
+                animate
+
+            );
+
+            const frameInterval = mobile
+
+                ? 1000 / 24
+
+                : 1000 / 30;
+
+            if (time - previousTime < frameInterval) {
+
+                return;
+
+            }
+
+            const delta = Math.min(
+
+                time - previousTime,
+
+                65
+
+            );
+
+            previousTime = time;
+
+            if (!width || !height) return;
+
+            ctx.clearRect(
+
+                0,
+
+                0,
+
+                width + padding * 2,
+
+                height + padding * 2
+
+            );
+
+            ctx.globalCompositeOperation =
+
+                "lighter";
+
+            /* PARTICLE LIMIT */
+
+            const limit = mobile ? 110 : 175;
+
+            lastSpawn += delta;
+
+            const count = Math.min(
+
+                Math.floor(lastSpawn / 3),
+
+                mobile ? 12 : 18
+
+            );
+
+            if (count > 0) {
+
+                lastSpawn = 0;
+
+                for (let i = 0; i < count; i++) {
+
+                    if (particles.length >= limit) {
+
+                        break;
+
+                    }
+
+                    particles.push(
+
+                        createParticle()
+
+                    );
+
+                }
+
+            }
+
+            /* UPDATE PARTICLES */
+
+            for (
+
+                let i = particles.length - 1;
+
+                i >= 0;
+
+                i--
+
+            ) {
+
+                const particle = particles[i];
+
+                particle.life += delta;
+
+                if (
+
+                    particle.life >= particle.duration
+
+                ) {
+
+                    particles.splice(i, 1);
+
+                    continue;
+
+                }
+
+                drawParticle(particle, time);
+
+            }
+
+            ctx.globalAlpha = 1;
+
+            ctx.globalCompositeOperation =
+
+                "source-over";
+
+        }
+
+        /* ======================================
+           START AND STOP ENGINE
+        ====================================== */
+
+        function updateAnimation() {
+
+            const shouldRun =
+
+                visible &&
+
+                !document.hidden &&
+
+                !motion.matches &&
+
+                !document.getElementById(
+
+                    "nm39AboutDialog"
+
+                )?.open;
+
+            if (shouldRun && !running) {
+
+                running = true;
+
+                resize();
+
+                previousTime = performance.now();
+
+                frameId = requestAnimationFrame(
+
+                    animate
+
+                );
+
+            } else if (!shouldRun && running) {
+
+                running = false;
+
+                cancelAnimationFrame(frameId);
+
+            }
+
+        }
+
+        /* RUN ONLY WHEN VISIBLE */
+
+        const observer = new IntersectionObserver(
+
+            entries => {
+
+                visible = entries[0].isIntersecting;
+
+                updateAnimation();
+
+            },
+
+            {
+
+                threshold: 0.01
+
+            }
+
+        );
+
+        observer.observe(card);
+
+        /* RESPONSIVE SIZE */
+
+        const sizeObserver = new ResizeObserver(
+
+            () => {
+
+                resize();
+
+            }
+
+        );
+
+        sizeObserver.observe(card);
+
+        sizeObserver.observe(stage);
+
+        /* PAUSE WHEN TAB IS HIDDEN */
+
+        document.addEventListener(
+
+            "visibilitychange",
+
+            updateAnimation
+
+        );
+
+        motion.addEventListener(
+
+            "change",
+
+            updateAnimation
+
+        );
+
+        /* PAUSE WHILE POPUP IS OPEN */
+
+        const dialog = document.getElementById(
+
+            "nm39AboutDialog"
+
+        );
+
+        if (dialog) {
+
+            const dialogObserver = new MutationObserver(
+
+                updateAnimation
+
+            );
+
+            dialogObserver.observe(
+
+                dialog,
+
+                {
+
+                    attributes: true,
+
+                    attributeFilter: ["open"]
+
+                }
+
+            );
+
+        }
+
+        resize();
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            initialiseFire,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        initialiseFire();
+
+    }
+
+})();
+/* ==========================================
+   NOTESMATE 3.9
+   REPEATED ABOUT ME NAVIGATION
+========================================== */
+
+document.addEventListener("click", event => {
+
+    const link = event.target.closest(
+
+        'a[href="#founder"]'
+
+    );
+
+    if (!link) return;
+
+    if (
+
+        event.ctrlKey ||
+
+        event.metaKey ||
+
+        event.shiftKey ||
+
+        event.altKey
+
+    ) return;
+
+    if (location.hash !== "#founder") return;
+
+    const landing = document.getElementById(
+
+        "landing"
+
+    );
+
+    if (!landing || landing.hidden) return;
+
+    const card = document.querySelector(
+
+        "#founder .lp47-profile-card"
+
+    );
+
+    if (!card) return;
+
+    event.preventDefault();
+
+    requestAnimationFrame(() => {
+
+        const header = document.querySelector(
+
+            "header.nm-header"
+
+        );
+
+        const headerHeight =
+
+            header?.getBoundingClientRect().height || 0;
+
+        const rect = card.getBoundingClientRect();
+
+        const availableHeight =
+
+            window.innerHeight - headerHeight;
+
+        const destination =
+
+            window.scrollY +
+
+            rect.top -
+
+            headerHeight -
+
+            Math.max(
+
+                16,
+
+                (availableHeight - rect.height) / 2
+
+            );
+
+        window.scrollTo({
+
+            top: Math.max(0, destination),
+
+            behavior: window.matchMedia(
+
+                "(prefers-reduced-motion: reduce)"
+
+            ).matches
+
+                ? "instant"
+
+                : "smooth"
+
+        });
+
+    });
+
+});
 /* =====================================================
    END — LP4.11
 ===================================================== */
