@@ -4135,7 +4135,36 @@ function nmRenderBadge(plan) {
         names[tier] + " membership"
     );
 
-    badge.setAttribute("role", "img");
+    badge.setAttribute("role", "button");
+
+    badge.setAttribute("tabindex", "0");
+
+    badge.setAttribute(
+        "aria-haspopup",
+        "dialog"
+    );
+
+    badge.setAttribute(
+        "aria-controls",
+        "nmPlans"
+    );
+
+    badge.setAttribute(
+        "aria-label",
+        names[tier] + " membership — Compare plans"
+    );
+
+    badge.style.setProperty(
+        "pointer-events",
+        "auto",
+        "important"
+    );
+
+    badge.style.setProperty(
+        "cursor",
+        "pointer",
+        "important"
+    );
 
     badge.title = names[tier] + " Membership";
 
