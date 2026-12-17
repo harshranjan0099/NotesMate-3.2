@@ -14440,3 +14440,1154 @@ html body #workspaceHeader button#spHeaderSettings {
     }
 
 }
+
+/* ==========================================
+   NOTESMATE 5.2
+   FINAL STUDENT PORTAL UPGRADE
+========================================== */
+
+
+/* ==========================================
+   01. REMOVE SIDEBAR
+========================================== */
+
+html body #workspace:not([hidden]) {
+
+    display: grid !important;
+
+    grid-template-columns:
+        minmax(0, 1fr) !important;
+
+    --sp-sidebar-width: 0px;
+
+    padding-bottom:
+        calc(100px + env(safe-area-inset-bottom)) !important;
+
+}
+
+html body #workspace #spSidebar,
+
+html body #spSidebarBackdrop,
+
+html body header.nm-header #workspaceHeader #spMenuBtn {
+
+    display: none !important;
+
+    visibility: hidden !important;
+
+    pointer-events: none !important;
+
+}
+
+html body #workspace .sp-desk {
+
+    grid-column: 1 / -1 !important;
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    margin-inline: auto !important;
+
+    box-sizing: border-box !important;
+
+}
+
+
+/* ==========================================
+   02. HEADER LAYOUT
+========================================== */
+
+html body:has(#workspace:not([hidden])) header.nm-header {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+    min-height: 76px !important;
+
+    padding: 0 24px !important;
+
+    box-sizing: border-box !important;
+
+}
+
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader:not([hidden]) {
+
+    display: contents !important;
+
+}
+
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+    gap: 12px !important;
+
+    position: static !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+}
+
+
+/* ==========================================
+   03. SETTINGS BUTTON FINAL FIX
+========================================== */
+
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions button#spHeaderSettings {
+
+    display: grid !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    pointer-events: auto !important;
+
+    place-items: center !important;
+
+    position: absolute !important;
+
+    left: 24px !important;
+
+    right: auto !important;
+
+    top: 50% !important;
+
+    transform: translateY(-50%) !important;
+
+    width: 46px !important;
+
+    height: 46px !important;
+
+    min-width: 0 !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+    border-radius: 15px !important;
+
+    border: 1px solid transparent !important;
+
+    background:
+
+        linear-gradient(145deg,
+            #202747,
+            #10162e) padding-box,
+
+        linear-gradient(135deg,
+            #b99bff,
+            #6257ff,
+            #429dff) border-box !important;
+
+    color: #c4b5fd !important;
+
+    box-shadow:
+
+        0 4px 18px #6955ff25,
+
+        inset 0 0 12px #9479ff12 !important;
+
+    z-index: 5 !important;
+
+    cursor: pointer !important;
+
+    -webkit-tap-highlight-color: transparent;
+
+    touch-action: manipulation;
+
+}
+
+html body #workspaceHeader #spHeaderSettings svg {
+
+    display: block !important;
+
+    width: 23px !important;
+
+    height: 23px !important;
+
+    transition: transform .5s ease !important;
+
+}
+
+@media (hover: hover) {
+
+    html body #workspaceHeader #spHeaderSettings:hover svg {
+
+        transform: rotate(90deg);
+
+    }
+
+}
+
+html body #workspaceHeader #spHeaderSettings:active svg {
+
+    transform: rotate(45deg) scale(.86);
+
+}
+
+
+/* ==========================================
+   04. CENTER LOGO AND NOTESMATE NAME
+========================================== */
+
+html body:has(#workspace:not([hidden])) header.nm-header>a.logo {
+
+    position: absolute !important;
+
+    left: 50% !important;
+
+    top: 50% !important;
+
+    transform:
+        translate(-50%, -50%) !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    width: max-content !important;
+
+    height: auto !important;
+
+    min-width: 0 !important;
+
+    gap: 0 !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+    font-size: 25px !important;
+
+    font-weight: 900 !important;
+
+    letter-spacing: -1px !important;
+
+    line-height: 1.2 !important;
+
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+
+    text-decoration: none !important;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+html body:has(#workspace:not([hidden])) header.nm-header>a.logo b {
+
+    display: grid !important;
+
+    place-items: center !important;
+
+    width: 43px !important;
+
+    height: 43px !important;
+
+    flex-shrink: 0 !important;
+
+    /* LOGO AND NAME SPACING */
+
+    margin: 0 10px 0 0 !important;
+
+    padding: 0 !important;
+
+    border-radius: 14px !important;
+
+    background: linear-gradient(140deg,
+            #aa5aff,
+            #7047ef,
+            #2767fa) !important;
+
+    color: white !important;
+
+    font-size: 24px !important;
+
+    font-weight: 900 !important;
+
+    line-height: 1 !important;
+
+    letter-spacing: -1px !important;
+
+    box-shadow:
+
+        0 5px 20px #6c4aff35,
+
+        inset 0 1px 2px #ffffff45 !important;
+
+    transition: transform .25s ease !important;
+
+}
+
+html body:has(#workspace:not([hidden])) header.nm-header>a.logo span {
+
+    display: inline-block !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    font-size: inherit !important;
+
+    font-weight: 900 !important;
+
+    letter-spacing: inherit !important;
+
+    background: linear-gradient(110deg,
+            #ae91ff,
+            #9082ff,
+            #718fff) !important;
+
+    background-clip: text !important;
+
+    -webkit-background-clip: text !important;
+
+    color: transparent !important;
+
+    -webkit-text-fill-color: transparent !important;
+
+}
+
+html body:has(#workspace:not([hidden])) header.nm-header>a.logo:active b {
+
+    transform: scale(.9) !important;
+
+}
+
+
+/* ==========================================
+   05. NOTIFICATION RIGHT SIDE
+========================================== */
+
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions #spNotificationBtn {
+
+    display: grid !important;
+
+    place-items: center !important;
+
+    position: relative !important;
+
+    inset: auto !important;
+
+    transform: none !important;
+
+    width: 44px !important;
+
+    height: 44px !important;
+
+    min-width: 0 !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+    border: none !important;
+
+    background: transparent !important;
+
+    box-shadow: none !important;
+
+    cursor: pointer !important;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+html body #workspaceHeader #spNotificationBtn svg {
+
+    width: 23px !important;
+
+    height: 23px !important;
+
+}
+
+
+/* ==========================================
+   06. MEMBERSHIP ICON ONLY
+========================================== */
+
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions #nmMember {
+
+    display: grid !important;
+
+    place-items: center !important;
+
+    position: relative !important;
+
+    left: auto !important;
+
+    right: auto !important;
+
+    top: auto !important;
+
+    bottom: auto !important;
+
+    transform: none !important;
+
+    width: 52px !important;
+
+    height: 46px !important;
+
+    min-width: 0 !important;
+
+    flex-shrink: 0 !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+    gap: 0 !important;
+
+    border-radius: 15px !important;
+
+    box-sizing: border-box !important;
+
+    overflow: hidden !important;
+
+    isolation: isolate !important;
+
+    animation: none !important;
+
+    border: 1px solid var(--nm52Border) !important;
+
+    background:
+
+        radial-gradient(ellipse at 50% 45%,
+            var(--nm52Center),
+            var(--nm52Background)) !important;
+
+    box-shadow:
+
+        inset 0 0 14px var(--nm52Glow),
+
+        0 3px 16px var(--nm52Glow) !important;
+
+}
+
+
+/* REMOVE OLD BADGE ANIMATIONS */
+
+html body #workspaceHeader #nmMember::before,
+
+html body #workspaceHeader #nmMember::after {
+
+    display: none !important;
+
+    content: none !important;
+
+    animation: none !important;
+
+}
+
+html body #workspaceHeader #nmMember>span,
+
+html body #workspaceHeader #nmMember>i {
+
+    display: none !important;
+
+}
+
+
+/* LITE MEMBERSHIP */
+
+#workspaceHeader #nmMember[data-tier="basic"] {
+
+    --nm52Border: #54e9ba;
+
+    --nm52Center: #064d3b;
+
+    --nm52Background: #031c1b;
+
+    --nm52Glow: #00e7ab23;
+
+}
+
+
+/* PRO MEMBERSHIP */
+
+#workspaceHeader #nmMember[data-tier="premium"] {
+
+    --nm52Border: #4da5ff;
+
+    --nm52Center: #123d91;
+
+    --nm52Background: #05132e;
+
+    --nm52Glow: #2585ff35;
+
+}
+
+
+/* ULTRA MEMBERSHIP */
+
+#workspaceHeader #nmMember[data-tier="ultra"] {
+
+    --nm52Border: #edc47c;
+
+    --nm52Center: #552388;
+
+    --nm52Background: #1a0d33;
+
+    --nm52Glow: #a855f735;
+
+}
+
+
+/* ==========================================
+   07. PREMIUM LOGO ANIMATIONS
+========================================== */
+
+html body #workspaceHeader #nmMember .nm52BadgeIcon {
+
+    display: block !important;
+
+    width: 32px !important;
+
+    height: 32px !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    position: relative !important;
+
+    transform-origin: center;
+
+    pointer-events: none;
+
+}
+
+
+/* EMERALD CRYSTAL */
+
+#nmMember .nm52LiteIcon {
+
+    filter:
+        drop-shadow(0 0 4px #33ffc1a0);
+
+    animation:
+        nm52LitePulse 2.8s ease-in-out infinite;
+
+}
+
+@keyframes nm52LitePulse {
+
+    0%,
+    100% {
+
+        transform: scale(.94);
+
+    }
+
+    50% {
+
+        transform: scale(1.08);
+
+    }
+
+}
+
+
+/* BLUE DIAMOND */
+
+#nmMember .nm52ProIcon {
+
+    filter:
+        drop-shadow(0 0 4px #3cafffa0);
+
+    animation:
+        nm52DiamondPulse 3s ease-in-out infinite;
+
+}
+
+@keyframes nm52DiamondPulse {
+
+    0%,
+    100% {
+
+        transform: scale(.96);
+
+    }
+
+    50% {
+
+        transform: scale(1.06);
+
+    }
+
+}
+
+#nmMember .nm52ProShine {
+
+    animation:
+        nm52DiamondShine 2.5s ease-in-out infinite;
+
+}
+
+@keyframes nm52DiamondShine {
+
+    0%,
+    100% {
+
+        opacity: .2;
+
+    }
+
+    50% {
+
+        opacity: .95;
+
+    }
+
+}
+
+
+/* ULTRA CROWN — FIXED BODY */
+
+html body #workspaceHeader #nmMember .nm52UltraIcon {
+
+    width: 37px !important;
+
+    height: 35px !important;
+
+    animation: none !important;
+
+    transform: none !important;
+
+    filter:
+        drop-shadow(0 0 4px #bd75ff85);
+
+}
+
+#nmMember .nm52CrownBody {
+
+    animation: none !important;
+
+    transform: none !important;
+
+}
+
+
+/* ONLY GOLDEN BASE LIGHT ROTATES */
+
+#nmMember .nm52CrownBase {
+
+    animation:
+        nm52GoldenRing 2.8s linear infinite;
+
+}
+
+@keyframes nm52GoldenRing {
+
+    from {
+
+        stroke-dashoffset: 0;
+
+    }
+
+    to {
+
+        stroke-dashoffset: -100;
+
+    }
+
+}
+
+
+/* ==========================================
+   08. FIVE BUTTON BOTTOM NAVIGATION
+========================================== */
+
+html body #workspace #nm34BottomBar {
+
+    left: 50% !important;
+
+    transform: translateX(-50%) !important;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr)) !important;
+
+    width:
+        min(550px, calc(100% - 20px)) !important;
+
+    min-height: 66px !important;
+
+    padding: 6px !important;
+
+    gap: 5px !important;
+
+    border-radius: 23px !important;
+
+    bottom:
+        calc(12px + env(safe-area-inset-bottom)) !important;
+
+    box-sizing: border-box !important;
+
+}
+
+html body #workspace #nm34BottomBar .nm34BottomButton {
+
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    min-height: 53px !important;
+
+    padding: 6px 2px !important;
+
+    gap: 4px !important;
+
+    border-radius: 17px !important;
+
+    box-sizing: border-box !important;
+
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+html body #workspace #nm34BottomBar .nm34Label {
+
+    display: block !important;
+
+    font-size: 12px !important;
+
+    font-weight: 700 !important;
+
+    white-space: nowrap !important;
+
+}
+
+html body #workspace #nm34BottomBar .nm34Icon svg {
+
+    width: 22px !important;
+
+    height: 22px !important;
+
+    transform-origin: center;
+
+}
+
+
+/* ==========================================
+   09. INDIVIDUAL ICON ANIMATIONS
+========================================== */
+
+
+/* HOME */
+
+html body #workspace #nm34BottomBar .nm34BottomButton:nth-child(1) .nm34Icon svg {
+
+    color: #b399ff;
+
+    animation:
+        nm52HomeFloat 3s ease-in-out infinite;
+
+}
+
+@keyframes nm52HomeFloat {
+
+    0%,
+    100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-3px);
+
+    }
+
+}
+
+
+/* PREDICTOR */
+
+html body #workspace #nm34BottomBar .nm34BottomButton:nth-child(2) .nm34Icon svg {
+
+    color: #8d9bff;
+
+    animation:
+        nm52Sparkle 3.4s ease-in-out infinite;
+
+}
+
+@keyframes nm52Sparkle {
+
+    0%,
+    100% {
+
+        transform: scale(1) rotate(0);
+
+    }
+
+    50% {
+
+        transform: scale(1.12) rotate(12deg);
+
+    }
+
+}
+
+
+/* MCQs */
+
+html body #workspace #nm34BottomBar .nm34BottomButton:nth-child(3) .nm34Icon svg {
+
+    color: #41e5ac;
+
+    animation:
+        nm52McqPulse 2.8s ease-in-out infinite;
+
+}
+
+@keyframes nm52McqPulse {
+
+    0%,
+    100% {
+
+        transform: scale(.96);
+
+    }
+
+    50% {
+
+        transform: scale(1.1);
+
+    }
+
+}
+
+
+/* FLASHCARDS */
+
+html body #workspace #nm34BottomBar .nm34BottomButton:nth-child(4) .nm34Icon svg {
+
+    color: #ffca42;
+
+    animation:
+        nm52Cards 3.5s ease-in-out infinite;
+
+}
+
+@keyframes nm52Cards {
+
+    0%,
+    100% {
+
+        transform: rotate(-5deg);
+
+    }
+
+    50% {
+
+        transform: rotate(6deg) translateY(-2px);
+
+    }
+
+}
+
+
+/* REVISION */
+
+html body #workspace #nm34BottomBar [data-nm-route="bookmarks"] .nm34Icon svg {
+
+    color: #ff83bd !important;
+
+    animation:
+        nm52Revision 3.2s ease-in-out infinite;
+
+}
+
+@keyframes nm52Revision {
+
+    0%,
+    100% {
+
+        transform: translateY(0) scale(1);
+
+    }
+
+    50% {
+
+        transform: translateY(-3px) scale(1.07);
+
+    }
+
+}
+
+html body #workspace #nm34BottomBar [data-nm-route="bookmarks"].nm34Active::before {
+
+    background: #ff83bd !important;
+
+    box-shadow:
+        0 0 12px #ff83bd80 !important;
+
+}
+
+
+/* ==========================================
+   10. MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    html body:has(#workspace:not([hidden])) header.nm-header {
+
+        min-height: 64px !important;
+
+        padding: 0 10px !important;
+
+    }
+
+    html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions {
+
+        gap: 5px !important;
+
+    }
+
+    /* SETTINGS */
+
+    html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions button#spHeaderSettings {
+
+        left: 10px !important;
+
+        width: 40px !important;
+
+        height: 40px !important;
+
+        border-radius: 13px !important;
+
+    }
+
+    html body #workspaceHeader #spHeaderSettings svg {
+
+        width: 21px !important;
+
+        height: 21px !important;
+
+    }
+
+    /* CENTER BRAND */
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo {
+
+        font-size: 17px !important;
+
+        letter-spacing: -.7px !important;
+
+    }
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo b {
+
+        width: 31px !important;
+
+        height: 31px !important;
+
+        font-size: 18px !important;
+
+        border-radius: 10px !important;
+
+        margin-right: 7px !important;
+
+    }
+
+    /* NOTIFICATION */
+
+    html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions #spNotificationBtn {
+
+        width: 35px !important;
+
+        height: 40px !important;
+
+    }
+
+    html body #workspaceHeader #spNotificationBtn svg {
+
+        width: 20px !important;
+
+        height: 20px !important;
+
+    }
+
+    /* MEMBERSHIP */
+
+    html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions #nmMember {
+
+        width: 42px !important;
+
+        height: 40px !important;
+
+        border-radius: 12px !important;
+
+    }
+
+    html body #workspaceHeader #nmMember .nm52BadgeIcon {
+
+        width: 26px !important;
+
+        height: 26px !important;
+
+    }
+
+    html body #workspaceHeader #nmMember .nm52UltraIcon {
+
+        width: 32px !important;
+
+        height: 30px !important;
+
+    }
+
+    /* BOTTOM NAVIGATION */
+
+    html body #workspace #nm34BottomBar {
+
+        width: calc(100% - 16px) !important;
+
+        padding: 5px !important;
+
+        gap: 2px !important;
+
+        min-height: 61px !important;
+
+        border-radius: 21px !important;
+
+        bottom:
+            calc(9px + env(safe-area-inset-bottom)) !important;
+
+    }
+
+    html body #workspace #nm34BottomBar .nm34BottomButton {
+
+        min-height: 49px !important;
+
+        border-radius: 15px !important;
+
+        padding: 5px 1px !important;
+
+        gap: 4px !important;
+
+    }
+
+    html body #workspace #nm34BottomBar .nm34Label {
+
+        font-size: 10px !important;
+
+    }
+
+    html body #workspace #nm34BottomBar .nm34Icon svg {
+
+        width: 20px !important;
+
+        height: 20px !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   11. EXTRA SMALL DEVICES
+========================================== */
+
+@media (max-width: 360px) {
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo {
+
+        font-size: 15px !important;
+
+    }
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo b {
+
+        width: 27px !important;
+
+        height: 27px !important;
+
+        margin-right: 6px !important;
+
+        font-size: 16px !important;
+
+    }
+
+    html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions #nmMember {
+
+        width: 36px !important;
+
+        height: 36px !important;
+
+    }
+
+    html body #workspace #nm34BottomBar .nm34Label {
+
+        font-size: 9px !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   12. LIGHT THEME
+========================================== */
+
+html body:has(#workspace[data-sp-theme="light"]:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions button#spHeaderSettings {
+
+    background:
+
+        linear-gradient(#ffffff,
+            #f0efff) padding-box,
+
+        linear-gradient(125deg,
+            #8b5cf6,
+            #3b82f6) border-box !important;
+
+    color: #5b42c9 !important;
+
+}
+
+
+/* ==========================================
+   13. ACCESSIBILITY AND PERFORMANCE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html body #workspace #nm34BottomBar .nm34BottomButton .nm34Icon svg,
+
+    html body #workspaceHeader #nmMember svg,
+
+    html body #workspaceHeader #nmMember .nm52CrownBase,
+
+    html body #workspaceHeader #nmMember .nm52ProShine {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}

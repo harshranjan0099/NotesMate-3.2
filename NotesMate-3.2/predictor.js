@@ -410,7 +410,9 @@ function nm34InstallBottomBar() {
 
   /* FIRST FOUR ITEMS ONLY */
 
-  nmNavigationItems.slice(0, 4).forEach(item => {
+  /* ALL FIVE NAVIGATION ITEMS */
+
+  nmNavigationItems.forEach(item => {
 
     const button = document.createElement(
       "button"

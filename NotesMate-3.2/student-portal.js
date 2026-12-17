@@ -4083,6 +4083,11 @@ function sp91InitialiseProfileEditor() {
    NOTESMATE MEMBERSHIP BADGES
 ========================================== */
 
+/* ==========================================
+   NOTESMATE 5.2
+   PREMIUM MEMBERSHIP ICONS
+========================================== */
+
 function nmRenderBadge(plan) {
 
     const bell = document.getElementById(
@@ -4095,45 +4100,399 @@ function nmRenderBadge(plan) {
         .trim()
         .toLowerCase();
 
-    const tier = ["premium", "ultra"].includes(key)
-        ? key
-        : "basic";
+    let tier = "basic";
+
+    if (key === "ultra") {
+
+        tier = "ultra";
+
+    } else if (
+        key === "premium" ||
+        key === "pro"
+    ) {
+
+        tier = "premium";
+    }
 
     const badge =
         document.getElementById("nmMember") ||
         document.createElement("span");
 
-    if (badge.dataset.tier === tier) return;
-
     badge.id = "nmMember";
 
     badge.dataset.tier = tier;
 
-    const icon = document.createElement("i");
+    const names = {
 
-    icon.setAttribute("aria-hidden", "true");
-
-    icon.textContent = {
-
-        basic: "✦",
-        premium: "♛",
-        ultra: "◆"
-
-    }[tier];
-
-    const label = document.createElement("span");
-
-    label.textContent = {
-
-        basic: "Basic",
-        premium: "Premium",
+        basic: "Lite",
+        premium: "Pro",
         ultra: "Ultra"
 
-    }[tier];
-    badge.replaceChildren(icon, label);
+    };
+
+    badge.setAttribute(
+        "aria-label",
+        names[tier] + " membership"
+    );
+
+    badge.setAttribute("role", "img");
+
+    badge.title = names[tier] + " Membership";
+
+    const icons = {
+
+        /* =====================================
+           LITE — EMERALD CRYSTAL
+        ===================================== */
+
+        basic: `
+
+            <svg
+                class="nm52BadgeIcon nm52LiteIcon"
+                viewBox="0 0 64 64"
+                fill="none"
+                aria-hidden="true"
+            >
+
+                <defs>
+
+                    <linearGradient
+                        id="nm52LiteGradient"
+                        x1="0%"
+                        y1="0%"
+                        x2="100%"
+                        y2="100%"
+                    >
+
+                        <stop offset="0%"
+                            stop-color="#ffffff"/>
+
+                        <stop offset="30%"
+                            stop-color="#72ffdb"/>
+
+                        <stop offset="65%"
+                            stop-color="#00c997"/>
+
+                        <stop offset="100%"
+                            stop-color="#006b54"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <path
+                    d="
+                    M32 3
+                    C36 22 42 28 61 32
+                    C42 36 36 42 32 61
+                    C28 42 22 36 3 32
+                    C22 28 28 22 32 3Z
+                    "
+                    fill="url(#nm52LiteGradient)"
+                    stroke="#acffe7"
+                    stroke-width="1.5"
+                />
+
+                <path
+                    d="M32 5L32 59M5 32H59"
+                    stroke="#dffff6"
+                    stroke-width="1"
+                    opacity=".8"
+                />
+
+                <path
+                    d="M32 5L38 26L59 32L38 38L32 59"
+                    fill="#ffffff"
+                    opacity=".18"
+                />
+
+            </svg>
+
+        `,
+
+        /* =====================================
+           PRO — SAPPHIRE DIAMOND
+        ===================================== */
+
+        premium: `
+
+            <svg
+                class="nm52BadgeIcon nm52ProIcon"
+                viewBox="0 0 64 64"
+                fill="none"
+                aria-hidden="true"
+            >
+
+                <defs>
+
+                    <linearGradient
+                        id="nm52ProGradient"
+                        x1="0%"
+                        y1="0%"
+                        x2="100%"
+                        y2="100%"
+                    >
+
+                        <stop offset="0%"
+                            stop-color="#e8fcff"/>
+
+                        <stop offset="30%"
+                            stop-color="#59d9ff"/>
+
+                        <stop offset="65%"
+                            stop-color="#1877ff"/>
+
+                        <stop offset="100%"
+                            stop-color="#3126ba"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <path
+                    d="M5 23L18 8H46L59 23L32 57Z"
+                    fill="url(#nm52ProGradient)"
+                    stroke="#a5edff"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                />
+
+                <path
+                    d="M5 23H59L32 57Z"
+                    fill="#1742ba"
+                    opacity=".35"
+                />
+
+                <path
+                    d="M18 8L32 23L46 8
+                       M5 23H59
+                       M18 23L32 57L46 23
+                       M18 8L18 23
+                       M46 8L46 23"
+                    stroke="#b5efff"
+                    stroke-width="1.4"
+                    stroke-linejoin="round"
+                />
+
+                <path
+                    d="M18 23L32 23L32 57Z"
+                    fill="#7bdeff"
+                    opacity=".55"
+                />
+
+                <path
+                    class="nm52ProShine"
+                    d="M18 8L32 23L46 8Z"
+                    fill="#ffffff"
+                    opacity=".7"
+                />
+
+            </svg>
+
+        `,
+
+        /* =====================================
+           ULTRA — ROYAL CRYSTAL CROWN
+        ===================================== */
+
+        ultra: `
+
+            <svg
+                class="nm52BadgeIcon nm52UltraIcon"
+                viewBox="0 0 80 70"
+                fill="none"
+                aria-hidden="true"
+            >
+
+                <defs>
+
+                    <linearGradient
+                        id="nm52CrownPurple"
+                        x1="0%"
+                        y1="0%"
+                        x2="100%"
+                        y2="100%"
+                    >
+
+                        <stop offset="0%"
+                            stop-color="#f5d0ff"/>
+
+                        <stop offset="30%"
+                            stop-color="#b867ff"/>
+
+                        <stop offset="65%"
+                            stop-color="#7022bf"/>
+
+                        <stop offset="100%"
+                            stop-color="#330565"/>
+
+                    </linearGradient>
+
+                    <linearGradient
+                        id="nm52CrownGold"
+                        x1="0%"
+                        y1="0%"
+                        x2="100%"
+                        y2="0%"
+                    >
+
+                        <stop offset="0%"
+                            stop-color="#b77928"/>
+
+                        <stop offset="25%"
+                            stop-color="#ffe9ac"/>
+
+                        <stop offset="50%"
+                            stop-color="#ffffff"/>
+
+                        <stop offset="75%"
+                            stop-color="#f8c868"/>
+
+                        <stop offset="100%"
+                            stop-color="#b77928"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <!-- FIXED CROWN BODY -->
+
+                <g class="nm52CrownBody">
+
+                    <path
+                        d="
+                        M6 17
+                        L24 30
+                        L40 5
+                        L56 30
+                        L74 17
+                        L65 51
+                        Q40 57 15 51
+                        Z
+                        "
+                        fill="url(#nm52CrownPurple)"
+                        stroke="url(#nm52CrownGold)"
+                        stroke-width="2.3"
+                        stroke-linejoin="round"
+                    />
+
+                    <path
+                        d="M6 17L24 30L15 51Z"
+                        fill="#dcb0ff"
+                        opacity=".55"
+                    />
+
+                    <path
+                        d="M24 30L40 5L40 47Z"
+                        fill="#e4baff"
+                        opacity=".38"
+                    />
+
+                    <path
+                        d="M40 5L56 30L40 47Z"
+                        fill="#8129d6"
+                        opacity=".85"
+                    />
+
+                    <path
+                        d="M56 30L74 17L65 51Z"
+                        fill="#ce8aff"
+                        opacity=".45"
+                    />
+
+                    <path
+                        d="
+                        M15 51L24 30L40 47
+                        L56 30L65 51
+                        M24 30L40 5L56 30
+                        "
+                        stroke="#edd3ff"
+                        stroke-width="1"
+                        opacity=".75"
+                    />
+
+                    <path
+                        d="M40 22L47 32L40 42L33 32Z"
+                        fill="#f2c9ff"
+                        stroke="#fff1c6"
+                        stroke-width="1.4"
+                    />
+
+                    <path
+                        d="M40 22L40 42L33 32Z"
+                        fill="#9850ef"
+                    />
+
+                    <circle
+                        cx="40"
+                        cy="5"
+                        r="2.5"
+                        fill="#fff1b0"
+                    />
+
+                    <circle
+                        cx="6"
+                        cy="17"
+                        r="2"
+                        fill="#ffe6a3"
+                    />
+
+                    <circle
+                        cx="74"
+                        cy="17"
+                        r="2"
+                        fill="#ffe6a3"
+                    />
+
+                </g>
+
+                <!-- GOLDEN CROWN BASE -->
+
+                <ellipse
+                    cx="40"
+                    cy="54"
+                    rx="26"
+                    ry="6"
+                    fill="#53148b"
+                    stroke="url(#nm52CrownGold)"
+                    stroke-width="2.5"
+                />
+
+                <!-- ROTATING GOLDEN LIGHT -->
+
+                <ellipse
+                    class="nm52CrownBase"
+                    cx="40"
+                    cy="54"
+                    rx="26"
+                    ry="6"
+                    pathLength="100"
+                    fill="none"
+                    stroke="#fff4c4"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-dasharray="16 34 16 34"
+                />
+
+                <!-- CENTER BASE REFLECTION -->
+
+                <ellipse
+                    cx="40"
+                    cy="54"
+                    rx="17"
+                    ry="2"
+                    fill="#e5acff"
+                    opacity=".5"
+                />
+
+            </svg>
+
+        `
+    };
+
+    badge.innerHTML = icons[tier];
 
     bell.after(badge);
-
 }
 function nm36UpgradeStudentLayout() {
 
