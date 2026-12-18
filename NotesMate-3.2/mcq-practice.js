@@ -455,6 +455,10 @@ export function mountMCQ(
 
     };
 
+    window.addEventListener("online", () => {
+        if (home || !state) refresh();
+    }, { signal: events.signal });
+
     const oldCleanup = cleanup;
 
     cleanup = () => {
@@ -985,6 +989,7 @@ export function mountMCQ(
             }
 
 
+            root.style.removeProperty("display");
             state = data;
 
             const s = state.session;
@@ -1127,23 +1132,21 @@ export function mountMCQ(
 
 
             if (home) {
-
-                root.innerHTML = `
-
-                <button type="button">
-
-                    Retry Streak
-
-                </button>
-
-            `;
-
-                find("button").onclick = () => load();
-
+                console.warn("Streak status unavailable", error);
+                root.style.display = "none";
+                clearTimeout(timer);
                 return;
-
             }
 
+            if (action === "mcqStatus" && !state && error.transient) {
+                root.textContent = "MCQ Practice is temporarily unavailable. ";
+                const retry = document.createElement("button");
+                retry.type = "button";
+                retry.textContent = "Try again";
+                retry.onclick = () => load();
+                root.append(retry);
+                return;
+            }
 
             const err = modal(`
 

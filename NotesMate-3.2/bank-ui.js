@@ -89,7 +89,7 @@ export function api(
     const user = firebase.auth.currentUser;
 
 
-    return async (
+    const send = async (
 
         action,
 
@@ -204,31 +204,10 @@ export function api(
             );
 
         } catch (error) {
-
-            if (
-
-                error.name === "TimeoutError" ||
-
-                error.name === "AbortError"
-
-            ) {
-
-                throw new Error(
-
-                    "The server is taking longer than expected. Please retry."
-
-                );
-
-            }
-
-            throw new Error(
-
-                "Unable to connect. Check your internet connection."
-
-            );
-
+            throw Object.assign(new Error(
+                "Connection interrupted. Check your saved progress before trying again."
+            ), { transient: true, cause: error });
         }
-
 
         // Read backend response
 
@@ -266,19 +245,31 @@ export function api(
 
         ) {
 
-            throw new Error(
-
-                json?.error?.message ||
-
-                "Server unavailable. Please retry."
-
-            );
+            throw Object.assign(new Error(
+                json?.error?.message || "NotesMate AI is temporarily unavailable."
+            ), { transient: [502, 503, 504].includes(response.status) });
 
         }
 
 
         return json.result;
 
+    };
+
+    const reads = new Set(["mcqStatus", "examUsage", "notesList", "notesOpen"]);
+    return async (action, body = {}) => {
+        const started = Date.now();
+        for (let attempt = 0; ; attempt++) {
+            try {
+                return await send(action, body);
+            } catch (error) {
+                if (admin || !reads.has(action) || !error.transient ||
+                    attempt >= 3 || Date.now() - started > 60000 ||
+                    navigator.onLine === false) throw error;
+                await new Promise(resolve => setTimeout(resolve,
+                    [2500, 8000, 20000][attempt] + Math.random() * 800));
+            }
+        }
     };
 
 }

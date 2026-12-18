@@ -28,7 +28,7 @@ import {
   question,
   modal
 
-} from "./bank-ui.js?v=43";
+} from "./bank-ui.js?v=43-recovery1";
 
 
 // =====================================================
@@ -1613,7 +1613,7 @@ async function nm72Connect(page) {
 
     nm72Module = await import(
 
-      "./mcq-practice.js?v=73"
+      "./mcq-practice.js?v=73-recovery1"
 
     );
 
