@@ -1,6 +1,4 @@
-import {
-  equations
-} from "	./study.js?v=64";
+import { equations } from "./study.js?v=64";
 // =====================================================
 // NOTESMATE AI QUESTIONS PREDICTOR
 // STUDENT QUESTION BANK SYSTEM
