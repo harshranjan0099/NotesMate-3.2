@@ -1,58 +1,1571 @@
-#nm34BlankPage:has(.n6){max-width:980px;margin:auto;padding-bottom:105px}
-.n6{--edge:var(--sp-border,#393e61);--card:var(--sp-surface,#171b34);color:var(--sp-text,#eef1ff);font:500 15px/1.55 system-ui;overflow-wrap:anywhere}
-.n6 *{box-sizing:border-box;min-width:0}
-.n6 [hidden]{display:none!important}
-.n6 .n6form,.n6 .n6list button{display:grid;gap:16px;background:linear-gradient(135deg,#8864ff18,transparent 65%),var(--card);border:1px solid var(--edge);border-radius:23px;padding:clamp(16px,3vw,30px);color:inherit}
-.n6 .n6eyebrow{font-size:12px;letter-spacing:.12em;font-weight:850;color:#ad97ff}
-.n6 .n6fields,.n6 .n6list{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.n6 .n6row,.n6 .n6top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.n6 .n6row h3{margin:24px 0 16px}
-.n6 .n6form label{font-weight:700}
-.n6 .n6form input{display:block;color:inherit;width:100%;font:400 16px system-ui;background:#8888b010;border:1px solid var(--edge);border-radius:13px;padding:14px;margin-top:7px}
-.n6 .n6form input::placeholder{color:inherit;opacity:.65}
-.n6 .n6form p{margin:0}
-.n6 .n6quota,.n6 small{font-size:13px;opacity:.86}
-.n6 button{cursor:pointer;touch-action:manipulation;min-height:44px;font:700 14px system-ui;color:inherit;background:transparent;border:1px solid var(--edge);border-radius:12px;padding:9px 13px}
-.n6 button:disabled{opacity:.45;cursor:default}
-.n6 .n6primary{border:0;background:linear-gradient(115deg,#8240ed,#4848dc);color:white;padding:15px 24px;box-shadow:0 6px 20px #6235ef35}
-.n6 .n6list button{text-align:left;gap:4px;padding:17px;border-radius:16px;transition:transform .18s}
-.n6 .n6list button:hover{transform:translateY(-2px);border-color:#9573ef}
-.n6 .n6list strong{font-size:18px}
-.n6 .n6list span{margin-top:10px;color:#ae9fff}
-.n6 [role=status]:empty{display:none}
-.n6 [role=status]{font-size:14px}
-.n6 .n6more{margin-top:12px}
-#workspace[data-sp-theme=light] .n6 :is(.n6list span,.n6eyebrow),.n6 .n6reader .n6eyebrow{color:#603dbf}
-.n6 dialog.n6reader{position:fixed;inset:0;margin:auto;width:min(805px,96vw);height:92vh;height:92dvh;max-height:95dvh;max-width:96vw;overflow:auto;overscroll-behavior:contain;border:0;border-radius:21px;background:#fff;color:#1d2844;padding:0;box-shadow:0 25px 80px #05061955}
-.n6 .n6reader::backdrop{background:#03071bd9}
-.n6 .n6top{position:sticky;top:0;z-index:2;padding:9px 12px;gap:4px;background:#171932;color:white;flex-wrap:nowrap}
-.n6 .n6top button{color:white;padding:5px 10px;border-color:#ffffff42;font-size:13px}
-.n6 .n6reader article{padding:clamp(17px,5vw,54px);font:400 clamp(15px,2vw,17px)/1.7 system-ui;border-top:4px solid #8059ec;text-align:left;color:#1d2844}
-.n6 .n6reader h1{font:850 clamp(26px,4vw,40px)/1.14 system-ui;letter-spacing:-.04em;color:#25194e;margin:16px 0 6px}
-.n6 .n6reader h3{font:780 18px/1.4 system-ui;color:#423696;margin:0 0 8px}
-.n6 .n6reader section{margin:22px 0;padding:0;background:transparent;color:#1d2844}
-.n6 .n6reader :is(p,ul){color:inherit;font:inherit;margin:5px 0}
-.n6 .n6reader strong{color:#4b2d9c}
-.n6 .n6reader ul{padding-left:21px}
-.n6 .n6reader li{margin-bottom:8px}
-.n6 .n6reader section:is(.purple,.gold,.mint,.exam){padding:16px;border-radius:14px;background:#f1edff}
-.n6 .n6reader section.gold{background:#fff5d9}
-.n6 .n6reader section.mint{background:#e4faf4}
-.n6 .n6reader section.exam{background:#fff4ea;border:1px solid #ffd7ad}
-.n6 .exam b{display:block;color:#a94608;font-size:12px;margin-top:17px}
-.n6 .n6table{overflow:auto;border:1px solid #e3dcff;border-radius:12px}
-.n6 .n6table table{border-collapse:collapse;width:100%;min-width:385px;color:#242341;background:white;font-size:14px}
-.n6 .n6table :is(th,td){padding:10px;text-align:left;border:1px solid #e3dcff;vertical-align:top;min-width:100px}
-.n6 .n6table th{background:#5233ae;color:white}
-.n6 .n6table th strong{color:inherit}
-.n6 .n6table tr:nth-child(odd){background:#f7f6ff}
-.n6 .n6reader footer{display:block;background:white;color:#5c6382;font:650 12px system-ui;padding:15px 0;border-top:1px solid #ddd}
-@media(max-width:520px){.n6 .n6primary{width:100%}.n6 .n6top button{font-size:12px;padding:4px 7px}}
-@media(prefers-reduced-motion:no-preference){
-.n6 .waiting .n6primary{animation:n6pulse 1s ease-in-out infinite alternate}
-.n6 dialog[open]{animation:n6open .22s ease-out}
-[data-nm-route="ai-notes"] .nm34Icon svg{animation:n6pen 3s ease-in-out infinite!important}
-@keyframes n6open{from{transform:translateY(10px);opacity:0}}
-@keyframes n6pulse{to{opacity:.92}}
-@keyframes n6pen{50%{transform:translateY(-2px) rotate(-6deg)}}
+#nm34BlankPage:has(.n6) {
+    max-width: 980px;
+    margin: auto;
+    padding-bottom: 105px
+}
+
+.n6 {
+    --edge: var(--sp-border, #393e61);
+    --card: var(--sp-surface, #171b34);
+    color: var(--sp-text, #eef1ff);
+    font: 500 15px/1.55 system-ui;
+    overflow-wrap: anywhere
+}
+
+.n6 * {
+    box-sizing: border-box;
+    min-width: 0
+}
+
+.n6 [hidden] {
+    display: none !important
+}
+
+.n6 .n6form,
+.n6 .n6list button {
+    display: grid;
+    gap: 16px;
+    background: linear-gradient(135deg, #8864ff18, transparent 65%), var(--card);
+    border: 1px solid var(--edge);
+    border-radius: 23px;
+    padding: clamp(16px, 3vw, 30px);
+    color: inherit
+}
+
+.n6 .n6eyebrow {
+    font-size: 12px;
+    letter-spacing: .12em;
+    font-weight: 850;
+    color: #ad97ff
+}
+
+.n6 .n6fields,
+.n6 .n6list {
+    display: grid;
+    gap: 13px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr))
+}
+
+.n6 .n6row,
+.n6 .n6top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap
+}
+
+.n6 .n6row h3 {
+    margin: 24px 0 16px
+}
+
+.n6 .n6form label {
+    font-weight: 700
+}
+
+.n6 .n6form input {
+    display: block;
+    color: inherit;
+    width: 100%;
+    font: 400 16px system-ui;
+    background: #8888b010;
+    border: 1px solid var(--edge);
+    border-radius: 13px;
+    padding: 14px;
+    margin-top: 7px
+}
+
+.n6 .n6form input::placeholder {
+    color: inherit;
+    opacity: .65
+}
+
+.n6 .n6form p {
+    margin: 0
+}
+
+.n6 .n6quota,
+.n6 small {
+    font-size: 13px;
+    opacity: .86
+}
+
+.n6 button {
+    cursor: pointer;
+    touch-action: manipulation;
+    min-height: 44px;
+    font: 700 14px system-ui;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    padding: 9px 13px
+}
+
+.n6 button:disabled {
+    opacity: .45;
+    cursor: default
+}
+
+.n6 .n6primary {
+    border: 0;
+    background: linear-gradient(115deg, #8240ed, #4848dc);
+    color: white;
+    padding: 15px 24px;
+    box-shadow: 0 6px 20px #6235ef35
+}
+
+.n6 .n6list button {
+    text-align: left;
+    gap: 4px;
+    padding: 17px;
+    border-radius: 16px;
+    transition: transform .18s
+}
+
+.n6 .n6list button:hover {
+    transform: translateY(-2px);
+    border-color: #9573ef
+}
+
+.n6 .n6list strong {
+    font-size: 18px
+}
+
+.n6 .n6list span {
+    margin-top: 10px;
+    color: #ae9fff
+}
+
+.n6 [role=status]:empty {
+    display: none
+}
+
+.n6 [role=status] {
+    font-size: 14px
+}
+
+.n6 .n6more {
+    margin-top: 12px
+}
+
+#workspace[data-sp-theme=light] .n6 :is(.n6list span, .n6eyebrow),
+.n6 .n6reader .n6eyebrow {
+    color: #603dbf
+}
+
+.n6 dialog.n6reader {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(805px, 96vw);
+    height: 92vh;
+    height: 92dvh;
+    max-height: 95dvh;
+    max-width: 96vw;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 21px;
+    background: #fff;
+    color: #1d2844;
+    padding: 0;
+    box-shadow: 0 25px 80px #05061955
+}
+
+.n6 .n6reader::backdrop {
+    background: #03071bd9
+}
+
+.n6 .n6top {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    padding: 9px 12px;
+    gap: 4px;
+    background: #171932;
+    color: white;
+    flex-wrap: nowrap
+}
+
+.n6 .n6top button {
+    color: white;
+    padding: 5px 10px;
+    border-color: #ffffff42;
+    font-size: 13px
+}
+
+.n6 .n6reader article {
+    padding: clamp(17px, 5vw, 54px);
+    font: 400 clamp(15px, 2vw, 17px)/1.7 system-ui;
+    border-top: 4px solid #8059ec;
+    text-align: left;
+    color: #1d2844
+}
+
+.n6 .n6reader h1 {
+    font: 850 clamp(26px, 4vw, 40px)/1.14 system-ui;
+    letter-spacing: -.04em;
+    color: #25194e;
+    margin: 16px 0 6px
+}
+
+.n6 .n6reader h3 {
+    font: 780 18px/1.4 system-ui;
+    color: #423696;
+    margin: 0 0 8px
+}
+
+.n6 .n6reader section {
+    margin: 22px 0;
+    padding: 0;
+    background: transparent;
+    color: #1d2844
+}
+
+.n6 .n6reader :is(p, ul) {
+    color: inherit;
+    font: inherit;
+    margin: 5px 0
+}
+
+.n6 .n6reader strong {
+    color: #4b2d9c
+}
+
+.n6 .n6reader ul {
+    padding-left: 21px
+}
+
+.n6 .n6reader li {
+    margin-bottom: 8px
+}
+
+.n6 .n6reader section:is(.purple, .gold, .mint, .exam) {
+    padding: 16px;
+    border-radius: 14px;
+    background: #f1edff
+}
+
+.n6 .n6reader section.gold {
+    background: #fff5d9
+}
+
+.n6 .n6reader section.mint {
+    background: #e4faf4
+}
+
+.n6 .n6reader section.exam {
+    background: #fff4ea;
+    border: 1px solid #ffd7ad
+}
+
+.n6 .exam b {
+    display: block;
+    color: #a94608;
+    font-size: 12px;
+    margin-top: 17px
+}
+
+.n6 .n6table {
+    overflow: auto;
+    border: 1px solid #e3dcff;
+    border-radius: 12px
+}
+
+.n6 .n6table table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 385px;
+    color: #242341;
+    background: white;
+    font-size: 14px
+}
+
+.n6 .n6table :is(th, td) {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #e3dcff;
+    vertical-align: top;
+    min-width: 100px
+}
+
+.n6 .n6table th {
+    background: #5233ae;
+    color: white
+}
+
+.n6 .n6table th strong {
+    color: inherit
+}
+
+.n6 .n6table tr:nth-child(odd) {
+    background: #f7f6ff
+}
+
+.n6 .n6reader footer {
+    display: block;
+    background: white;
+    color: #5c6382;
+    font: 650 12px system-ui;
+    padding: 15px 0;
+    border-top: 1px solid #ddd
+}
+
+@media(max-width:520px) {
+    .n6 .n6primary {
+        width: 100%
+    }
+
+    .n6 .n6top button {
+        font-size: 12px;
+        padding: 4px 7px
+    }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    .n6 .waiting .n6primary {
+        animation: n6pulse 1s ease-in-out infinite alternate
+    }
+
+    .n6 dialog[open] {
+        animation: n6open .22s ease-out
+    }
+
+    [data-nm-route="ai-notes"] .nm34Icon svg {
+        animation: n6pen 3s ease-in-out infinite !important
+    }
+
+    @keyframes n6open {
+        from {
+            transform: translateY(10px);
+            opacity: 0
+        }
+    }
+
+    @keyframes n6pulse {
+        to {
+            opacity: .92
+        }
+    }
+
+    @keyframes n6pen {
+        50% {
+            transform: translateY(-2px) rotate(-6deg)
+        }
+    }
+}
+
+/* ==========================================
+   NOTESMATE 6.1
+   PREMIUM HANDWRITTEN NOTEBOOK
+========================================== */
+
+
+/* PREVENT BACKGROUND SCROLL */
+
+html:has(.n6reader[open]),
+html:has(.n7load[open]) {
+
+    overflow: hidden !important;
+
+}
+
+
+/* ==========================================
+   01. PREMIUM LOADING SCREEN
+========================================== */
+
+.n6 dialog.n7load {
+
+    width: min(420px, 92vw);
+
+    padding: 42px 22px;
+
+    margin: auto;
+
+    text-align: center;
+
+    border-radius: 28px;
+
+    border: 1px solid #8468ed;
+
+    background:
+
+        radial-gradient(ellipse at top,
+            #342568,
+            #17172f 65%);
+
+    color: white;
+
+    box-shadow:
+
+        0 25px 80px #03051b90,
+
+        inset 0 0 30px #8154ff15;
+
+    overflow: hidden;
+
+}
+
+.n6 .n7load::backdrop,
+
+.n6 .n6reader::backdrop {
+
+    background: #05071de0;
+
+}
+
+.n7LoaderLogo {
+
+    position: relative;
+
+    display: grid;
+
+    place-items: center;
+
+    width: 86px;
+
+    height: 86px;
+
+    margin: 0 auto 24px;
+
+}
+
+.n7LoaderLogo strong {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 61px;
+
+    height: 61px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(135deg,
+
+            #a756ff,
+
+            #7044ed,
+
+            #356bff);
+
+    font: 900 31px system-ui;
+
+    color: #ffffff;
+
+    box-shadow: 0 0 28px #8755ff65;
+
+}
+
+.n7Orbit {
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    border: 2px solid #ffffff15;
+
+    border-top-color: #c0acff;
+
+    border-right-color: #588aff;
+
+    animation: n7Spin 1.4s linear infinite;
+
+}
+
+@keyframes n7Spin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+#workspace .n6 .n7load h2 {
+
+    color: #ffffff !important;
+
+    font: 850 26px system-ui !important;
+
+    margin: 0 0 24px !important;
+
+    letter-spacing: -.8px;
+
+}
+
+.n7LoaderTrack {
+
+    position: relative;
+
+    width: 85%;
+
+    height: 5px;
+
+    border-radius: 30px;
+
+    background: #ffffff15;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+
+}
+
+.n7LoaderLight {
+
+    width: 45%;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(90deg,
+
+            #8345ff,
+
+            #76ceff,
+
+            #ac7aff);
+
+    animation: n7Loading 1.8s ease-in-out infinite;
+
+}
+
+@keyframes n7Loading {
+
+    from {
+
+        transform: translateX(-110%);
+
+    }
+
+    to {
+
+        transform: translateX(255%);
+
+    }
+
+}
+
+#workspace .n6 .n7load p {
+
+    color: #ffffff !important;
+
+    opacity: 1 !important;
+
+    font: 600 16px/1.6 system-ui !important;
+
+    margin: 22px 0 8px !important;
+
+}
+
+.n7LoaderDots {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 18px;
+
+}
+
+.n7LoaderDots i {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #bda5ff;
+
+    animation: n7Dots 1.3s ease-in-out infinite;
+
+}
+
+.n7LoaderDots i:nth-child(2) {
+
+    animation-delay: .18s;
+
+}
+
+.n7LoaderDots i:nth-child(3) {
+
+    animation-delay: .36s;
+
+}
+
+@keyframes n7Dots {
+
+    0%,
+    100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-6px);
+
+    }
+
+}
+
+
+/* ==========================================
+   02. NOTEBOOK PAPER
+========================================== */
+
+.n6 dialog.n6reader {
+
+    --n7Line: clamp(34px, 4vw, 41px);
+
+    --n7Writing: clamp(22px, 2.7vw, 27px);
+
+    width: min(850px, 96vw);
+
+    height: 94vh;
+
+    height: 94dvh;
+
+    max-height: 96dvh;
+
+    margin: auto;
+
+    padding: 0;
+
+    border-radius: 24px;
+
+    border: 5px solid transparent;
+
+    background:
+
+        linear-gradient(#ffffff,
+            #ffffff) padding-box,
+
+        linear-gradient(135deg,
+            #4536c1,
+            #9586ff,
+            #fff1a9,
+            #6145dc,
+            #8ba4ff) border-box;
+
+    box-shadow:
+
+        0 25px 90px #03051b85,
+
+        0 0 24px #7864ed40;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: none;
+
+    scroll-behavior: auto;
+
+}
+
+
+/* HIDE SCROLLBARS */
+
+.n6reader::-webkit-scrollbar,
+
+.n6table::-webkit-scrollbar,
+
+.eq::-webkit-scrollbar {
+
+    display: none;
+
+    width: 0;
+
+    height: 0;
+
+}
+
+.n6 .n6reader article {
+
+    position: relative;
+
+    min-height: 100%;
+
+    padding: 0 clamp(17px, 4vw, 46px) 22px;
+
+    background: #ffffff;
+
+    border: 0;
+
+    color: #121d3d;
+
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================
+   03. CLOSE BUTTON
+========================================== */
+
+.n6 .n6reader .n7close {
+
+    position: sticky;
+
+    display: block;
+
+    top: 7px;
+
+    z-index: 20;
+
+    width: 40px;
+
+    height: 40px;
+
+    min-height: 40px;
+
+    margin: 0 7px -40px auto;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+    border: 1px solid #d7d3f5;
+
+    background: #ffffff;
+
+    color: #332477;
+
+    font: 700 25px/1 system-ui;
+
+    box-shadow: 0 3px 12px #33247715;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+/* ==========================================
+   04. NOTESMATE PREMIUM BRANDING
+========================================== */
+
+.n7brand {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 21px 0;
+
+    background:
+
+        radial-gradient(ellipse at 0% 0%,
+            #dcd8ff,
+            transparent 43%),
+
+        radial-gradient(ellipse at 100% 0%,
+            #dcd8ff,
+            transparent 43%);
+
+    overflow: hidden;
+
+}
+
+.n7BrandGroup {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    z-index: 2;
+
+}
+
+.n7BrandGroup svg {
+
+    width: 48px;
+
+    height: 43px;
+
+    flex-shrink: 0;
+
+}
+
+.n7BrandGroup span {
+
+    font-family: system-ui, sans-serif !important;
+
+    font-size: clamp(23px, 4vw, 33px) !important;
+
+    font-weight: 900 !important;
+
+    line-height: 1 !important;
+
+    color: #241778 !important;
+
+    letter-spacing: -1.5px !important;
+
+}
+
+.n7brand::before,
+
+.n7brand::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 37%;
+
+    height: 75px;
+
+    border-radius: 50%;
+
+    border-top: 1px solid #7769df50;
+
+    box-shadow:
+
+        0 -4px #7769df16,
+
+        0 -8px #7769df14,
+
+        0 -12px #7769df12,
+
+        0 -16px #7769df10,
+
+        0 -20px #7769df09;
+
+    pointer-events: none;
+
+}
+
+.n7brand::before {
+
+    left: -12%;
+
+    top: 40px;
+
+    transform: rotate(20deg);
+
+}
+
+.n7brand::after {
+
+    right: -12%;
+
+    top: 40px;
+
+    transform: rotate(-20deg);
+
+}
+
+
+/* GOLDEN DECORATIVE LINE */
+
+.n7Divider {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    color: #ae8629;
+
+    font-size: 10px;
+
+}
+
+.n7Divider::before,
+
+.n7Divider::after {
+
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: #c6a65a;
+
+}
+
+
+/* ==========================================
+   05. TOPIC AND DATE
+========================================== */
+
+.n7meta {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px 24px;
+
+    padding: 13px 0 25px;
+
+}
+
+.n7TopicBox,
+
+.n7DateBox {
+
+    display: flex;
+
+    align-items: baseline;
+
+    gap: 10px;
+
+}
+
+.n7TopicBox {
+
+    flex: 1 1 190px;
+
+}
+
+.n7DateBox {
+
+    flex-shrink: 0;
+
+}
+
+.n7meta b {
+
+    font: 800 12px system-ui;
+
+    color: #332765;
+
+    letter-spacing: 1.5px;
+
+}
+
+.n7meta span {
+
+    flex: 1;
+
+    padding: 0 7px 3px;
+
+    border-bottom: 1px solid #676e9c;
+
+    color: #142350 !important;
+
+    font: 700 23px/1.3 "Caveat", cursive !important;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==========================================
+   06. HANDWRITTEN FONT AND RULED LINES
+========================================== */
+
+html body #workspace .n6reader article .n7Content {
+
+    font-family: "Caveat", cursive !important;
+
+    color: #101b3a !important;
+
+    opacity: 1 !important;
+
+}
+
+html body #workspace .n6reader article .n7Content :is(p,
+
+    li,
+
+    td,
+
+    th,
+
+    h3,
+
+    .exam b) {
+
+    font-family: "Caveat", cursive !important;
+
+    font-size: var(--n7Writing) !important;
+
+    font-weight: 600 !important;
+
+    line-height: var(--n7Line) !important;
+
+    color: #101b3a !important;
+
+    opacity: 1 !important;
+
+    -webkit-text-fill-color: currentColor !important;
+
+    letter-spacing: 0 !important;
+
+    white-space: pre-line;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* EXACT LINE SPACING */
+
+html body #workspace .n6reader article .n7Content :is(p, li, h3) {
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    background-image:
+
+        linear-gradient(transparent calc(100% - 5px),
+
+            #aebfda calc(100% - 5px),
+
+            #aebfda calc(100% - 4px),
+
+            transparent calc(100% - 4px));
+
+    background-size:
+
+        100% var(--n7Line);
+
+    background-repeat: repeat-y;
+
+}
+
+
+/* SECTION HEADINGS */
+
+html body #workspace .n6reader article .n7Content h3 {
+
+    color: #39238c !important;
+
+    font-size: calc(var(--n7Writing) + 3px) !important;
+
+    font-weight: 700 !important;
+
+}
+
+
+/* HIGHLIGHTED WORDS */
+
+html body #workspace .n6reader article .n7Content strong {
+
+    color: #36218a !important;
+
+    font-family: "Caveat", cursive !important;
+
+    font-weight: 700 !important;
+
+    font-size: inherit !important;
+
+    opacity: 1 !important;
+
+}
+
+
+/* SECTION ALIGNMENT */
+
+html body #workspace .n6reader article .n7Content section {
+
+    margin: 0 0 var(--n7Line) !important;
+
+    padding: 0 !important;
+
+    border-radius: 0 !important;
+
+    color: #101b3a !important;
+
+}
+
+html body #workspace .n6reader article .n7Content ul {
+
+    margin: 0 !important;
+
+    padding-left: 23px !important;
+
+}
+
+html body #workspace .n6reader article .n7Content li::marker {
+
+    color: #5330b7;
+
+}
+
+
+/* DEFINITION */
+
+html body #workspace .n6reader article .n7Content .purple {
+
+    background-color: #f3f0ff !important;
+
+}
+
+
+/* REMEMBER THIS */
+
+html body #workspace .n6reader article .n7Content .gold {
+
+    background-color: #fff6d9 !important;
+
+}
+
+html body #workspace .n6reader article .n7Content .gold p {
+
+    color: #362407 !important;
+
+    opacity: 1 !important;
+
+}
+
+html body #workspace .n6reader article .n7Content .gold h3 {
+
+    color: #8b4b00 !important;
+
+}
+
+
+/* EXAMPLES */
+
+html body #workspace .n6reader article .n7Content .mint {
+
+    background-color: #e9faf2 !important;
+
+}
+
+
+/* EXAM QUESTIONS */
+
+html body #workspace .n6reader article .n7Content .exam {
+
+    background-color: #fff3e8 !important;
+
+}
+
+html body #workspace .n6reader article .n7Content .exam b {
+
+    display: block;
+
+    color: #a04308 !important;
+
+    font-weight: 700 !important;
+
+    margin-top: 15px;
+
+}
+
+
+/* ==========================================
+   07. PREMIUM TABLE
+========================================== */
+
+.n6 .n6reader .n6table {
+
+    width: 100%;
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+
+    border-radius: 12px;
+
+    border: 1px solid #c7c7ec;
+
+    margin-bottom: var(--n7Line);
+
+}
+
+.n6 .n6reader .n6table table {
+
+    width: 100%;
+
+    min-width: 420px;
+
+    border-collapse: collapse;
+
+}
+
+html body #workspace .n6reader article .n7Content table th {
+
+    background: #e4e2ff !important;
+
+    color: #28196c !important;
+
+    font-weight: 700 !important;
+
+}
+
+html body #workspace .n6reader article .n7Content table td {
+
+    color: #101b3a !important;
+
+}
+
+.n6 .n6reader .n6table td,
+
+.n6 .n6reader .n6table th {
+
+    padding: 10px 13px !important;
+
+    border: 1px solid #c7cfeb;
+
+    vertical-align: top;
+
+}
+
+
+/* ==========================================
+   08. BOTTOM RIGHT PAGE BUTTON
+========================================== */
+
+.n6 .n6reader .n7nav {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    width: 100%;
+
+    padding-top: 15px;
+
+    margin-top: 12px;
+
+    border-top: 1px solid #c7a354;
+
+}
+
+.n6 .n7nav button {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 43px;
+
+    padding: 10px 21px;
+
+    border-radius: 13px;
+
+    border: 1px solid #8671e9;
+
+    background: linear-gradient(125deg,
+
+            #7140db,
+
+            #394acf);
+
+    color: #ffffff !important;
+
+    font: 700 14px system-ui !important;
+
+    box-shadow: 0 4px 14px #4f46e535;
+
+    cursor: pointer;
+
+    transition: transform .2s ease;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+.n6 .n7nav button:active {
+
+    transform: scale(.93);
+
+}
+
+
+/* ==========================================
+   09. MATHEMATICAL EQUATIONS
+========================================== */
+
+.eq {
+
+    color: #111c44 !important;
+
+    font-size: 1em;
+
+    white-space: normal;
+
+    overflow-wrap: normal;
+
+    opacity: 1 !important;
+
+}
+
+.eq.wide {
+
+    display: block !important;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    overflow-x: auto;
+
+    padding: 12px 9px;
+
+    margin: 8px 0;
+
+    background: #f3f4ff;
+
+    border-left: 3px solid #7956db;
+
+    border-radius: 9px;
+
+    scrollbar-width: none;
+
+}
+
+.eq math {
+
+    font-size: 1em;
+
+    color: #121b48;
+
+}
+
+.eq.wide math {
+
+    width: max-content;
+
+    margin: auto;
+
+}
+
+.eq math :is(mi, mn, mtext) {
+
+    font-family:
+
+        "Caveat",
+
+        "Cambria Math",
+
+        serif;
+
+    font-weight: 600;
+
+}
+
+
+/* ==========================================
+   10. PREDICTOR AND REVISION ANSWERS
+========================================== */
+
+:is(.nm42Paper, .nmReview) .qbPage :is(summary,
+
+    h4,
+
+    .qbAnswer p,
+
+    .qbAnswer li,
+
+    .qbAnswer td) {
+
+    font-family: "Caveat", cursive !important;
+
+    font-size: clamp(21px, 2.7vw, 26px) !important;
+
+    font-weight: 600 !important;
+
+    line-height: 1.5 !important;
+
+    color: #111d40 !important;
+
+    opacity: 1 !important;
+
+}
+
+:is(.nm42Paper, .nmReview) .qbAnswer strong {
+
+    font-family: "Caveat", cursive !important;
+
+    color: #382589 !important;
+
+    font-weight: 700 !important;
+
+}
+
+:is(.nm42Paper, .nmReview) {
+
+    scrollbar-width: none;
+
+}
+
+:is(.nm42Paper, .nmReview)::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+
+/* ==========================================
+   11. MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .n6 dialog.n6reader {
+
+        --n7Line: 34px;
+
+        --n7Writing: 22px;
+
+        width: 97vw;
+
+        height: 95dvh;
+
+        border-width: 3px;
+
+        border-radius: 17px;
+
+    }
+
+    .n6 .n6reader article {
+
+        padding-inline: 16px;
+
+    }
+
+    .n7brand {
+
+        padding: 19px 0;
+
+    }
+
+    .n7BrandGroup svg {
+
+        width: 39px;
+
+        height: 35px;
+
+    }
+
+    .n7BrandGroup span {
+
+        font-size: 23px !important;
+
+    }
+
+    .n7meta {
+
+        gap: 9px;
+
+        padding: 12px 0 20px;
+
+    }
+
+    .n7meta b {
+
+        font-size: 10px;
+
+        letter-spacing: .7px;
+
+    }
+
+    .n7meta span {
+
+        font-size: 19px !important;
+
+        padding-inline: 3px;
+
+    }
+
+    .n7TopicBox {
+
+        flex: 1 1 130px;
+
+    }
+
+    .n7TopicBox,
+
+    .n7DateBox {
+
+        gap: 5px;
+
+    }
+
+    .n6 .n6reader .n7close {
+
+        width: 34px;
+
+        height: 34px;
+
+        min-height: 34px;
+
+        margin-bottom: -34px;
+
+        font-size: 21px;
+
+    }
+
+    .n6 .n7nav button {
+
+        min-height: 42px;
+
+        font-size: 13px !important;
+
+    }
+
+    .eq.wide {
+
+        padding: 10px 6px;
+
+    }
+
+}
+
+
+/* ==========================================
+   12. REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .n7Orbit,
+
+    .n7LoaderLight,
+
+    .n7LoaderDots i {
+
+        animation: none !important;
+
+    }
+
 }

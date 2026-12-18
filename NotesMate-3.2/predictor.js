@@ -1,3 +1,6 @@
+import {
+  equations
+} from "./study.js?v=61";
 // =====================================================
 // NOTESMATE AI QUESTIONS PREDICTOR
 // STUDENT QUESTION BANK SYSTEM
@@ -606,9 +609,9 @@ function nm34RenderBlankPage(page) {
     const session = getSession();
     const live = () => !!session && session === activeSession && session.user === auth.currentUser;
     host.textContent = "Opening Notes…";
-    import("./notes-generator.js?v=60").then(({mountNotes})=>{
-      if (host.isConnected && live()) mountNotes(host,session,live);
-    }).catch(()=>{host.textContent="Notes could not load. Refresh the page.";});
+    import("./notes-generator.js?v=61").then(({ mountNotes }) => {
+      if (host.isConnected && live()) mountNotes(host, session, live);
+    }).catch(() => { host.textContent = "Notes could not load. Refresh the page."; });
   }
 
 }
@@ -2339,6 +2342,9 @@ function render(page) {
       );
 
       page.classList.add("nm42QuestionCard");
+      /* NOTESMATE 6.1 MATHEMATICAL RENDERING */
+
+      equations(page);
 
       page.style.setProperty(
 
@@ -3747,7 +3753,9 @@ async function library(
           true
 
         );
+        /* REVISION EQUATION FORMATTING */
 
+        equations(page);
         if (!model.answer) {
 
           el(
