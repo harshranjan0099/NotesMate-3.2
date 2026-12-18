@@ -1,0 +1,773 @@
+/* ==========================================
+   NOTESMATE V7.5
+   LUXURY HEADER SYSTEM
+========================================== */
+
+
+/* ==========================================
+   01. RESPONSIVE HEADER
+========================================== */
+
+html body:has(#workspace:not([hidden])) header.nm-header {
+
+    --pad: clamp(10px, 2vw, 26px);
+
+    --step: 51px;
+
+    --hit: 43px;
+
+    --bw: clamp(122px, 12vw, 154px);
+
+    padding-inline: var(--pad) !important;
+
+    box-sizing: border-box !important;
+
+}
+
+
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions {
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: flex-end !important;
+
+    gap: 6px !important;
+
+    margin-left: auto !important;
+
+}
+
+
+/* ==========================================
+   02. LEFT HEADER CONTROLS
+========================================== */
+
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions button:nth-child(n):is(#spHeaderSettings,
+
+    #nm64Fullscreen:not([hidden]),
+
+    #nm73Refresh) {
+
+    position: absolute !important;
+
+    top: 50% !important;
+
+    transform: translateY(-50%) !important;
+
+    width: var(--hit) !important;
+
+    height: var(--hit) !important;
+
+    min-width: 0 !important;
+
+    padding: 0 !important;
+
+    left: calc(var(--pad) + var(--slot) * var(--step)) !important;
+
+}
+
+
+#spHeaderSettings {
+
+    --slot: 0;
+
+}
+
+#nm64Fullscreen {
+
+    --slot: 1;
+
+}
+
+#nm73Refresh {
+
+    --slot: 2;
+
+}
+
+
+#workspaceHeader .sp-header-actions:not( :has(#nm64Fullscreen:not([hidden]))) #nm73Refresh {
+
+    --slot: 1;
+
+}
+
+
+/* ==========================================
+   03. NOTIFICATION BELL
+========================================== */
+
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions #spNotificationBtn {
+
+    width: var(--hit) !important;
+
+    height: 40px !important;
+
+    order: 9 !important;
+
+    flex-shrink: 0 !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+#workspaceHeader #spNotificationBtn svg {
+
+    transition: transform .25s ease;
+
+}
+
+@media (hover: hover) {
+
+    #workspaceHeader #spNotificationBtn:hover svg {
+
+        transform: rotate(-10deg);
+
+    }
+
+}
+
+
+/* ==========================================
+   04. PREMIUM MEMBERSHIP BADGE
+========================================== */
+
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions #nmMember[data-luxury] {
+
+    order: 10 !important;
+
+    width: var(--bw) !important;
+
+    height: calc(var(--bw) / 3) !important;
+
+    min-width: 0 !important;
+
+    min-height: 0 !important;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    flex-shrink: 0 !important;
+
+    position: relative !important;
+
+    inset: auto !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    overflow: visible !important;
+
+    isolation: isolate !important;
+
+    animation: none !important;
+
+    transform: none !important;
+
+    cursor: pointer !important;
+
+    pointer-events: auto !important;
+
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+
+/* REMOVE OLD DECORATIONS */
+
+html body #workspaceHeader #nmMember[data-luxury]::before,
+
+html body #workspaceHeader #nmMember[data-luxury]::after {
+
+    content: none !important;
+
+    display: none !important;
+
+}
+
+
+/* ==========================================
+   05. ORIGINAL BADGE ART
+========================================== */
+
+html body #workspaceHeader #nmMember[data-luxury] svg.nm75Art {
+
+    display: block !important;
+
+    position: relative !important;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    max-width: none !important;
+
+    max-height: none !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+    flex: none !important;
+
+    overflow: visible !important;
+
+    transform: none;
+
+    animation: none !important;
+
+    pointer-events: none !important;
+
+    transition:
+
+        transform .3s ease,
+
+        filter .3s ease;
+
+}
+
+
+/* ==========================================
+   06. PLAN SPECIFIC GLOW
+========================================== */
+
+#workspaceHeader #nmMember[data-luxury="lite"] .nm75Art {
+
+    filter:
+
+        drop-shadow(0 0 5px #17db8c38) drop-shadow(0 3px 9px #0fd59116);
+
+}
+
+
+#workspaceHeader #nmMember[data-luxury="pro"] .nm75Art {
+
+    filter:
+
+        drop-shadow(0 0 6px #ffb32640) drop-shadow(0 3px 12px #ff841b1f);
+
+}
+
+
+#workspaceHeader #nmMember[data-luxury="ultra"] .nm75Art {
+
+    filter:
+
+        drop-shadow(0 0 7px #b052ff55) drop-shadow(0 3px 14px #8c32ff28);
+
+}
+
+
+/* ==========================================
+   07. ANIMATED METALLIC BORDER
+========================================== */
+
+.nm75Border {
+
+    animation:
+
+        nm75BorderTravel 4.8s linear infinite;
+
+}
+
+.nm75BorderSecond {
+
+    animation-delay: -2.4s;
+
+}
+
+
+#nmMember[data-luxury="ultra"] .nm75Border {
+
+    animation-duration: 3.9s;
+
+}
+
+#nmMember[data-luxury="ultra"] .nm75BorderSecond {
+
+    animation-delay: -1.95s;
+
+}
+
+
+@keyframes nm75BorderTravel {
+
+    from {
+
+        stroke-dashoffset: 0;
+
+    }
+
+    to {
+
+        stroke-dashoffset: -1000;
+
+    }
+
+}
+
+
+/* ==========================================
+   08. CROWN JEWEL SPARKLES
+========================================== */
+
+.nm75Spark {
+
+    transform-box: fill-box;
+
+    transform-origin: center;
+
+    opacity: 0;
+
+    animation:
+
+        nm75JewelSparkle 3.6s ease-in-out var(--delay) infinite;
+
+}
+
+
+@keyframes nm75JewelSparkle {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            scale(.25) rotate(0deg);
+
+    }
+
+    10% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.25) rotate(28deg);
+
+    }
+
+    18% {
+
+        opacity: .5;
+
+        transform:
+            scale(.8) rotate(38deg);
+
+    }
+
+    25% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.1) rotate(45deg);
+
+    }
+
+    38% {
+
+        opacity: 0;
+
+        transform:
+            scale(.25) rotate(65deg);
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            scale(.25) rotate(65deg);
+
+    }
+
+}
+
+
+/* ==========================================
+   09. ULTRA CROWN ROTATING BASE
+========================================== */
+
+.nm75BaseRotation {
+
+    animation:
+
+        nm75BaseOrbit 2.7s linear infinite;
+
+}
+
+.nm75BaseSecond {
+
+    animation-delay: -1.35s;
+
+}
+
+@keyframes nm75BaseOrbit {
+
+    from {
+
+        stroke-dashoffset: 0;
+
+    }
+
+    to {
+
+        stroke-dashoffset: -1000;
+
+    }
+
+}
+
+
+/* ==========================================
+   10. LITE WING ANIMATION
+========================================== */
+
+.nm75Wing {
+
+    transform-box: view-box;
+
+    transform-origin: 11% 82%;
+
+    animation:
+
+        nm75WingMovement 3.2s ease-in-out infinite;
+
+}
+
+
+@keyframes nm75WingMovement {
+
+    0%,
+    100% {
+
+        transform:
+            rotate(0deg) scale(1);
+
+        opacity: .8;
+
+    }
+
+    50% {
+
+        transform:
+            rotate(-1.6deg) scale(1.018);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+.nm75WingLight {
+
+    animation:
+
+        nm75WingReflection 3.8s ease-in-out infinite;
+
+}
+
+
+@keyframes nm75WingReflection {
+
+    0%,
+    12% {
+
+        transform:
+            translateX(0) skewX(-20deg);
+
+    }
+
+    65%,
+    100% {
+
+        transform:
+            translateX(1700px) skewX(-20deg);
+
+    }
+
+}
+
+
+/* ==========================================
+   11. PREMIUM TEXT SHIMMER
+========================================== */
+
+.nm75TextLight {
+
+    animation:
+
+        nm75TextReflection 4.2s ease-in-out infinite;
+
+}
+
+
+#nmMember[data-luxury="ultra"] .nm75TextLight {
+
+    animation-duration: 3.7s;
+
+}
+
+
+#nmMember[data-luxury="lite"] .nm75TextLight {
+
+    animation-duration: 4.8s;
+
+}
+
+
+@keyframes nm75TextReflection {
+
+    0%,
+    12% {
+
+        transform:
+            translateX(900px) skewX(-20deg);
+
+        opacity: 0;
+
+    }
+
+    25% {
+
+        opacity: 1;
+
+    }
+
+    58% {
+
+        opacity: 1;
+
+    }
+
+    72%,
+    100% {
+
+        transform:
+            translateX(2900px) skewX(-20deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* ==========================================
+   12. DESKTOP HOVER
+========================================== */
+
+@media (hover: hover) {
+
+    html body #workspaceHeader #nmMember[data-luxury]:hover svg.nm75Art {
+
+        transform: scale(1.045);
+
+    }
+
+}
+
+html body #workspaceHeader #nmMember[data-luxury]:active svg.nm75Art {
+
+    transform: scale(.96);
+
+}
+
+
+/* ==========================================
+   13. TABLET AND LAPTOP BRAND
+========================================== */
+
+@media (min-width: 768px) {
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo {
+
+        display: flex !important;
+
+        align-items: center !important;
+
+        justify-content: center !important;
+
+        font-size:
+            clamp(20px, 2vw, 27px) !important;
+
+        letter-spacing: -.9px !important;
+
+        white-space: nowrap !important;
+
+    }
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo span {
+
+        display: inline !important;
+
+    }
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo b {
+
+        margin-right: 9px !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   14. MOBILE RESPONSIVE HEADER
+========================================== */
+
+@media (max-width: 767px) {
+
+    html body:has(#workspace:not([hidden])) header.nm-header {
+
+        --pad: 6px;
+
+        --hit: clamp(34px, 10vw, 41px);
+
+        --step: calc(var(--hit) + 3px);
+
+        --bw: clamp(80px, 26vw, 122px);
+
+    }
+
+
+    /* CENTER N. LOGO ONLY */
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo {
+
+        font-size: 0 !important;
+
+        letter-spacing: 0 !important;
+
+        position: absolute !important;
+
+        left: 50% !important;
+
+        top: 50% !important;
+
+        transform:
+            translate(-50%, -50%) !important;
+
+        display: flex !important;
+
+        align-items: center !important;
+
+        justify-content: center !important;
+
+        gap: 0 !important;
+
+    }
+
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo span {
+
+        display: none !important;
+
+    }
+
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo b {
+
+        margin: 0 !important;
+
+        font-size: 19px !important;
+
+        width: 34px !important;
+
+        height: 34px !important;
+
+        border-radius: 11px !important;
+
+    }
+
+
+    html body #workspaceHeader #spNotificationBtn svg {
+
+        width: 19px !important;
+
+        height: 19px !important;
+
+    }
+
+
+    html body #workspaceHeader #nm73Refresh svg,
+
+    html body #workspaceHeader #nm64Fullscreen svg {
+
+        width: 17px !important;
+
+        height: 17px !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   15. EXTRA SMALL DEVICES
+========================================== */
+
+@media (max-width: 340px) {
+
+    html body:has(#workspace:not([hidden])) header.nm-header {
+
+        --pad: 5px;
+
+        --hit: 32px;
+
+        --step: 34px;
+
+        --bw: 80px;
+
+    }
+
+}
+
+
+/* ==========================================
+   16. REDUCED MOTION SUPPORT
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nm75Border,
+
+    .nm75Spark,
+
+    .nm75BaseRotation,
+
+    .nm75Wing,
+
+    .nm75WingLight,
+
+    .nm75TextLight {
+
+        animation: none !important;
+
+    }
+
+}
