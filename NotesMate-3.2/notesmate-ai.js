@@ -9,7 +9,7 @@
 ================================ */
 
 const AI_ICONS = {
- notes: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="15" height="18" rx="3"/><path d="M7 8h5M7 12h3M11 18l1-4 8-8 2 2-8 8z"/></svg>',
+    notes: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="15" height="18" rx="3"/><path d="M7 8h5M7 12h3M11 18l1-4 8-8 2 2-8 8z"/></svg>',
 
     predictor: `
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -68,7 +68,7 @@ const AI_ICONS = {
 ================================ */
 
 const AI_FEATURES = [
-    {id:"notes",title:"AI Notes Generator",description:"Build a two-page study guide with key concepts and three exam questions.",tags:["2 pages","Quick revision","Exam practice"],available:true},
+    { id: "notes", title: "AI Notes Generator", description: "Build a two-page study guide with key concepts and three exam questions.", tags: ["2 pages", "Quick revision", "Exam practice"], available: true },
 
     {
         id: "predictor",
@@ -90,18 +90,22 @@ const AI_FEATURES = [
     {
         id: "practice",
 
-        title: "AI Question Practice",
+        title: "AI MCQ Practice",
 
         description:
-            "Strengthen your concepts with fresh daily MCQs, instant explanations and study streaks.",
+            "Challenge yourself with exam-oriented MCQs, instant results and daily study streaks.",
 
         tags: [
-            "20 Daily MCQs",
-            "Explanations",
-            "Streaks"
+
+            "4 Difficulty Modes",
+
+            "Instant Result",
+
+            "Daily Streak"
+
         ],
 
-        available: false
+        available: true
     },
 
     {
@@ -222,12 +226,32 @@ ${feature.id === "practice"
                         <button
                             type="button"
                             class="nmai-action"
-                            id="${feature.id === 'notes' ? 'openN6Notes' : 'openAIPredictor'}"
+                            id="${feature.id === "notes"
+
+                ? "openN6Notes"
+
+                : feature.id === "practice"
+
+                    ? "openN72MCQ"
+
+                    : "openAIPredictor"
+
+            }"
                             aria-expanded="false"
                             aria-controls="nmPredictorPanel"
                         >
 
-                            ${feature.id === 'notes' ? 'Generate Notes' : 'Open Predictor'}
+                            ${feature.id === "notes"
+
+                ? "Generate Notes"
+
+                : feature.id === "practice"
+
+                    ? "Start Practice"
+
+                    : "Open Predictor"
+
+            }
 
                             ${AI_ICONS.arrow}
 
@@ -351,11 +375,56 @@ function initialiseAIWorkspace() {
     );
 
     initialisePredictorPreview();
-    const notesButton=workspace.querySelector("#openN6Notes");
+    const notesButton = workspace.querySelector("#openN6Notes");
     notesButton.removeAttribute("aria-controls");
     notesButton.removeAttribute("aria-expanded");
-    notesButton.onclick=()=>window.dispatchEvent(new CustomEvent("nm:visit",{detail:"ai-notes"}));
+    notesButton.onclick = () => window.dispatchEvent(new CustomEvent("nm:visit", { detail: "ai-notes" }));
+    /* ==========================================
+       NOTESMATE V7.2
+       OPEN AI MCQ PRACTICE
+    ========================================== */
 
+    const mcqButton = workspace.querySelector(
+
+        "#openN72MCQ"
+
+    );
+
+    if (mcqButton) {
+
+        mcqButton.removeAttribute(
+
+            "aria-controls"
+
+        );
+
+        mcqButton.removeAttribute(
+
+            "aria-expanded"
+
+        );
+
+        mcqButton.onclick = () => {
+
+            window.dispatchEvent(
+
+                new CustomEvent(
+
+                    "nm:visit",
+
+                    {
+
+                        detail: "ai-mcq"
+
+                    }
+
+                )
+
+            );
+
+        };
+
+    }
 }
 
 /* ================================

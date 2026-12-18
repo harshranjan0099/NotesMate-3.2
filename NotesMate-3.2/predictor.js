@@ -1497,6 +1497,8 @@ onAuthStateChanged(
 
       activeSession = null;
 
+      nm72Connect("logout");
+
       return;
 
     }
@@ -1506,7 +1508,21 @@ onAuthStateChanged(
 
     if (!session) return;
 
+    /* INITIALISE MCQ AFTER LOGIN */
 
+    if (
+
+      workspace &&
+
+      !workspace.hidden &&
+
+      typeof nm72Connect === "function"
+
+    ) {
+
+      nm72Connect(currentRoute());
+
+    }
     /* PRELOAD AI USAGE */
 
     if (!session.nm41Usage) {
@@ -1544,7 +1560,106 @@ onAuthStateChanged(
    NOTESMATE 3.5
    UNIFIED NAVIGATION
 ========================================== */
+/* ==========================================
+   NOTESMATE V7.2
+   MCQ AND HOME STREAK INTEGRATION
+========================================== */
 
+let nm72RouteVersion = 0;
+
+let nm72Module = null;
+
+async function nm72Connect(page) {
+
+  const version = ++nm72RouteVersion;
+
+  if (nm72Module) {
+
+    nm72Module.mountMCQ(
+
+      "cleanup",
+
+      null,
+
+      () => false
+
+    );
+
+  }
+
+  if (
+
+    page !== "all" &&
+
+    page !== "ai-mcq"
+
+  ) return;
+
+  const session = getSession();
+
+  if (!session) return;
+
+  const live = () => (
+
+    version === nm72RouteVersion &&
+
+    session === activeSession &&
+
+    session.user === auth.currentUser
+
+  );
+
+  try {
+
+    nm72Module = await import(
+
+      "./mcq-practice.js?v=72"
+
+    );
+
+    if (!live()) return;
+
+    nm72Module.mountMCQ(
+
+      page,
+
+      session,
+
+      live
+
+    );
+
+  } catch (error) {
+
+    console.error(
+
+      "NotesMate MCQ module error",
+
+      error
+
+    );
+
+    if (page === "ai-mcq" && live()) {
+
+      const host = document.querySelector(
+
+        "#nm34BlankPage .nm34FutureContent"
+
+      );
+
+      if (host) {
+
+        host.textContent =
+
+          "MCQ Practice could not load. Please refresh.";
+
+      }
+
+    }
+
+  }
+
+}
 function nm34HandleRoute(page) {
   /* RESET REVISION FOLDER ON NAVIGATION */
 
@@ -1620,6 +1735,10 @@ function nm34HandleRoute(page) {
   nm34RenderBlankPage(page);
 
   nm34UpdateNavigation(page);
+
+  /* MCQ AND HOME STREAK */
+
+  nm72Connect(page);
 
   if (page === "logout") return;
 

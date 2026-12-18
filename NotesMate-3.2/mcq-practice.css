@@ -1,0 +1,1288 @@
+/* ==========================================
+   NOTESMATE V7.2
+   PREMIUM MCQ PRACTICE
+========================================== */
+
+.m7 {
+
+    --v: var(--sp-text, #f5f5ff);
+
+    --bg: var(--sp-surface, #161b34);
+
+    --line: var(--sp-border, #3b4163);
+
+    color: var(--v);
+
+    max-width: 860px;
+
+    margin: auto;
+
+    scroll-margin-top: 100px;
+
+    line-height: 1.5;
+
+    min-width: 0;
+
+}
+
+.m7 * {
+
+    box-sizing: border-box;
+
+    min-width: 0;
+
+}
+
+.m7 button,
+.m7 input[type="text"],
+.m7 label span {
+
+    font: inherit;
+
+    color: inherit;
+
+    padding: 12px 15px;
+
+    border: 1px solid var(--line);
+
+    border-radius: 14px;
+
+    background: var(--bg);
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+
+}
+
+.m7 button:disabled {
+
+    cursor: default;
+
+}
+
+.m7 button:focus-visible,
+.m7 input:focus-visible+span {
+
+    outline: 3px solid #9178ff;
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==========================================
+   01. HOMEPAGE FIRE STREAK
+========================================== */
+
+.m7.mHome {
+
+    margin: 0 0 0 auto;
+
+    flex: none;
+
+}
+
+.m7 button.mStreak {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    text-align: left;
+
+    padding: 10px 16px;
+
+    border: 1px solid #f6a54c99;
+
+    border-radius: 19px;
+
+    background:
+        linear-gradient(115deg,
+            #f8801724,
+            transparent),
+        var(--bg);
+
+    box-shadow:
+        0 4px 18px #fa823012,
+        inset 0 1px 0 #ffffff0d;
+
+}
+
+.mFire {
+
+    display: inline-block;
+
+    font-size: 32px;
+
+    transform-origin: 50% 95%;
+
+    filter: drop-shadow(0 0 6px #ff851d66);
+
+}
+
+.m7 .mStreak b {
+
+    font-weight: 800;
+
+    letter-spacing: -.3px;
+
+}
+
+.m7 small,
+.m7 progress {
+
+    display: block;
+
+}
+
+.m7 progress {
+
+    width: 100%;
+
+    height: 7px;
+
+    margin-top: 6px;
+
+    accent-color: #946bff;
+
+    border: 0;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+}
+
+.m7 .mStreak progress {
+
+    accent-color: #ff9032;
+
+}
+
+.m7 progress::-webkit-progress-bar {
+
+    background: #8888bc30;
+
+    border-radius: 20px;
+
+}
+
+.m7 progress::-webkit-progress-value {
+
+    background:
+        linear-gradient(90deg,
+            #8254ed,
+            #7189ff);
+
+    border-radius: 20px;
+
+}
+
+.m7 .mStreak progress::-webkit-progress-value {
+
+    background:
+        linear-gradient(90deg,
+            #ff5b22,
+            #ffb52c);
+
+}
+
+
+/* ==========================================
+   02. MAIN PANELS
+========================================== */
+
+.mHead,
+.mNav,
+.mQuestionTop {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+}
+
+.mHead,
+.mBody,
+.m7.mPopup {
+
+    background: var(--bg);
+
+    border: 1px solid var(--line);
+
+    border-radius: 22px;
+
+    padding: clamp(14px, 3vw, 28px);
+
+}
+
+.mBody {
+
+    margin: 16px 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+.m7 .mUsage {
+
+    text-align: right;
+
+}
+
+.m7 .mUsage b {
+
+    font-size: 14px;
+
+}
+
+.m7 .mUsage small {
+
+    margin-top: 5px;
+
+}
+
+.mEyebrow {
+
+    color: #ae93ff;
+
+    font-size: 12px;
+
+    font-weight: 850;
+
+    letter-spacing: .15em;
+
+}
+
+.m7 h2 {
+
+    font-size: clamp(24px, 3vw, 34px);
+
+    font-weight: 850;
+
+    letter-spacing: -.045em;
+
+    line-height: 1.25;
+
+    margin: 12px 0;
+
+}
+
+.m7 h3 {
+
+    font-size: clamp(19px, 2.6vw, 25px);
+
+    font-weight: 750;
+
+    line-height: 1.55;
+
+    margin: 24px 0;
+
+}
+
+.m7 p {
+
+    line-height: 1.65;
+
+}
+
+
+/* ==========================================
+   03. STREAK POPUP
+========================================== */
+
+.m7.mPopup {
+
+    width: min(410px, 94vw);
+
+    max-height: 90dvh;
+
+    overflow-y: auto;
+
+    scrollbar-width: none;
+
+    margin: auto;
+
+    color: var(--v);
+
+    text-align: center;
+
+    box-shadow:
+        0 30px 100px #00000060;
+
+}
+
+.mPopup::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+.mPopup::backdrop {
+
+    background: #040619bf;
+
+}
+
+.m7 .mClose {
+
+    float: right;
+
+    font-size: 22px;
+
+    padding: 4px 12px;
+
+}
+
+.mPopup .mFire {
+
+    font-size: 55px;
+
+}
+
+.mWeek {
+
+    display: grid;
+
+    grid-template-columns: repeat(7, 1fr);
+
+    gap: 4px;
+
+    margin: 20px 0;
+
+    font-size: 12px;
+
+}
+
+.mWeek span {
+
+    border-radius: 10px;
+
+    background: #9274ff1f;
+
+    padding: 10px 0;
+
+}
+
+.mWeek .done {
+
+    background: #ffcf87;
+
+    color: #462300;
+
+    font-weight: 800;
+
+}
+
+.mMilestones {
+
+    padding: 16px;
+
+    border-radius: 16px;
+
+    background: #9573ff0e;
+
+    text-align: left;
+
+    margin-top: 17px;
+
+}
+
+.mMilestones p {
+
+    font-size: 13px;
+
+    margin: 10px 0;
+
+}
+
+
+/* ==========================================
+   04. PREMIUM BUTTONS
+========================================== */
+
+.m7 .mPrimary {
+
+    background:
+        linear-gradient(110deg,
+            #783be3,
+            #4943ce);
+
+    color: white;
+
+    border: 0;
+
+    font-weight: 750;
+
+    min-height: 50px;
+
+    box-shadow:
+        0 5px 18px #7049dc24;
+
+}
+
+.m7 form button,
+.mPopup .mPrimary,
+.mBody>.mPrimary,
+.m7 .mReview {
+
+    width: 100%;
+
+    margin-top: 14px;
+
+}
+
+.m7 .mReview {
+
+    border-color: #a68bff66;
+
+    font-weight: 700;
+
+}
+
+.m7 button:not(:disabled):active {
+
+    transform: scale(.97);
+
+}
+
+
+/* ==========================================
+   05. SUBJECT AND TOPIC
+========================================== */
+
+.mFields {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 14px;
+
+    margin-top: 24px;
+
+}
+
+.m7 label {
+
+    font-size: 15px;
+
+    font-weight: 650;
+
+}
+
+.m7 input[type="text"] {
+
+    display: block;
+
+    width: 100%;
+
+    margin-top: 8px;
+
+    font-size: 16px;
+
+    font-weight: 450;
+
+    cursor: text;
+
+    min-height: 52px;
+
+    scroll-margin-bottom: 130px;
+
+}
+
+.m7 input[type="text"]:focus {
+
+    outline: none;
+
+    border-color: #9479ff;
+
+    box-shadow:
+        0 0 0 3px #9479ff22;
+
+}
+
+.m7 input::placeholder {
+
+    color: var(--sp-muted, #b5bddb);
+
+}
+
+
+/* ==========================================
+   06. DIFFICULTY AND COUNT SELECTION
+========================================== */
+
+.m7 fieldset {
+
+    border: 0;
+
+    padding: 0;
+
+    margin: 24px 0;
+
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+}
+
+.m7 legend {
+
+    margin-bottom: 11px;
+
+    font-weight: 750;
+
+}
+
+.m7 fieldset label {
+
+    flex: 1 1 75px;
+
+    position: relative;
+
+}
+
+.m7 input[type="radio"] {
+
+    position: absolute;
+
+    opacity: 0;
+
+    width: 1px;
+
+    height: 1px;
+
+}
+
+.m7 label span {
+
+    display: block;
+
+    text-align: center;
+
+    text-transform: capitalize;
+
+    padding: 14px 6px;
+
+    font-weight: 700;
+
+}
+
+.m7 input:checked+span {
+
+    border-color: #9479ff;
+
+    background: #986cff25;
+
+    box-shadow:
+        inset 0 0 0 1px #9479ff;
+
+}
+
+.m7 input[value="easy"]:checked+span {
+
+    border-color: #30d69a;
+
+    background: #30d69a19;
+
+    box-shadow:
+        inset 0 0 0 1px #30d69a;
+
+}
+
+.m7 input[value="moderate"]:checked+span {
+
+    border-color: #e8a935;
+
+    background: #e8a93519;
+
+    box-shadow:
+        inset 0 0 0 1px #e8a935;
+
+}
+
+.m7 input[value="hard"]:checked+span {
+
+    border-color: #fa6481;
+
+    background: #fa648119;
+
+    box-shadow:
+        inset 0 0 0 1px #fa6481;
+
+}
+
+
+/* ==========================================
+   07. QUESTION OPTIONS
+========================================== */
+
+.mOptions {
+
+    display: grid;
+
+    gap: 12px;
+
+}
+
+.mOptions button {
+
+    text-align: left;
+
+    display: flex;
+
+    gap: 12px;
+
+    align-items: center;
+
+    opacity: 1;
+
+    min-height: 59px;
+
+    width: 100%;
+
+    line-height: 1.5;
+
+    font-size: 16px;
+
+    font-weight: 550;
+
+}
+
+.mOptions button>span {
+
+    flex: 1;
+
+    overflow-x: auto;
+
+    scrollbar-width: none;
+
+}
+
+.mOptions button>span::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+.m7 .mGood {
+
+    background: #0b7048;
+
+    color: white;
+
+    border-color: #39db9d;
+
+    box-shadow:
+        0 0 18px #29cc861e;
+
+}
+
+.m7 .mBad {
+
+    background: #9b2945;
+
+    color: white;
+
+    border-color: #ff91a6;
+
+    box-shadow:
+        0 0 18px #ff50751e;
+
+}
+
+.m7 .mGood .eq,
+.m7 .mBad .eq,
+.m7 .mGood math,
+.m7 .mBad math {
+
+    color: white !important;
+
+}
+
+.m7 .eq {
+
+    color: var(--v) !important;
+
+}
+
+.m7 .eq.wide {
+
+    background: #9573ff10;
+
+}
+
+.m7 .eq math {
+
+    color: inherit !important;
+
+}
+
+
+/* ==========================================
+   08. ANSWER EXPLANATIONS
+========================================== */
+
+.mFeedback:not(:empty) {
+
+    margin-top: 18px;
+
+    border-left: 3px solid #a58bff;
+
+    padding: 16px;
+
+    background: #9876ff13;
+
+    border-radius: 14px;
+
+}
+
+.mFeedback b {
+
+    font-weight: 750;
+
+    font-size: 15px;
+
+}
+
+.mFeedback p {
+
+    margin: 6px 0 15px;
+
+    font-size: 15px;
+
+}
+
+.mFeedback p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+.mQuestionTop {
+
+    margin-bottom: 14px;
+
+}
+
+.mQuestionTop span {
+
+    font-weight: 650;
+
+    font-size: 14px;
+
+}
+
+.mNav {
+
+    margin-top: 20px;
+
+}
+
+.mNav button:disabled,
+
+.m7[aria-busy="true"] button {
+
+    opacity: .55;
+
+}
+
+.mMsg:not(:empty) {
+
+    padding: 14px;
+
+    border-radius: 14px;
+
+    background: #9573ff20;
+
+    font-weight: 650;
+
+}
+
+
+/* ==========================================
+   09. RESULT DASHBOARD
+========================================== */
+
+.mResult {
+
+    text-align: center;
+
+}
+
+.mAccuracy {
+
+    font-size: clamp(50px, 8vw, 78px);
+
+    font-weight: 900;
+
+    letter-spacing: -.06em;
+
+    color: #9c82ff;
+
+    margin-top: 14px;
+
+}
+
+.mResultGrid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+
+    margin: 24px 0;
+
+}
+
+.mResultGrid>div {
+
+    padding: 16px 6px;
+
+    border-radius: 16px;
+
+    border: 1px solid var(--line);
+
+    background: #9178ff0c;
+
+}
+
+.mResultGrid strong {
+
+    display: block;
+
+    font-size: 26px;
+
+    margin-bottom: 5px;
+
+}
+
+.mResultGrid>div:nth-child(2) strong {
+
+    color: #22b985;
+
+}
+
+.mResultGrid>div:nth-child(3) strong {
+
+    color: #ed607a;
+
+}
+
+
+/* ==========================================
+   10. MCQ LOADING SCREEN
+========================================== */
+
+.mLoaderLogo {
+
+    width: 74px;
+
+    height: 74px;
+
+    margin: 15px auto 20px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 23px;
+
+    background:
+        linear-gradient(135deg,
+            #a752ff,
+            #633ce1,
+            #3868fa);
+
+    color: white;
+
+    font-size: 35px;
+
+    font-weight: 900;
+
+    box-shadow:
+        0 10px 35px #794cff55;
+
+}
+
+.mLoadingTrack {
+
+    position: relative;
+
+    width: 85%;
+
+    height: 5px;
+
+    overflow: hidden;
+
+    margin: 24px auto;
+
+    border-radius: 20px;
+
+    background: #9479ff22;
+
+}
+
+.mLoadingTrack i {
+
+    display: block;
+
+    position: absolute;
+
+    width: 45%;
+
+    height: 100%;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(90deg,
+            #815cff,
+            #66b5ff,
+            #aa70ff);
+
+}
+
+
+/* ==========================================
+   11. LIGHT THEME
+========================================== */
+
+#workspace[data-sp-theme="light"] .m7 .mEyebrow,
+
+#workspace[data-sp-theme="light"] .m7 .mAccuracy {
+
+    color: #6033bd;
+
+}
+
+#workspace[data-sp-theme="light"] .m7 .mStreak {
+
+    background:
+        linear-gradient(120deg,
+            #fff1da,
+            #fffaf2);
+
+    border-color: #eba54a;
+
+}
+
+#workspace[data-sp-theme="light"] .m7 .mResultGrid>div:nth-child(2) strong {
+
+    color: #08794c;
+
+}
+
+#workspace[data-sp-theme="light"] .m7 .mResultGrid>div:nth-child(3) strong {
+
+    color: #bb2446;
+
+}
+
+
+/* ==========================================
+   12. MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    #workspace .desk-top:has(.mHome) {
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr) auto;
+
+        align-items: center;
+
+        gap: 8px;
+
+    }
+
+    #workspace .desk-top:has(.mHome) #courseTitle {
+
+        font-size: clamp(17px,
+                5vw,
+                23px);
+
+        overflow-wrap: anywhere;
+
+    }
+
+    .m7 button.mStreak {
+
+        padding: 8px;
+
+        gap: 4px;
+
+        font-size: 12px;
+
+        border-radius: 14px;
+
+    }
+
+    .mStreak .mFire {
+
+        font-size: 23px;
+
+    }
+
+    .mFields {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .mHead {
+
+        font-size: 13px;
+
+    }
+
+    .m7 .mUsage b {
+
+        font-size: 12px;
+
+    }
+
+    .m7 fieldset label {
+
+        flex-basis: 40%;
+
+    }
+
+    .mOptions button {
+
+        font-size: 15px;
+
+        min-height: 54px;
+
+        padding: 13px;
+
+    }
+
+    .mNav button {
+
+        font-size: 14px;
+
+        padding: 12px 15px;
+
+    }
+
+    .mResultGrid small {
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* ==========================================
+   13. ANIMATIONS
+========================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .mFire {
+
+        animation:
+            mBurn 1.25s ease-in-out infinite alternate;
+
+    }
+
+    .m7 .mWin {
+
+        animation:
+            mCelebrate .75s ease-out;
+
+    }
+
+    .mGood {
+
+        animation:
+            mPop .38s ease-out;
+
+    }
+
+    .mBad {
+
+        animation:
+            mShake .32s ease-out;
+
+    }
+
+    .mLoadingTrack i {
+
+        animation:
+            mLoading 1.5s ease-in-out infinite;
+
+    }
+
+    .mLoaderLogo {
+
+        animation:
+            mFloat 2.5s ease-in-out infinite;
+
+    }
+
+    .m7.mPopup[open] {
+
+        animation:
+            mPopupEntry .3s ease-out;
+
+    }
+
+}
+
+@keyframes mBurn {
+
+    from {
+
+        transform:
+            rotate(-5deg) scale(.94);
+
+    }
+
+    to {
+
+        transform:
+            rotate(5deg) scale(1.09);
+
+    }
+
+}
+
+@keyframes mPop {
+
+    50% {
+
+        transform: scale(1.025);
+
+    }
+
+}
+
+@keyframes mShake {
+
+    25% {
+
+        transform: translateX(-4px);
+
+    }
+
+    50% {
+
+        transform: translateX(4px);
+
+    }
+
+    75% {
+
+        transform: translateX(-2px);
+
+    }
+
+}
+
+@keyframes mCelebrate {
+
+    50% {
+
+        transform: scale(1.06);
+
+        box-shadow:
+            0 0 30px #ff952788;
+
+    }
+
+}
+
+@keyframes mLoading {
+
+    from {
+
+        transform: translateX(-100%);
+
+    }
+
+    to {
+
+        transform: translateX(230%);
+
+    }
+
+}
+
+@keyframes mFloat {
+
+    50% {
+
+        transform: translateY(-6px);
+
+    }
+
+}
+
+@keyframes mPopupEntry {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(12px) scale(.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0) scale(1);
+
+    }
+
+}
+
+@media (hover: hover) {
+
+    .m7 button:not(:disabled):hover {
+
+        border-color: #a88cff;
+
+        transform: translateY(-2px);
+
+    }
+
+    .m7 .mStreak:hover {
+
+        border-color: #ffad42;
+
+        box-shadow:
+            0 4px 25px #ff922429;
+
+    }
+
+}
