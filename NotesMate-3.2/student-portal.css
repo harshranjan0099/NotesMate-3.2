@@ -17429,3 +17429,29 @@ html body #workspaceHeader #nmMember {
         scale: 0.70 !important;
     }
 }
+
+/* Notes and MCQ setup share the Predictor card hierarchy. */
+#workspace #nm34BlankPage .nm34FutureContent { margin-top:0; }
+#workspace #nm34BlankPage .mBody { margin-top:0; }
+#workspace #nm34BlankPage .nm76Top {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:8px; width:100%; color:#c4b5fd; font:850 12px/1.45 system-ui;
+  letter-spacing:1.35px;
+}
+#workspace[data-sp-theme="light"] #nm34BlankPage .nm76Top {color:#6d28d9}
+#workspace #nm34BlankPage .nm76Quota {
+  margin-left:auto; text-align:right; white-space:pre-line; opacity:1;
+  font:700 12px/1.5 system-ui; letter-spacing:normal; color:inherit;
+  background:#8b5cf616; border:1px solid #8b5cf640;
+  border-radius:18px; padding:7px 13px; max-width:65%;
+}
+#workspace #nm34BlankPage .nm76Title {
+  margin:0; text-align:left; color:inherit; letter-spacing:-1px;
+  font:900 clamp(25px,4vw,36px)/1.25 system-ui;
+}
+#workspace .mBody .nm76Title { margin:16px 0; }
+#workspace .nm76Streak { margin-bottom:20px; }
+@media(max-width:540px){
+  #workspace #nm34BlankPage .nm76Top {font-size:10px;letter-spacing:.6px;gap:4px}
+  #workspace #nm34BlankPage .nm76Quota {font-size:11px;padding:6px 8px;border-radius:14px}
+}

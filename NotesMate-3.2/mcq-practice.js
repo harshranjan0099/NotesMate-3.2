@@ -496,17 +496,7 @@ export function mountMCQ(
 
             ).scrollTop = 0;
 
-            root.closest(
-
-                "#nm34BlankPage"
-
-            )?.scrollIntoView({
-
-                block: "start",
-
-                behavior: "instant"
-
-            });
+            root.closest(".sp-desk")?.scrollTo({ top: 0, behavior: "instant" });
 
         });
 
@@ -1029,11 +1019,12 @@ export function mountMCQ(
 
             d?.remove();
 
-            render();
-
+            // A status read may return the previous finished attempt.
+            const finished = s && s.questions.length > 0 &&
+                s.answers.length >= s.questions.length;
+            render(!home && action === "mcqStatus" && finished && !review);
 
             if (
-
                 !home &&
 
                 action !== "mcqAnswer"
@@ -1281,82 +1272,37 @@ export function mountMCQ(
         );
 
 
-        root.innerHTML = home
-
-            ? streak()
-
-            : `
-
-            <div class="mHead">
-
-                ${streak()}
-
-                <span>
-
-                    <b>
-
-                        ${u.plan.toUpperCase()}
-
-                        · ${u.dailyLeft}/${u.dailyLimit}
-
-                        left today
-
-                    </b>
-
-                    <small>
-
-                        ${u.monthlyLeft}/${u.monthlyLimit}
-
-                        left this month
-
-                    </small>
-
-                </span>
-
-            </div>
-
-            <section class="mBody"></section>
-
-        `;
-
-
-        find(".mStreak").onclick = popup;
-
-        if (home) return;
-
+        if (home) {
+            root.innerHTML = streak();
+            find(".mStreak").onclick = popup;
+            return;
+        }
+        root.innerHTML = '<section class="mBody"></section>';
 
         const box = find(".mBody");
 
 
-        if (!u.streakEnabled) {
-
-            playing = false;
-
-            box.textContent =
-
-                "Active membership required.";
-
-            return;
-
-        }
-
-
-        /* ======================================
-           08. MCQ SETUP FORM
-        ====================================== */
-
         if (setup || !s) {
-
-            if (!u.availableCounts.length) {
-
-                box.textContent =
-
-                    "Your MCQ usage limit has been reached.";
-
+            const plan = {basic:"Lite",lite:"Lite",premium:"Pro",pro:"Pro",ultra:"Ultra",free:"Free"}
+                [String(u.plan).toLowerCase()] || "MCQ";
+            box.innerHTML = `
+                <div class="nm76Top">
+                    <span>✦ NOTESMATE AI</span>
+                    <span class="nm76Quota" aria-live="polite"></span>
+                </div>
+                <h2 class="nm76Title">AI MCQ Practice</h2>
+                <div class="nm76Streak">${streak()}</div>
+                <div class="nm76Setup"></div>`;
+            find(".mStreak").onclick = popup;
+            find(".nm76Quota").textContent = u.streakEnabled
+                ? `${plan} • ${u.dailyLeft} / ${u.dailyLimit} left today\n${u.monthlyLeft} / ${u.monthlyLimit} left this month`
+                : "Plan required";
+            const setupHost = find(".nm76Setup");
+            if (!u.streakEnabled || !u.availableCounts.length) {
+                setupHost.textContent = !u.streakEnabled
+                    ? "Active membership required." : "Your MCQ usage limit has been reached.";
                 return;
-
             }
-
 
             const choices = (
 
@@ -1400,7 +1346,7 @@ export function mountMCQ(
         `).join("");
 
 
-            box.innerHTML = `
+            setupHost.innerHTML = `
 
             <form>
 

@@ -12,8 +12,7 @@
         performance.getEntriesByType("navigation")[0];
 
       if (
-        navigation?.type === "reload" &&
-        location.hash !== "#dashboard"
+        navigation?.type === "reload"
       ) {
         requestAnimationFrame(function () {
           window.scrollTo({
@@ -35,7 +34,7 @@
 
   <!-- NotesMate Independent Security Styles -->
   <link rel="stylesheet" href="boot-security.css">
-  <link rel="stylesheet" href="student-portal.css?v=74">
+  <link rel="stylesheet" href="student-portal.css?v=76">
   <!-- NOTESMATE LP4 — PREMIUM LANDING PAGE -->
   <!-- LP4.11 — FOUNDER TYPOGRAPHY -->
 
@@ -6062,7 +6061,7 @@
   <script src="landing-v4.js?v=40" defer></script>
   <!-- NOTESMATE AI CONTROLLER -->
   <script type="module" src="notesmate-ai.js?v=72"></script>
-  <script type="module" src="./predictor.js?v=73-recovery1"></script>
+  <script type="module" src="./predictor.js?v=76"></script>
   <!-- NOTESMATE PREMIUM PORTAL NAVIGATION V5.1 -->
   <!-- NOTESMATE MEMBERSHIP COMPARISON V1 -->
 

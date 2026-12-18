@@ -583,23 +583,7 @@ function nm34RenderBlankPage(page) {
 
   );
 
-  section.innerHTML = `
-
-        <div class="nm34PageHeading">
-
-            <span class="nm34PageIcon">
-
-                ${nmGetNavigationIcon(item)}
-
-            </span>
-
-            <h2>${item.title}</h2>
-
-        </div>
-
-        <div class="nm34FutureContent"></div>
-
-    `;
+  section.innerHTML = '<div class="nm34FutureContent"></div>';
 
   desk.append(section);
   if (page === "ai-notes") {
@@ -607,7 +591,7 @@ function nm34RenderBlankPage(page) {
     const session = getSession();
     const live = () => !!session && session === activeSession && session.user === auth.currentUser;
     host.textContent = "Opening Notes…";
-    import("./notes-generator.js?v=64").then(({ mountNotes }) => {
+    import("./notes-generator.js?v=76").then(({ mountNotes }) => {
       if (host.isConnected && live()) mountNotes(host, session, live);
     }).catch(() => { host.textContent = "Notes could not load. Refresh the page."; });
   }
@@ -1613,7 +1597,7 @@ async function nm72Connect(page) {
 
     nm72Module = await import(
 
-      "./mcq-practice.js?v=73-recovery1"
+      "./mcq-practice.js?v=76"
 
     );
 
@@ -1660,7 +1644,28 @@ async function nm72Connect(page) {
   }
 
 }
+// Reset nested scroll containers after navigation and browser history restoration.
+let homeFrame;
+function resetHomePosition() {
+  cancelAnimationFrame(homeFrame);
+  const reset = () => {
+    if (!workspace || workspace.hidden || currentRoute() !== "all") return false;
+    const origin = { top: 0, left: 0, behavior: "instant" };
+    window.scrollTo(origin);
+    workspace.scrollTo(origin);
+    workspace.querySelectorAll(".sp-desk, #dashContent").forEach(el => el.scrollTo(origin));
+    return true;
+  };
+  reset();
+  homeFrame = requestAnimationFrame(() => {
+    if (reset()) homeFrame = requestAnimationFrame(reset);
+  });
+}
+window.addEventListener("pageshow", resetHomePosition);
+window.addEventListener("popstate", resetHomePosition);
+
 function nm34HandleRoute(page) {
+  cancelAnimationFrame(homeFrame);
   /* RESET REVISION FOLDER ON NAVIGATION */
 
   if (activeSession) {
@@ -1743,6 +1748,7 @@ function nm34HandleRoute(page) {
   if (page === "logout") return;
 
   nm34AnimatePage(page);
+  if (page === "all") resetHomePosition();
 
 }
 

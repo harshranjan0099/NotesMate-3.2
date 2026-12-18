@@ -8,16 +8,16 @@ export function mountNotes(root, session, live) {
   root.innerHTML = `
   <form class="n6form">
 
-    <div class="nm63NotesTop">
+    <div class="nm76Top">
 
-        <span class="nm63NotesAI">
+        <span class="nm76Label">
 
             ✦ NOTESMATE AI
 
         </span>
 
         <span
-            class="n6quota nm63NotesQuota"
+            class="n6quota nm76Quota"
             aria-live="polite"
         >
 
@@ -27,7 +27,7 @@ export function mountNotes(root, session, live) {
 
     </div>
 
-    <h2 class="nm63NotesHeading">
+    <h2 class="nm76Title">
 
         AI Notes Generator
 
@@ -665,7 +665,8 @@ export function mountNotes(root, session, live) {
     );
 
     quota.textContent =
-      `${plan} • ${dailyLeft} / ${usage.daily} left today`;
+      `${plan} • ${dailyLeft} / ${usage.daily} left today` +
+      (usage.monthly ? `\n${monthlyLeft} / ${usage.monthly} left this month` : "");
 
     quota.title =
       `${monthlyLeft} / ${usage.monthly} left this month`;
