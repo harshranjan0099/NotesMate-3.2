@@ -609,7 +609,7 @@ function nm34RenderBlankPage(page) {
     const session = getSession();
     const live = () => !!session && session === activeSession && session.user === auth.currentUser;
     host.textContent = "Opening Notes…";
-    import("./notes-generator.js?v=62").then(({ mountNotes }) => {
+    import("./notes-generator.js?v=63").then(({ mountNotes }) => {
       if (host.isConnected && live()) mountNotes(host, session, live);
     }).catch(() => { host.textContent = "Notes could not load. Refresh the page."; });
   }
@@ -1729,35 +1729,27 @@ function render(page) {
   // 12. TOP NAVIGATION BAR
   // =====================================================
 
-  const bar = el(
-
-    root,
-
-    "div",
-
-    "",
-
-    "qbRow"
-
-  );
+  /* ==========================================
+    NOTESMATE V6.3
+    CLEAN PREDICTOR NAVIGATION
+ ========================================== */
 
   const saved = page === "bookmarks";
 
-  /* BACK BUTTON */
-
-  btn(
-
-    bar,
-
-    saved ? "← Back" : "← NotesMate AI",
-
-    () => visit("all")
-
-  );
-
-  /* REVISION PAGE */
-
   if (saved) {
+
+    const bar = el(
+      root,
+      "div",
+      "",
+      "qbRow"
+    );
+
+    btn(
+      bar,
+      "← Back",
+      () => visit("all")
+    );
 
     workspace.classList.add("qbLibrary");
 
@@ -1772,23 +1764,8 @@ function render(page) {
       });
 
     $("npLibrary")?.setAttribute(
-
       "aria-current",
-
       "page"
-
-    );
-
-  } else {
-
-    btn(
-
-      bar,
-
-      "Revision",
-
-      () => visit("bookmarks")
-
     );
 
   }
@@ -1874,7 +1851,7 @@ function render(page) {
 
                     maxlength="80"
 
-                    placeholder="e.g. Biochemistry"
+                    placeholder="Enter your subject"
 
                     autocomplete="off"
 
@@ -1896,7 +1873,7 @@ function render(page) {
 
                     maxlength="140"
 
-                    placeholder="e.g. Carbohydrates"
+                    placeholder="Enter the topic"
 
                     autocomplete="off"
 
@@ -2034,11 +2011,28 @@ function render(page) {
 
 </fieldset>
 
-        <p class="nm41Cost">
+        <div class="nm63Instructions">
 
-            1 question = 1 usage
+    <div class="nm63InstructionTitle">
 
-        </p>
+        * INSTRUCTIONS
+
+    </div>
+
+    <div class="nm63InstructionText">
+
+        Enter your subject and a specific topic clearly
+        for accurate, exam-oriented questions.
+
+    </div>
+
+    <div class="nm41Cost">
+
+        1 question = 1 usage
+
+    </div>
+
+</div>
 
         <button
 

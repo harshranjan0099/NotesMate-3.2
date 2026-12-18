@@ -7,16 +7,114 @@ export function mountNotes(root, session, live) {
   root.classList.add("n6");
   root.innerHTML = `
   <form class="n6form">
-    <div class="n6eyebrow">STUDY NOTES &nbsp; / &nbsp; 02 PAGES</div>
-    <p>Understand the topic, revise key points and practise three exam questions.</p>
-    <div class="n6fields">
-      <label>Subject<input name="subject" required maxlength="80" placeholder="e.g. Cell Biology"></label>
-      <label>Topic<input name="topic" required maxlength="140" placeholder="e.g. Mitosis"></label>
+
+    <div class="nm63NotesTop">
+
+        <span class="nm63NotesAI">
+
+            ✦ NOTESMATE AI
+
+        </span>
+
+        <span
+            class="n6quota nm63NotesQuota"
+            aria-live="polite"
+        >
+
+            Checking usage...
+
+        </span>
+
     </div>
-    <small>Use academic topics only. Notes are shared across students. Leave out personal details.</small>
-    <div class="n6row"><span class="n6quota"></span><button class="n6primary" type="submit" disabled>✦ Generate Notes</button></div>
+
+    <h2 class="nm63NotesHeading">
+
+        AI Notes Generator
+
+    </h2>
+
+    <p class="nm63NotesDescription">
+
+        Generate two pages of structured study notes
+        with three important exam questions.
+
+    </p>
+
+    <div class="n6fields">
+
+        <label>
+
+            Subject
+
+            <input
+                name="subject"
+                required
+                maxlength="80"
+                placeholder="Enter your subject"
+                autocomplete="off"
+            >
+
+        </label>
+
+        <label>
+
+            Topic
+
+            <input
+                name="topic"
+                required
+                maxlength="140"
+                placeholder="Enter the topic"
+                autocomplete="off"
+            >
+
+        </label>
+
+    </div>
+
+    <div class="nm63Instructions">
+
+        <div class="nm63InstructionTitle">
+
+            * INSTRUCTIONS
+
+        </div>
+
+        <div class="nm63InstructionText">
+
+            Enter your subject and a specific topic
+            clearly for accurate, well-structured study notes.
+
+        </div>
+
+        <div class="nm63InstructionText">
+
+            Use academic topics only. Notes are shared
+            across students. Avoid entering personal details.
+
+        </div>
+
+        <div class="nm63NotesCost">
+
+            1 new set of notes = 1 usage
+
+        </div>
+
+    </div>
+
+    <button
+        class="n6primary"
+        type="submit"
+        disabled
+    >
+
+        ✦ Generate Notes
+
+    </button>
+
     <div role="status"></div>
-  </form>
+
+</form>
   <div class="n6row"><h3>My Notes</h3><small>Auto-saved · Free to reopen</small></div>
   <div class="n6list"></div><button class="n6more" hidden>Load more</button>`;
   const find = s => root.querySelector(s), form = find("form"), submit = find(".n6primary"),
@@ -529,12 +627,80 @@ export function mountNotes(root, session, live) {
   }
   let busy = false, usage, before;
   function state() {
+
     submit.disabled = busy || !usage;
-    submit.textContent = busy ? "Preparing…" : "✦ Generate Notes";
+
+    submit.textContent = busy
+      ? "Preparing…"
+      : "✦ Generate Notes";
+
     form.classList.toggle("waiting", busy);
-    if (usage) quota.textContent = usage.daily ?
-      (usage.daily - usage.d) + " / " + usage.daily + " today · " + (usage.monthly - usage.m) + " / " + usage.monthly + " this month left" :
-      "Notes generation requires a plan";
+
+    if (!usage) {
+
+      quota.textContent = "Checking usage...";
+
+      return;
+
+    }
+
+    const planNames = {
+
+      free: "Free",
+      lite: "Lite",
+      basic: "Lite",
+      premium: "Pro",
+      pro: "Pro",
+      ultra: "Ultra"
+
+    };
+
+    const plan = planNames[
+      String(usage.plan || "").toLowerCase()
+    ] || "Notes";
+
+    if (!usage.daily) {
+
+      quota.textContent = "Plan required";
+
+      return;
+
+    }
+
+    const dailyLeft = Math.max(
+      0,
+      usage.daily - usage.d
+    );
+
+    const monthlyLeft = Math.max(
+      0,
+      usage.monthly - usage.m
+    );
+
+    quota.textContent =
+      `${plan} • ${dailyLeft} / ${usage.daily} left today`;
+
+    quota.title =
+      `${monthlyLeft} / ${usage.monthly} left this month`;
+
+    let monthly = form.querySelector(
+      ".nm63Monthly"
+    );
+
+    if (!monthly) {
+
+      monthly = document.createElement("div");
+
+      monthly.className = "nm63Monthly";
+
+      form.querySelector(".nm63NotesCost")
+        ?.after(monthly);
+
+    }
+
+    monthly.textContent =
+      `${monthlyLeft} / ${usage.monthly} left this month`;
+
   }
   async function open(id, at) {
     status.textContent = "Opening…";
