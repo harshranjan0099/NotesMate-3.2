@@ -3931,12 +3931,15 @@ async function library(
 
       "strong",
 
-      "Question " +
-
-      String(index + 1).padStart(2, "0"),
+      "Question",
 
       "nmTopic nm54QuestionTitle"
 
+    );
+
+    tile.setAttribute(
+      "aria-label",
+      "Open saved question " + (index + 1)
     );
 
     /* MARKS */
