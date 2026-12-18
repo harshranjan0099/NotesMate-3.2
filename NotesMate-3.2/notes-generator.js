@@ -1,7 +1,7 @@
 import {
   equations,
   loading
-} from "./study.js?v=61";
+} from "./study.js?v=62";
 export function mountNotes(root, session, live) {
   if (!session) return;
   root.classList.add("n6");
@@ -94,64 +94,40 @@ export function mountNotes(root, session, live) {
         "n7brand"
       );
 
+      /* ==========================================
+   NOTESMATE 6.2
+   ORIGINAL PREMIUM BRANDING
+========================================== */
+
       brand.innerHTML = `
 
-            <div class="n7BrandGroup">
+    <div class="nm62Brand">
 
-                <svg
-                    viewBox="0 0 64 54"
-                    width="48"
-                    height="43"
-                    fill="none"
-                    aria-hidden="true"
-                >
+        <div class="nm62BrandRow">
 
-                    <path
-                        d="M5 11Q18 5 32 14
-                           Q46 5 59 11
-                           V43
-                           Q45 37 32 47
-                           Q19 37 5 43Z"
-                        stroke="#4030bd"
-                        stroke-width="3"
-                        stroke-linejoin="round"
-                    />
+            <div class="nm62Logo">
 
-                    <path
-                        d="M10 6Q21 4 32 12
-                           Q43 4 54 6
-                           V37
-                           Q43 34 32 42
-                           Q21 34 10 37Z"
-                        fill="#eeebff"
-                        stroke="#5543d8"
-                        stroke-width="2"
-                    />
-
-                    <text
-                        x="32"
-                        y="33"
-                        text-anchor="middle"
-                        font-size="24"
-                        font-weight="900"
-                        font-family="Arial"
-                        fill="#29189d"
-                    >N</text>
-
-                    <path
-                        d="M53 0L55 5L61 7
-                           L55 9L53 15
-                           L51 9L45 7L51 5Z"
-                        fill="#c49a31"
-                    />
-
-                </svg>
-
-                <span>NotesMate</span>
+                N.
 
             </div>
 
-        `;
+            <div class="nm62BrandName">
+
+                Notes<span>Mate</span>
+
+            </div>
+
+        </div>
+
+        <div class="nm62Subtitle">
+
+            DIGITAL PREMIUM NOTES
+
+        </div>
+
+    </div>
+
+`;
 
       /* GOLDEN DIVIDER */
 
@@ -620,13 +596,13 @@ export function mountNotes(root, session, live) {
     } catch (e) { if (alive()) status.textContent = e.message }
     finally {
 
-    stop();
+      stop();
 
-    busy = false;
+      busy = false;
 
-    state();
+      state();
 
-}
+    }
   };
   load();
 }

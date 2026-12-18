@@ -172,7 +172,56 @@ export function loading(root) {
         </div>
 
     `;
+    /* ==========================================
+       NOTESMATE 6.2
+       GENERATION WAIT MESSAGE
+    ========================================== */
 
+    const waitMessage = document.createElement("div");
+
+    waitMessage.className = "nm62WaitMessage";
+
+    waitMessage.innerHTML = `
+
+    <div class="nm62WaitDivider"></div>
+
+    <div class="nm62WaitTime">
+
+        <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+
+            <circle
+                cx="12"
+                cy="12"
+                r="9"
+            />
+
+            <path d="M12 7V12L15 14"/>
+
+        </svg>
+
+        Please wait upto 50 seconds.
+
+    </div>
+
+    <div class="nm62WaitWarning">
+
+        Do not press the back button.
+
+    </div>
+
+`;
+
+    dialog.appendChild(waitMessage);
     root.append(dialog);
 
     dialog.showModal();

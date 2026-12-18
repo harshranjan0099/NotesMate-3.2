@@ -1569,3 +1569,770 @@ html body #workspace .n6reader article .n7Content table td {
     }
 
 }
+
+/* ==========================================
+   NOTESMATE 6.2
+   PREMIUM DIGITAL NOTES DESIGN
+========================================== */
+
+
+/* ==========================================
+   01. REMOVE EXTRA WHITE SPACE
+========================================== */
+
+html body .n6 dialog.n6reader {
+
+    width: min(780px, 97vw) !important;
+
+    max-width: 97vw !important;
+
+    padding: 0 !important;
+
+    border: 3px solid transparent !important;
+
+    border-radius: 22px !important;
+
+    background:
+
+        linear-gradient(#ffffff,
+            #ffffff) padding-box,
+
+        linear-gradient(135deg,
+            #5140df,
+            #a797ff,
+            #ffe8a4,
+            #6751ee,
+            #819cff) border-box !important;
+
+    box-sizing: border-box !important;
+
+    overflow-x: hidden !important;
+
+    overflow-y: auto !important;
+
+    scrollbar-width: none !important;
+
+}
+
+
+/* REMOVE LARGE LEFT RIGHT MARGINS */
+
+html body .n6 dialog.n6reader article {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    min-width: 0 !important;
+
+    padding: 0 10px 12px !important;
+
+    margin: 0 !important;
+
+    border: none !important;
+
+    background: #ffffff !important;
+
+    box-sizing: border-box !important;
+
+}
+
+html body .n6reader article .n7Content {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    margin: 0 !important;
+
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+
+}
+
+
+/* ==========================================
+   02. PREMIUM HEADER
+========================================== */
+
+html body .n6reader .n7brand {
+
+    position: relative !important;
+
+    display: flex !important;
+
+    justify-content: center !important;
+
+    align-items: center !important;
+
+    width: 100% !important;
+
+    padding: 22px 45px 15px !important;
+
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+
+    overflow: hidden !important;
+
+    background:
+
+        radial-gradient(ellipse at 0% 0%,
+            #e4dfff,
+            transparent 48%),
+
+        radial-gradient(ellipse at 100% 0%,
+            #e4dfff,
+            transparent 48%),
+
+        #ffffff !important;
+
+}
+
+
+/* BRAND CONTAINER */
+
+.nm62Brand {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    position: relative;
+
+    z-index: 2;
+
+    width: max-content;
+
+    max-width: 100%;
+
+}
+
+
+/* LOGO AND NAME */
+
+.nm62BrandRow {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    white-space: nowrap;
+
+}
+
+
+/* ORIGINAL N. LOGO */
+
+html body .n6reader .nm62Logo {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 48px;
+
+    height: 48px;
+
+    min-width: 48px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(140deg,
+
+            #a855f7 0%,
+
+            #7842ee 40%,
+
+            #4e4eea 70%,
+
+            #2965f2 100%);
+
+    color: #ffffff !important;
+
+    -webkit-text-fill-color: #ffffff !important;
+
+    font-family: "Inter", system-ui, sans-serif !important;
+
+    font-size: 27px !important;
+
+    font-weight: 900 !important;
+
+    letter-spacing: -1.5px !important;
+
+    line-height: 1 !important;
+
+    box-shadow:
+
+        0 5px 16px #7349ef35,
+
+        inset 0 1px 3px #ffffff55;
+
+}
+
+
+/* NOTESMATE NAME */
+
+html body .n6reader .nm62BrandName {
+
+    display: block;
+
+    color: #181c44 !important;
+
+    font-family: "Inter", system-ui, sans-serif !important;
+
+    font-size: 32px !important;
+
+    font-weight: 900 !important;
+
+    letter-spacing: -1.6px !important;
+
+    line-height: 1 !important;
+
+}
+
+html body .n6reader .nm62BrandName span {
+
+    display: inline !important;
+
+    font-family: inherit !important;
+
+    font-size: inherit !important;
+
+    font-weight: inherit !important;
+
+    letter-spacing: inherit !important;
+
+    background: linear-gradient(110deg,
+
+            #a16aff,
+
+            #8156ed,
+
+            #5269e9) !important;
+
+    background-clip: text !important;
+
+    -webkit-background-clip: text !important;
+
+    color: transparent !important;
+
+    -webkit-text-fill-color: transparent !important;
+
+}
+
+
+/* DIGITAL PREMIUM NOTES */
+
+html body .n6reader .nm62Subtitle {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-family: "Inter", system-ui, sans-serif !important;
+
+    font-size: 10px !important;
+
+    font-weight: 800 !important;
+
+    letter-spacing: 3px !important;
+
+    line-height: 1.5 !important;
+
+    color: #6551a8 !important;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+}
+
+.nm62Subtitle::before,
+
+.nm62Subtitle::after {
+
+    content: "";
+
+    width: 20px;
+
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(90deg,
+
+            transparent,
+
+            #bf9640);
+
+}
+
+.nm62Subtitle::after {
+
+    transform: rotate(180deg);
+
+}
+
+
+/* ==========================================
+   03. TOPIC AND DATE ALIGNMENT
+========================================== */
+
+html body .n6reader .n7Divider {
+
+    width: 100%;
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html body .n6reader .n7meta {
+
+    width: 100% !important;
+
+    padding: 12px 2px 20px !important;
+
+    margin: 0 !important;
+
+    box-sizing: border-box !important;
+
+}
+
+html body .n6reader .n7meta b {
+
+    color: #25204d !important;
+
+    font-weight: 800 !important;
+
+}
+
+
+/* ==========================================
+   04. ROUNDED COLOURED ANSWER BOXES
+========================================== */
+
+html body #workspace .n6reader article .n7Content section:is(.purple,
+
+    .gold,
+
+    .mint,
+
+    .exam) {
+
+    position: relative;
+
+    width: 100% !important;
+
+    border-radius: 17px !important;
+
+    padding: 12px 15px !important;
+
+    margin: 0 0 22px !important;
+
+    box-sizing: border-box !important;
+
+    overflow: hidden !important;
+
+}
+
+
+/* DEFINITION AND QUICK REVISION */
+
+html body #workspace .n6reader article .n7Content section.purple {
+
+    background: linear-gradient(135deg,
+
+            #f2efff,
+
+            #f7f5ff) !important;
+
+    border: 1px solid #d6cdf9 !important;
+
+    border-left: 4px solid #8861e9 !important;
+
+}
+
+
+/* REMEMBER THIS AND COMMON MISTAKE */
+
+html body #workspace .n6reader article .n7Content section.gold {
+
+    background: linear-gradient(135deg,
+
+            #fff4d5,
+
+            #fffaed) !important;
+
+    border: 1px solid #efd598 !important;
+
+    border-left: 4px solid #dda22e !important;
+
+}
+
+html body #workspace .n6reader article .n7Content section.gold p {
+
+    color: #302108 !important;
+
+    opacity: 1 !important;
+
+}
+
+
+/* EXAMPLES */
+
+html body #workspace .n6reader article .n7Content section.mint {
+
+    background: linear-gradient(135deg,
+
+            #e6f9ef,
+
+            #f2fff8) !important;
+
+    border: 1px solid #ade6cc !important;
+
+    border-left: 4px solid #20af7b !important;
+
+}
+
+
+/* IMPORTANT EXAM QUESTIONS */
+
+html body #workspace .n6reader article .n7Content section.exam {
+
+    background: linear-gradient(135deg,
+
+            #fff0e1,
+
+            #fff8f0) !important;
+
+    border: 1px solid #f3c79d !important;
+
+    border-left: 4px solid #ed8b34 !important;
+
+}
+
+
+/* MATHEMATICAL EQUATION BOXES */
+
+html body .n6reader .eq.wide,
+
+html body .nm42Paper .eq.wide,
+
+html body .nmReview .eq.wide {
+
+    border-radius: 13px !important;
+
+    border: 1px solid #d9d6f6 !important;
+
+    border-left: 4px solid #7956db !important;
+
+    background: #f5f4ff !important;
+
+    box-sizing: border-box !important;
+
+}
+
+
+/* TABLE ROUNDED CORNERS */
+
+html body .n6reader .n6table {
+
+    border-radius: 16px !important;
+
+    border: 1px solid #c8c9ef !important;
+
+    overflow-x: auto !important;
+
+    scrollbar-width: none !important;
+
+}
+
+
+/* NORMAL TEXT ALIGNMENT */
+
+html body #workspace .n6reader article .n7Content section:not(.purple,
+
+    .gold,
+
+    .mint,
+
+    .exam) {
+
+    padding-inline: 3px !important;
+
+}
+
+
+/* ==========================================
+   05. LOADING WAIT INFORMATION
+========================================== */
+
+.nm62WaitMessage {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    margin-top: 24px;
+
+    gap: 9px;
+
+    box-sizing: border-box;
+
+}
+
+.nm62WaitDivider {
+
+    width: 85%;
+
+    height: 1px;
+
+    margin-bottom: 8px;
+
+    background: linear-gradient(90deg,
+
+            transparent,
+
+            #9c83fa65,
+
+            transparent);
+
+}
+
+.nm62WaitTime {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    color: #e7dfff !important;
+
+    font-family: "Inter", system-ui, sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 650;
+
+    line-height: 1.5;
+
+}
+
+.nm62WaitTime svg {
+
+    flex-shrink: 0;
+
+    color: #bda5ff;
+
+}
+
+.nm62WaitWarning {
+
+    color: #ffdb96 !important;
+
+    font-family: "Inter", system-ui, sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    text-align: center;
+
+}
+
+
+/* ==========================================
+   06. MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    html body .n6 dialog.n6reader {
+
+        width: 98vw !important;
+
+        max-width: 98vw !important;
+
+        height: 95dvh !important;
+
+        border-radius: 17px !important;
+
+        border-width: 3px !important;
+
+    }
+
+    html body .n6 dialog.n6reader article {
+
+        padding: 0 6px 10px !important;
+
+    }
+
+    html body .n6reader .n7brand {
+
+        padding: 20px 38px 14px !important;
+
+    }
+
+    .nm62Brand {
+
+        gap: 8px;
+
+    }
+
+    .nm62BrandRow {
+
+        gap: 7px;
+
+    }
+
+    html body .n6reader .nm62Logo {
+
+        width: 39px;
+
+        height: 39px;
+
+        min-width: 39px;
+
+        border-radius: 12px;
+
+        font-size: 22px !important;
+
+    }
+
+    html body .n6reader .nm62BrandName {
+
+        font-size: 25px !important;
+
+        letter-spacing: -1.2px !important;
+
+    }
+
+    html body .n6reader .nm62Subtitle {
+
+        font-size: 8px !important;
+
+        letter-spacing: 2px !important;
+
+        gap: 6px;
+
+    }
+
+    .nm62Subtitle::before,
+
+    .nm62Subtitle::after {
+
+        width: 13px;
+
+    }
+
+    html body #workspace .n6reader article .n7Content section:is(.purple,
+
+        .gold,
+
+        .mint,
+
+        .exam) {
+
+        padding: 10px 11px !important;
+
+        border-radius: 14px !important;
+
+        margin-bottom: 18px !important;
+
+    }
+
+    html body .n6reader .n7meta {
+
+        padding: 10px 2px 16px !important;
+
+    }
+
+    .nm62WaitTime {
+
+        font-size: 13px;
+
+    }
+
+    .nm62WaitWarning {
+
+        font-size: 12px;
+
+    }
+
+    .n6 dialog.n7load {
+
+        padding: 32px 16px !important;
+
+    }
+
+}
+
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 350px) {
+
+    html body .n6reader .nm62Logo {
+
+        width: 34px;
+
+        height: 34px;
+
+        min-width: 34px;
+
+        font-size: 19px !important;
+
+    }
+
+    html body .n6reader .nm62BrandName {
+
+        font-size: 22px !important;
+
+    }
+
+    html body .n6reader .nm62Subtitle {
+
+        font-size: 7px !important;
+
+        letter-spacing: 1.7px !important;
+
+    }
+
+    html body .n6 dialog.n6reader article {
+
+        padding-inline: 5px !important;
+
+    }
+
+}
