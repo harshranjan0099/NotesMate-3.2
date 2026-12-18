@@ -2,6 +2,61 @@ import {
   equations,
   loading
 } from "./study.js?v=64";
+// Measure only runs containing math. Normal paragraphs use the CSS line grid.
+function ruleNotes(content) {
+  const blocks = [];
+  for (const el of content.querySelectorAll("p,li,h3")) {
+    if (!el.querySelector(".eq")) continue;
+    el.classList.add("n78Measured");
+    blocks.push(el);
+  }
+  function redraw() {
+    const range = document.createRange();
+    for (const el of blocks) {
+      const origin = el.getBoundingClientRect();
+      if (!origin.width) continue;
+      const rects = [];
+      function collect(node) {
+        if (node.nodeType === 3) {
+          if (!node.data.trim()) return;
+          range.selectNodeContents(node);
+          for (const r of range.getClientRects()) {
+            if (r.width > 0) rects.push(r);
+          }
+        } else if (node.nodeType === 1) {
+          if (node.matches(".nm64Equation")) return;
+          if (node.matches(".nm64InlineEquation")) rects.push(node.getBoundingClientRect());
+          else node.childNodes.forEach(collect);
+        }
+      }
+      collect(el);
+      const rows = [];
+      for (const r of rects.sort((a,b) => a.top - b.top)) {
+        const last = rows.at(-1);
+        if (last && r.top < last.bottom - Math.min(r.height,last.height) * .45) {
+          last.bottom = Math.max(last.bottom,r.bottom);
+          last.height = last.bottom - last.top;
+        } else rows.push({top:r.top, bottom:r.bottom, height:r.height});
+      }
+      const stops = [];
+      rows.forEach((r,i) => {
+        const next = rows[i+1]?.top ?? origin.bottom;
+        const y = Math.round(Math.min(r.bottom + 2, (r.bottom + next)/2, origin.bottom-1) - origin.top);
+        if (y < r.bottom - origin.top - 1) return;
+        stops.push(`transparent ${y}px, #b6c6dd ${y}px ${y+1}px, transparent ${y+1}px`);
+      });
+      el.style.backgroundImage = stops.length ? 'linear-gradient(to bottom,' + stops.join(',') + ')' : 'none';
+    }
+  }
+  const observer = new ResizeObserver(redraw);
+  blocks.forEach(el => observer.observe(el));
+  document.fonts.ready.then(() => { if (content.isConnected) redraw(); });
+  return () => {
+    observer.disconnect();
+
+  };
+}
+
 export function mountNotes(root, session, live) {
   if (!session) return;
   root.classList.add("n6");
@@ -155,7 +210,8 @@ export function mountNotes(root, session, live) {
 
     close.onclick = () => dialog.close();
 
-    dialog.onclose = () => dialog.remove();
+    let stopRules = () => {};
+    dialog.onclose = () => { stopRules(); dialog.remove(); };
 
     /* NOTEBOOK PAPER */
 
@@ -168,6 +224,7 @@ export function mountNotes(root, session, live) {
 
     function page(i) {
 
+      stopRules();
       sheet.replaceChildren();
 
       /* PREMIUM BRANDING */
@@ -520,6 +577,7 @@ export function mountNotes(root, session, live) {
       /* MATHEMATICAL FORMATTING */
 
       equations(content);
+      stopRules = ruleNotes(content);
 
       /* BOTTOM RIGHT NAVIGATION */
 

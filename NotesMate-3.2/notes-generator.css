@@ -2816,3 +2816,41 @@ html body #workspace .n6reader .nm64MathFallback {
     }
 
 }
+/* NotesMate reading view */
+html body #workspace .n6reader article .n7Content {
+    --n7Line: clamp(40px, 4.9vw, 50px);
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+html body #workspace .n6reader article .n7Content :is(p,li,h3) {
+    background-image: linear-gradient(transparent calc(100% - 2px), #b6c6dd calc(100% - 2px) calc(100% - 1px), transparent calc(100% - 1px));
+    letter-spacing: .015em !important;
+}
+html body #workspace .n6reader article .n7Content .n78Measured {
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+html body #workspace .n6reader .eq math :is(mn,mi,mtext,mo) {
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif !important;
+    font-weight: 400 !important;
+    letter-spacing: normal !important;
+}
+html body #workspace .n6reader .eq math mn {
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: .045em !important;
+    padding-inline: .045em;
+}
+html body #workspace .n6reader .nm64InlineEquation {
+    margin-inline: .12em !important;
+    padding: 4px .08em !important;
+    max-width: calc(100% - .24em) !important;
+    box-sizing: border-box;
+}
+html body dialog.qb.qbPaper.nmReview {
+    scrollbar-width: none !important;
+    scrollbar-gutter: auto;
+}
+html body dialog.qb.qbPaper.nmReview::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+}

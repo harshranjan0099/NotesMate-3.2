@@ -591,7 +591,7 @@ function nm34RenderBlankPage(page) {
     const session = getSession();
     const live = () => !!session && session === activeSession && session.user === auth.currentUser;
     host.textContent = "Opening Notes…";
-    import("./notes-generator.js?v=77").then(({ mountNotes }) => {
+    import("./notes-generator.js?v=78").then(({ mountNotes }) => {
       if (host.isConnected && live()) mountNotes(host, session, live);
     }).catch(() => { host.textContent = "Notes could not load. Refresh the page."; });
   }
