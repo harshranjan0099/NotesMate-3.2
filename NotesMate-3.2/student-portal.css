@@ -17257,7 +17257,7 @@ html:fullscreen #workspace .sp-desk::-webkit-scrollbar {
 
         background-color: #090d20 !important;
 
-        overscroll-behavior-y: none;
+        overscroll-behavior-y: auto !important;
 
     }
 
