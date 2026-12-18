@@ -12035,7 +12035,7 @@ body:has(#workspace:not([hidden])) header.nm-header>a.logo:active {
 
 /* FLASHCARDS */
 
-[data-nm-route="ai-flashcards"] .nm34Icon {
+[data-nm-route="ai-notes"] .nm34Icon {
 
     color: #fbbf24;
 
@@ -12137,7 +12137,7 @@ body:has(#workspace:not([hidden])) header.nm-header>a.logo:active {
 
 }
 
-#workspace[data-sp-theme="light"] [data-nm-route="ai-flashcards"] .nm34Icon {
+#workspace[data-sp-theme="light"] [data-nm-route="ai-notes"] .nm34Icon {
 
     color: #d97706;
 
@@ -12372,7 +12372,7 @@ body:has(#workspace:not([hidden])) header.nm-header>a.logo:active {
 
 }
 
-#nm34BottomBar [data-nm-route="ai-flashcards"].nm34Active::before {
+#nm34BottomBar [data-nm-route="ai-notes"].nm34Active::before {
 
     background: #fbbf24;
 

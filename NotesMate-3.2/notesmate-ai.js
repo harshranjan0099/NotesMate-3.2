@@ -9,6 +9,7 @@
 ================================ */
 
 const AI_ICONS = {
+ notes: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="15" height="18" rx="3"/><path d="M7 8h5M7 12h3M11 18l1-4 8-8 2 2-8 8z"/></svg>',
 
     predictor: `
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -67,6 +68,7 @@ const AI_ICONS = {
 ================================ */
 
 const AI_FEATURES = [
+    {id:"notes",title:"AI Notes Generator",description:"Build a two-page study guide with key concepts and three exam questions.",tags:["2 pages","Quick revision","Exam practice"],available:true},
 
     {
         id: "predictor",
@@ -220,19 +222,19 @@ ${feature.id === "practice"
                         <button
                             type="button"
                             class="nmai-action"
-                            id="openAIPredictor"
+                            id="${feature.id === 'notes' ? 'openN6Notes' : 'openAIPredictor'}"
                             aria-expanded="false"
                             aria-controls="nmPredictorPanel"
                         >
 
-                            Open Predictor
+                            ${feature.id === 'notes' ? 'Generate Notes' : 'Open Predictor'}
 
                             ${AI_ICONS.arrow}
 
                         </button>
 
                         <span class="nmai-powered">
-                            ✦ Gemini AI
+                            ✦ NotesMate AI
                         </span>
                     `
 
@@ -349,6 +351,10 @@ function initialiseAIWorkspace() {
     );
 
     initialisePredictorPreview();
+    const notesButton=workspace.querySelector("#openN6Notes");
+    notesButton.removeAttribute("aria-controls");
+    notesButton.removeAttribute("aria-expanded");
+    notesButton.onclick=()=>window.dispatchEvent(new CustomEvent("nm:visit",{detail:"ai-notes"}));
 
 }
 

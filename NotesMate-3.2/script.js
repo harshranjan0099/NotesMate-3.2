@@ -1792,7 +1792,7 @@ const NM_BANK_PAGES = [
 
   "ai-mcq",
 
-  "ai-flashcards"
+  "ai-notes"
 
 ];
 
@@ -1954,7 +1954,7 @@ window.addEventListener(
 
         "ai-mcq",
 
-        "ai-flashcards"
+        "ai-notes"
 
       ].includes(page)
 

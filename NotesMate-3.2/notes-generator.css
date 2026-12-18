@@ -1,0 +1,58 @@
+#nm34BlankPage:has(.n6){max-width:980px;margin:auto;padding-bottom:105px}
+.n6{--edge:var(--sp-border,#393e61);--card:var(--sp-surface,#171b34);color:var(--sp-text,#eef1ff);font:500 15px/1.55 system-ui;overflow-wrap:anywhere}
+.n6 *{box-sizing:border-box;min-width:0}
+.n6 [hidden]{display:none!important}
+.n6 .n6form,.n6 .n6list button{display:grid;gap:16px;background:linear-gradient(135deg,#8864ff18,transparent 65%),var(--card);border:1px solid var(--edge);border-radius:23px;padding:clamp(16px,3vw,30px);color:inherit}
+.n6 .n6eyebrow{font-size:12px;letter-spacing:.12em;font-weight:850;color:#ad97ff}
+.n6 .n6fields,.n6 .n6list{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.n6 .n6row,.n6 .n6top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.n6 .n6row h3{margin:24px 0 16px}
+.n6 .n6form label{font-weight:700}
+.n6 .n6form input{display:block;color:inherit;width:100%;font:400 16px system-ui;background:#8888b010;border:1px solid var(--edge);border-radius:13px;padding:14px;margin-top:7px}
+.n6 .n6form input::placeholder{color:inherit;opacity:.65}
+.n6 .n6form p{margin:0}
+.n6 .n6quota,.n6 small{font-size:13px;opacity:.86}
+.n6 button{cursor:pointer;touch-action:manipulation;min-height:44px;font:700 14px system-ui;color:inherit;background:transparent;border:1px solid var(--edge);border-radius:12px;padding:9px 13px}
+.n6 button:disabled{opacity:.45;cursor:default}
+.n6 .n6primary{border:0;background:linear-gradient(115deg,#8240ed,#4848dc);color:white;padding:15px 24px;box-shadow:0 6px 20px #6235ef35}
+.n6 .n6list button{text-align:left;gap:4px;padding:17px;border-radius:16px;transition:transform .18s}
+.n6 .n6list button:hover{transform:translateY(-2px);border-color:#9573ef}
+.n6 .n6list strong{font-size:18px}
+.n6 .n6list span{margin-top:10px;color:#ae9fff}
+.n6 [role=status]:empty{display:none}
+.n6 [role=status]{font-size:14px}
+.n6 .n6more{margin-top:12px}
+#workspace[data-sp-theme=light] .n6 :is(.n6list span,.n6eyebrow),.n6 .n6reader .n6eyebrow{color:#603dbf}
+.n6 dialog.n6reader{position:fixed;inset:0;margin:auto;width:min(805px,96vw);height:92vh;height:92dvh;max-height:95dvh;max-width:96vw;overflow:auto;overscroll-behavior:contain;border:0;border-radius:21px;background:#fff;color:#1d2844;padding:0;box-shadow:0 25px 80px #05061955}
+.n6 .n6reader::backdrop{background:#03071bd9}
+.n6 .n6top{position:sticky;top:0;z-index:2;padding:9px 12px;gap:4px;background:#171932;color:white;flex-wrap:nowrap}
+.n6 .n6top button{color:white;padding:5px 10px;border-color:#ffffff42;font-size:13px}
+.n6 .n6reader article{padding:clamp(17px,5vw,54px);font:400 clamp(15px,2vw,17px)/1.7 system-ui;border-top:4px solid #8059ec;text-align:left;color:#1d2844}
+.n6 .n6reader h1{font:850 clamp(26px,4vw,40px)/1.14 system-ui;letter-spacing:-.04em;color:#25194e;margin:16px 0 6px}
+.n6 .n6reader h3{font:780 18px/1.4 system-ui;color:#423696;margin:0 0 8px}
+.n6 .n6reader section{margin:22px 0;padding:0;background:transparent;color:#1d2844}
+.n6 .n6reader :is(p,ul){color:inherit;font:inherit;margin:5px 0}
+.n6 .n6reader strong{color:#4b2d9c}
+.n6 .n6reader ul{padding-left:21px}
+.n6 .n6reader li{margin-bottom:8px}
+.n6 .n6reader section:is(.purple,.gold,.mint,.exam){padding:16px;border-radius:14px;background:#f1edff}
+.n6 .n6reader section.gold{background:#fff5d9}
+.n6 .n6reader section.mint{background:#e4faf4}
+.n6 .n6reader section.exam{background:#fff4ea;border:1px solid #ffd7ad}
+.n6 .exam b{display:block;color:#a94608;font-size:12px;margin-top:17px}
+.n6 .n6table{overflow:auto;border:1px solid #e3dcff;border-radius:12px}
+.n6 .n6table table{border-collapse:collapse;width:100%;min-width:385px;color:#242341;background:white;font-size:14px}
+.n6 .n6table :is(th,td){padding:10px;text-align:left;border:1px solid #e3dcff;vertical-align:top;min-width:100px}
+.n6 .n6table th{background:#5233ae;color:white}
+.n6 .n6table th strong{color:inherit}
+.n6 .n6table tr:nth-child(odd){background:#f7f6ff}
+.n6 .n6reader footer{display:block;background:white;color:#5c6382;font:650 12px system-ui;padding:15px 0;border-top:1px solid #ddd}
+@media(max-width:520px){.n6 .n6primary{width:100%}.n6 .n6top button{font-size:12px;padding:4px 7px}}
+@media(prefers-reduced-motion:no-preference){
+.n6 .waiting .n6primary{animation:n6pulse 1s ease-in-out infinite alternate}
+.n6 dialog[open]{animation:n6open .22s ease-out}
+[data-nm-route="ai-notes"] .nm34Icon svg{animation:n6pen 3s ease-in-out infinite!important}
+@keyframes n6open{from{transform:translateY(10px);opacity:0}}
+@keyframes n6pulse{to{opacity:.92}}
+@keyframes n6pen{50%{transform:translateY(-2px) rotate(-6deg)}}
+}

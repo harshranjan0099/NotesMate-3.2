@@ -575,33 +575,11 @@
         },
 
         {
-            section: "AI Flashcards"
+            section: "AI Notes Generator"
         },
-
-        {
-            name: "Daily Flashcards",
-
-            values: [
-                false,
-                "10 / day",
-                "40 / day",
-                "100 / day"
-            ]
-        },
-
-        {
-            name: "Monthly Flashcards",
-
-            values: [
-                false,
-                "300",
-                "1,200",
-                "3,000"
-            ]
-        },
-
-        {
-            section: "Study Tools"
+        { name: "Daily Notes", values: [false, "1 / day", "5 / day", "10 / day"] },
+        { name: "Monthly Notes", values: [false, "15", "100", "200"] },
+        { section: "Study Tools"
         },
 
         {

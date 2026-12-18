@@ -188,36 +188,12 @@ const nmNavigationItems = [
 
   {
 
-    id: "ai-flashcards",
-
-    title: "AI Flashcards",
-
-    short: "Flashcards",
-
-    icon: `
-
-            <rect
-                x="3"
-                y="7"
-                width="16"
-                height="14"
-                rx="3"
-            />
-
-            <path d="
-                M7 4h11
-                a3 3 0 0 1 3 3
-                v9
-            "/>
-
-            <path d="M7 12h8M7 16h5"/>
-
-        `
-
+    id: "ai-notes",
+    title: "AI Notes Generator",
+    short: "Notes",
+    icon: `<rect x="3" y="3" width="15" height="18" rx="3"/><path d="M7 8h5M7 12h3M11 18l1-4 8-8 2 2-8 8z"/>`
   },
-
   {
-
     id: "bookmarks",
 
     title: "Revision",
@@ -570,7 +546,7 @@ function nm34RenderBlankPage(page) {
 
     "ai-mcq",
 
-    "ai-flashcards"
+    "ai-notes"
 
   ];
 
@@ -625,6 +601,15 @@ function nm34RenderBlankPage(page) {
     `;
 
   desk.append(section);
+  if (page === "ai-notes") {
+    const host = section.querySelector(".nm34FutureContent");
+    const session = getSession();
+    const live = () => !!session && session === activeSession && session.user === auth.currentUser;
+    host.textContent = "Opening Notes…";
+    import("./notes-generator.js?v=60").then(({mountNotes})=>{
+      if (host.isConnected && live()) mountNotes(host,session,live);
+    }).catch(()=>{host.textContent="Notes could not load. Refresh the page.";});
+  }
 
 }
 
@@ -856,7 +841,7 @@ function nm34AnimatePage(page) {
 
     page === "ai-mcq" ||
 
-    page === "ai-flashcards"
+    page === "ai-notes"
 
   ) {
 
