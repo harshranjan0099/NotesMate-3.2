@@ -1613,7 +1613,7 @@ async function nm72Connect(page) {
 
     nm72Module = await import(
 
-      "./mcq-practice.js?v=72"
+      "./mcq-practice.js?v=73"
 
     );
 

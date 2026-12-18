@@ -432,6 +432,478 @@ export function mountMCQ(
        05. API CONNECTION
     ====================================== */
 
+    /* ==========================================
+   NOTESMATE V7.3
+   TIMED PRACTICE ENGINE
+========================================== */
+
+    let tick;
+
+    let offset = 0;
+
+    let leaving = false;
+
+    let playing = false;
+
+    const events = new AbortController();
+
+    const opts = {
+
+        capture: true,
+
+        signal: events.signal
+
+    };
+
+    const oldCleanup = cleanup;
+
+    cleanup = () => {
+
+        events.abort();
+
+        clearInterval(tick);
+
+        oldCleanup();
+
+    };
+
+
+    /* ==========================================
+       01. FIX SCROLL POSITION
+    ========================================== */
+
+    function top() {
+
+        requestAnimationFrame(() => {
+
+            if (!alive() || home) return;
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "instant"
+
+            });
+
+            document.querySelector(
+
+                "#workspace"
+
+            ).scrollTop = 0;
+
+            root.closest(
+
+                "#nm34BlankPage"
+
+            )?.scrollIntoView({
+
+                block: "start",
+
+                behavior: "instant"
+
+            });
+
+        });
+
+    }
+
+
+    /* ==========================================
+       02. PREMIUM POPUP
+    ========================================== */
+
+    function modal(html) {
+
+        const d = document.createElement("dialog");
+
+        d.className = "m7 mPopup m73";
+
+        d.innerHTML = html;
+
+        d.oncancel = event => {
+
+            event.preventDefault();
+
+        };
+
+        root.append(d);
+
+        d.showModal();
+
+        return d;
+
+    }
+
+
+    /* ==========================================
+       03. EXIT CONFIRMATION
+    ========================================== */
+
+    async function leave(next) {
+
+        if (busy || leaving) return;
+
+        leaving = true;
+
+        const d = modal(`
+
+        <div class="m73ExitIcon">!</div>
+
+        <h2>End this practice?</h2>
+
+        <p>
+
+            Are you sure you want to end
+            this practice?
+
+        </p>
+
+        <small>
+
+            Your streak progress stays saved.
+            Used credits will not be refunded.
+
+        </small>
+
+        <div class="m73ExitActions">
+
+            <button type="button">
+
+                Keep Practising
+
+            </button>
+
+            <button
+                type="button"
+                class="mPrimary"
+            >
+
+                Yes, End Practice
+
+            </button>
+
+        </div>
+
+    `);
+
+        const [no, yes] = d.querySelectorAll(
+
+            "button"
+
+        );
+
+
+        no.onclick = () => {
+
+            d.remove();
+
+            leaving = false;
+
+            clock();
+
+        };
+
+
+        yes.onclick = async () => {
+
+            yes.disabled = true;
+
+            no.disabled = true;
+
+            try {
+
+                await session.request(
+
+                    "mcqEnd",
+
+                    {
+
+                        sessionId: state.session.id
+
+                    }
+
+                );
+
+                if (!alive()) return;
+
+                clearInterval(tick);
+
+                playing = false;
+
+                leaving = false;
+
+                state.session = null;
+
+                d.remove();
+
+                next();
+
+            } catch (error) {
+
+                d.querySelector("p").textContent =
+
+                    error.message;
+
+                yes.disabled = false;
+
+                no.disabled = false;
+
+            }
+
+        };
+
+    }
+
+
+    /* ==========================================
+       04. NAVIGATION PROTECTION
+    ========================================== */
+
+    if (!home) {
+
+        window.addEventListener(
+
+            "click",
+
+            event => {
+
+                const target = event.target.closest(
+
+                    "#nm34BottomBar button," +
+
+                    "header.nm-header a.logo," +
+
+                    "#spHeaderSettings," +
+
+                    "#spNotificationBtn," +
+
+                    "#nmMember," +
+
+                    "#nm73Refresh"
+
+                );
+
+                if (
+
+                    !target ||
+
+                    (!playing && !busy)
+
+                ) return;
+
+
+                event.preventDefault();
+
+                event.stopImmediatePropagation();
+
+
+                if (
+
+                    target.dataset.nmRoute === "ai-mcq" ||
+
+                    busy
+
+                ) return;
+
+
+                leave(() => {
+
+                    render(true);
+
+                    target.click();
+
+                });
+
+            },
+
+            opts
+
+        );
+
+
+        window.addEventListener(
+
+            "nm:visit",
+
+            event => {
+
+                if (!playing && !busy) return;
+
+                event.stopImmediatePropagation();
+
+                const page = event.detail;
+
+                if (page !== "ai-mcq" && !busy) {
+
+                    leave(() => {
+
+                        window.dispatchEvent(
+
+                            new CustomEvent(
+
+                                "nm:visit",
+
+                                {
+
+                                    detail: page
+
+                                }
+
+                            )
+
+                        );
+
+                    });
+
+                }
+
+            },
+
+            opts
+
+        );
+
+
+        const here = location.href;
+
+        window.addEventListener(
+
+            "hashchange",
+
+            event => {
+
+                if (
+
+                    (!playing && !busy) ||
+
+                    location.href === here
+
+                ) return;
+
+                event.stopImmediatePropagation();
+
+                const destination = location.href;
+
+                history.replaceState(
+
+                    null,
+
+                    "",
+
+                    here
+
+                );
+
+                if (!busy) {
+
+                    leave(() => {
+
+                        location.assign(destination);
+
+                    });
+
+                }
+
+            },
+
+            opts
+
+        );
+
+    }
+
+
+    /* ==========================================
+       05. QUESTION COUNTDOWN TIMER
+    ========================================== */
+
+    function clock() {
+
+        const label = find(".mClock");
+
+        const s = state?.session;
+
+        if (
+
+            !label ||
+
+            !s?.deadline ||
+
+            !alive()
+
+        ) return;
+
+        const left = Math.max(
+
+            0,
+
+            Math.ceil(
+
+                (
+
+                    s.deadline -
+
+                    Date.now() -
+
+                    offset
+
+                ) / 1000
+
+            )
+
+        );
+
+        label.textContent = "◷ " + left + "s";
+
+        label.classList.toggle(
+
+            "urgent",
+
+            left <= 5
+
+        );
+
+
+        if (
+
+            !left &&
+
+            !busy &&
+
+            !leaving
+
+        ) {
+
+            clearInterval(tick);
+
+            load(
+
+                "mcqAnswer",
+
+                {
+
+                    sessionId: s.id,
+
+                    questionId:
+
+                        s.questions[index].id,
+
+                    timeout: true
+
+                }
+
+            );
+
+        }
+
+    }
+
+
+    /* ==========================================
+       06. API AND LOADING POPUPS
+    ========================================== */
+
     async function load(
 
         action = "mcqStatus",
@@ -440,148 +912,50 @@ export function mountMCQ(
 
     ) {
 
-        if (busy || !alive()) return;
+        if (
+
+            !alive() ||
+
+            busy ||
+
+            leaving
+
+        ) return;
+
 
         busy = true;
 
-        const before =
+        clearInterval(tick);
 
-            state?.streak.completedToday;
 
-        root.setAttribute(
+        const messages = {
 
-            "aria-busy",
+            mcqStatus: "NotesMate AI",
 
-            "true"
+            mcqStart: "Preparing your MCQs...",
 
-        );
+            mcqAnswer: "Checking...",
 
+            mcqNext: "Next question..."
 
-        const draft = find("form")
+        };
 
-            ? new FormData(find("form"))
 
-            : null;
+        const d = home
 
+            ? null
 
-        const controls = [
+            : modal(`
 
-            ...root.querySelectorAll(
+            <div class="mSpin"></div>
 
-                "button:enabled,input:enabled"
+            <strong role="status">
 
-            )
+                ${messages[action]}
 
-        ];
+            </strong>
 
-        controls.forEach(
-
-            control => control.disabled = true
-
-        );
-
-
-        const msg = find(".mMsg");
-
-
-        if (msg) {
-
-            msg.textContent =
-
-                action === "mcqStart"
-
-                    ? "Preparing your practice..."
-
-                    : action === "mcqAnswer"
-
-                        ? "Checking answer..."
-
-                        : "Updating...";
-
-        }
-
-
-        let loader;
-
-        if (action === "mcqStart") {
-
-            loader = document.createElement("dialog");
-
-            loader.className = "m7 mPopup mLoader";
-
-            loader.innerHTML = `
-
-                <div class="mLoaderLogo">
-
-                    N.
-
-                </div>
-
-                <h2>NotesMate AI</h2>
-
-                <div class="mLoadingTrack">
-
-                    <i></i>
-
-                </div>
-
-                <p role="status">
-
-                    Preparing your MCQs...
-
-                </p>
-
-                <small>
-
-                    Please keep this page open.
-
-                </small>
-
-            `;
-
-            root.append(loader);
-
-            loader.showModal();
-
-            const messages = [
-
-                "Understanding your topic...",
-
-                "Selecting important concepts...",
-
-                "Preparing exam-oriented MCQs...",
-
-                "Organising answer options...",
-
-                "Finalising your practice..."
-
-            ];
-
-            let step = 0;
-
-            loader.querySelector("p").textContent =
-
-                messages[0];
-
-            loader.stepTimer = setInterval(() => {
-
-                step++;
-
-                if (step >= messages.length) {
-
-                    clearInterval(loader.stepTimer);
-
-                    return;
-
-                }
-
-                loader.querySelector("p").textContent =
-
-                    messages[step];
-
-            }, 3000);
-
-        }
+        `);
 
 
         try {
@@ -596,183 +970,225 @@ export function mountMCQ(
 
             if (!alive()) return;
 
-            state = data;
+
+            offset =
+
+                (data.serverNow || Date.now()) -
+
+                Date.now();
+
 
             if (action === "mcqStart") {
 
                 review = false;
 
-                index = 0;
+            }
+
+
+            state = data;
+
+            const s = state.session;
+
+
+            if (s && !review) {
+
+                index = s.answers.length;
+
+
+                if (action === "mcqAnswer") {
+
+                    index = s.questions.findIndex(
+
+                        q => q.id === body.questionId
+
+                    );
+
+                } else if (
+
+                    s.input.seconds &&
+
+                    !s.deadline &&
+
+                    index > 0 &&
+
+                    index < s.questions.length
+
+                ) {
+
+                    index--;
+
+                }
 
             }
 
 
-            const s = state.session;
+            d?.remove();
+
+            render();
+
 
             if (
 
-                action !== "mcqAnswer" &&
+                !home &&
 
-                s &&
-
-                !review
+                action !== "mcqAnswer"
 
             ) {
 
-                index = s.questions.findIndex(
+                top();
 
-                    q => !s.answers.some(
+            }
 
-                        a => a.questionId === q.id
+
+            /* DAILY STREAK CELEBRATION */
+
+            if (
+
+                action === "mcqAnswer" &&
+
+                data.justCompleted
+
+            ) {
+
+                const win = modal(`
+
+                <div class="mPrize">🔥</div>
+
+                <h2>
+
+                    Day ${data.streak.current} ✅
+
+                </h2>
+
+                <p>
+
+                    Daily goal complete!
+
+                </p>
+
+            `);
+
+                win.classList.add("m73Celebration");
+
+                await new Promise(
+
+                    resolve => setTimeout(
+
+                        resolve,
+
+                        2000
 
                     )
 
                 );
 
-                if (index < 0) {
-
-                    index = s.questions.length;
-
-                }
+                win.remove();
 
             }
 
 
-            render(
+            if (home) {
 
-                Boolean(draft) &&
+                clearTimeout(timer);
 
-                action === "mcqStatus" &&
+                timer = setTimeout(
 
-                (
+                    refresh,
 
-                    !s ||
+                    Math.max(
 
-                    s.answers.length === s.questions.length
+                        1000,
 
-                )
+                        Date.parse(
 
-            );
+                            data.streak.day +
 
+                            "T00:00:00+05:30"
 
-            if (draft && find("form")) {
+                        ) +
 
-                for (const key of [
+                        86401000 -
 
-                    "subject",
+                        Date.now() -
 
-                    "topic",
+                        offset
 
-                    "difficulty",
+                    )
 
-                    "count"
-
-                ]) {
-
-                    const field = find("form")
-
-                        .elements.namedItem(key);
-
-                    if (
-
-                        field &&
-
-                        (
-
-                            key !== "count" ||
-
-                            data.usage.availableCounts.includes(
-
-                                Number(draft.get(key))
-
-                            )
-
-                        )
-
-                    ) {
-
-                        field.value = draft.get(key);
-
-                    }
-
-                }
+                );
 
             }
-
-
-            if (dialog.open) popup();
-
-
-            /* DAILY GOAL CELEBRATION */
-
-            if (
-
-                before === false &&
-
-                state.streak.completedToday &&
-
-                action === "mcqAnswer"
-
-            ) {
-
-                find(".mStreak")
-
-                    ?.classList.add("mWin");
-
-                find(".mMsg").textContent =
-
-                    "🔥 Daily goal complete! Your streak is saved.";
-
-            }
-
-
-            clearTimeout(timer);
-
-            timer = setTimeout(
-
-                refresh,
-
-                Math.max(
-
-                    1000,
-
-                    Date.parse(
-
-                        state.streak.day +
-
-                        "T00:00:00+05:30"
-
-                    ) +
-
-                    86401000 -
-
-                    Date.now()
-
-                )
-
-            );
 
         } catch (error) {
 
             if (!alive()) return;
 
-            controls.forEach(
+            d?.remove();
 
-                control => control.disabled = false
 
-            );
-
-            if (msg && state) {
-
-                msg.textContent =
-
-                    error.message ||
-
-                    "Please retry.";
-
-            } else {
+            if (home) {
 
                 root.innerHTML = `
+
+                <button type="button">
+
+                    Retry Streak
+
+                </button>
+
+            `;
+
+                find("button").onclick = () => load();
+
+                return;
+
+            }
+
+
+            const err = modal(`
+
+            <p></p>
+
+            <button type="button">
+
+                Retry
+
+            </button>
+
+            <button type="button">
+
+                Close
+
+            </button>
+
+        `);
+
+            err.querySelector("p").textContent =
+
+                error.message;
+
+
+            const [retry, close] =
+
+                err.querySelectorAll("button");
+
+
+            retry.onclick = () => {
+
+                err.remove();
+
+                load(action, body);
+
+            };
+
+
+            close.onclick = () => {
+
+                err.remove();
+
+                if (!state) {
+
+                    root.innerHTML = `
 
                     <button type="button">
 
@@ -780,59 +1196,86 @@ export function mountMCQ(
 
                     </button>
 
-                    <div
-                        class="mMsg"
-                        role="status"
-                    ></div>
-
                 `;
 
-                if (!home) {
+                    find("button").onclick = () => load();
 
-                    find(".mMsg").textContent =
+                } else if (find(".mClock")) {
 
-                        error.message;
+                    find(".mClock").textContent =
+
+                        "Reconnect";
+
+                    find(".mClock").onclick = () => load();
 
                 }
 
-                find("button").onclick = () => load();
-
-            }
+            };
 
         } finally {
 
-            if (loader) {
-
-                clearInterval(loader.stepTimer);
-
-                if (loader.open) loader.close();
-
-                loader.remove();
-
-            }
+            d?.remove();
 
             busy = false;
 
-            root.removeAttribute("aria-busy");
+            if (
+
+                alive() &&
+
+                find(".mClock") &&
+
+                !find("dialog[open]")
+
+            ) {
+
+                tick = setInterval(clock, 250);
+
+                clock();
+
+            }
 
         }
 
     }
 
 
-    /* ======================================
-       06. MAIN INTERFACE
-    ====================================== */
+    /* ==========================================
+       07. MAIN UI
+    ========================================== */
 
     function render(setup = false) {
 
+        clearInterval(tick);
+
         const {
 
-            usage: u,
+            session: s,
 
-            session: s
+            usage: u
 
         } = state;
+
+
+        playing =
+
+            !home &&
+
+            !setup &&
+
+            Boolean(s) &&
+
+            !review &&
+
+            index < s.questions.length;
+
+
+        root.classList.toggle(
+
+            "mPlaying",
+
+            playing || review
+
+        );
 
 
         root.innerHTML = home
@@ -841,42 +1284,37 @@ export function mountMCQ(
 
             : `
 
-                <div class="mHead">
+            <div class="mHead">
 
-                    ${streak()}
+                ${streak()}
 
-                    <span class="mUsage">
+                <span>
 
-                        <b>
+                    <b>
 
-                            ${u.plan.toUpperCase()}
+                        ${u.plan.toUpperCase()}
 
-                            · ${u.dailyLeft}/${u.dailyLimit}
+                        · ${u.dailyLeft}/${u.dailyLimit}
 
-                            left today
+                        left today
 
-                        </b>
+                    </b>
 
-                        <small>
+                    <small>
 
-                            ${u.monthlyLeft}/${u.monthlyLimit}
+                        ${u.monthlyLeft}/${u.monthlyLimit}
 
-                            left this month
+                        left this month
 
-                        </small>
+                    </small>
 
-                    </span>
+                </span>
 
-                </div>
+            </div>
 
-                <section class="mBody"></section>
+            <section class="mBody"></section>
 
-                <div
-                    class="mMsg"
-                    role="status"
-                ></div>
-
-            `;
+        `;
 
 
         find(".mStreak").onclick = popup;
@@ -889,18 +1327,20 @@ export function mountMCQ(
 
         if (!u.streakEnabled) {
 
+            playing = false;
+
             box.textContent =
 
-                "Choose an active Lite, Pro or Ultra plan to start practising.";
+                "Active membership required.";
 
             return;
 
         }
 
 
-        /* ==================================
-           07. PRACTICE FORM
-        ================================== */
+        /* ======================================
+           08. MCQ SETUP FORM
+        ====================================== */
 
         if (setup || !s) {
 
@@ -908,95 +1348,97 @@ export function mountMCQ(
 
                 box.textContent =
 
-                    "Your available MCQ limit has been reached.";
+                    "Your MCQ usage limit has been reached.";
 
                 return;
 
             }
 
 
-            const options = (name, values) =>
+            const choices = (
 
-                values.map((value, i) => `
+                name,
 
-                    <label>
+                values,
 
-                        <input
-                            type="radio"
-                            name="${name}"
-                            value="${value}"
-                            ${i === 0 ? "checked" : ""}
-                        >
+                defaultValue = values[0]
 
-                        <span>
+            ) => values.map(value => `
 
-                            ${value}
+            <label>
 
-                        </span>
+                <input
+                    type="radio"
+                    name="${name}"
+                    value="${value}"
+                    ${value === defaultValue
 
-                    </label>
+                    ? "checked"
 
-                `).join("");
+                    : ""
+
+                }
+                >
+
+                <span>
+
+                    ${value}${name === "seconds"
+
+                    ? "s"
+
+                    : ""
+
+                }
+
+                </span>
+
+            </label>
+
+        `).join("");
 
 
             box.innerHTML = `
 
-                <form>
+            <form>
 
-                    <div class="mEyebrow">
+                <div class="mFields">
 
-                        ✦ NOTESMATE AI
+                    <label>
 
-                    </div>
+                        Subject
 
-                    <h2>AI MCQ Practice</h2>
+                        <input
+                            type="text"
+                            required
+                            maxlength="80"
+                            name="subject"
+                            placeholder="Enter your subject"
+                        >
 
-                    <p>
+                    </label>
 
-                        Test your knowledge and strengthen
-                        your concepts with exam-oriented MCQs.
+                    <label>
 
-                    </p>
+                        Topic
 
-                    <div class="mFields">
+                        <input
+                            type="text"
+                            required
+                            maxlength="140"
+                            name="topic"
+                            placeholder="Enter the topic"
+                        >
 
-                        <label>
+                    </label>
 
-                            Subject
+                </div>
 
-                            <input
-                                name="subject"
-                                type="text"
-                                required
-                                maxlength="80"
-                                placeholder="Enter your subject"
-                                autocomplete="off"
-                            >
 
-                        </label>
+                <fieldset>
 
-                        <label>
+                    <legend>Difficulty</legend>
 
-                            Topic
-
-                            <input
-                                name="topic"
-                                type="text"
-                                required
-                                maxlength="140"
-                                placeholder="Enter the topic"
-                                autocomplete="off"
-                            >
-
-                        </label>
-
-                    </div>
-
-                    <fieldset>
-
-                        <legend>Difficulty</legend>
-
-                        ${options(
+                    ${choices(
 
                 "difficulty",
 
@@ -1014,13 +1456,18 @@ export function mountMCQ(
 
             )}
 
-                    </fieldset>
+                </fieldset>
 
-                    <fieldset>
 
-                        <legend>Number of Questions</legend>
+                <fieldset>
 
-                        ${options(
+                    <legend>
+
+                        Number of Questions
+
+                    </legend>
+
+                    ${choices(
 
                 "count",
 
@@ -1028,45 +1475,62 @@ export function mountMCQ(
 
             )}
 
-                    </fieldset>
+                </fieldset>
 
-                    <div class="nm63Instructions">
 
-                        <div class="nm63InstructionTitle">
+                <fieldset class="m73TimerOptions">
 
-                            * INSTRUCTIONS
+                    <legend>
 
-                        </div>
+                        Time Per Question
 
-                        <div class="nm63InstructionText">
+                    </legend>
 
-                            Enter your subject and a specific
-                            topic clearly for accurate,
-                            exam-oriented MCQs.
+                    ${choices(
 
-                        </div>
+                "seconds",
 
-                    </div>
+                [15, 30, 45, 60, 90, 120],
 
-                    <small>
+                30
 
-                        Each question uses one credit when
-                        your practice set is ready.
+            )}
 
-                    </small>
+                </fieldset>
 
-                    <button
-                        class="mPrimary"
-                        type="submit"
-                    >
 
-                        ✦ Start Practice
+                <div class="nm63Instructions">
 
-                    </button>
+                    <b>* INSTRUCTIONS</b>
 
-                </form>
+                    Enter your subject and a specific
+                    topic clearly for accurate,
+                    exam-oriented MCQs.
 
-            `;
+                </div>
+
+
+                <small>
+
+                    1 credit per question. Timeouts
+                    count as wrong and do not
+                    advance your streak.
+
+                </small>
+
+
+                <button
+                    class="mPrimary"
+                    type="submit"
+                >
+
+                    ✦ Start Practice
+
+                </button>
+
+            </form>
+
+        `;
 
 
             find("form").onsubmit = event => {
@@ -1081,6 +1545,8 @@ export function mountMCQ(
 
                 body.count = Number(body.count);
 
+                body.seconds = Number(body.seconds);
+
                 load("mcqStart", body);
 
             };
@@ -1090,9 +1556,9 @@ export function mountMCQ(
         }
 
 
-        /* ==================================
-           08. WRONG QUESTION REVIEW
-        ================================== */
+        /* ======================================
+           09. RECORD WRONG QUESTIONS
+        ====================================== */
 
         const wrong = s.questions.filter(
 
@@ -1116,106 +1582,104 @@ export function mountMCQ(
             : s.questions;
 
 
-        const question = list[index];
+        const q = list[index];
 
 
-        /* ==================================
-           09. RESULT DASHBOARD
-        ================================== */
+        /* ======================================
+           10. RESULT DASHBOARD
+        ====================================== */
 
-        if (!question) {
+        if (!q) {
 
-            const result = s.result;
+            review = false;
+
+            root.classList.remove("mPlaying");
+
+            const r = s.result;
 
             box.innerHTML = `
 
-                <div class="mResult">
+            <div class="mResult">
 
-                    <div class="mEyebrow">
+                <div class="mEyebrow">
 
-                        PRACTICE COMPLETE
-
-                    </div>
-
-                    <div class="mAccuracy">
-
-                        ${result.accuracy}%
-
-                    </div>
-
-                    <h2>Accuracy</h2>
-
-                    <div class="mResultGrid">
-
-                        <div>
-
-                            <strong>
-
-                                ${result.attempted}
-
-                            </strong>
-
-                            <small>Attempted</small>
-
-                        </div>
-
-                        <div>
-
-                            <strong>
-
-                                ${result.correct}
-
-                            </strong>
-
-                            <small>Correct</small>
-
-                        </div>
-
-                        <div>
-
-                            <strong>
-
-                                ${result.wrong}
-
-                            </strong>
-
-                            <small>Wrong</small>
-
-                        </div>
-
-                    </div>
+                    PRACTICE COMPLETE
 
                 </div>
 
-                ${wrong.length
+                <div class="mAccuracy">
+
+                    ${r.accuracy}%
+
+                </div>
+
+                <h2>Accuracy</h2>
+
+                <div class="mResultGrid">
+
+                    ${[
+
+                    "Attempted",
+
+                    "Correct",
+
+                    "Wrong"
+
+                ].map(key => `
+
+                        <div>
+
+                            <strong>
+
+                                ${r[key.toLowerCase()]}
+
+                            </strong>
+
+                            <small>
+
+                                ${key}
+
+                            </small>
+
+                        </div>
+
+                    `).join("")}
+
+                </div>
+
+            </div>
+
+
+            ${wrong.length
 
                     ? `
 
-                        <button
-                            type="button"
-                            class="mReview"
-                        >
+                    <button
+                        class="mReview"
+                        type="button"
+                    >
 
-                            Review Mistakes · Free
+                        Review Mistakes · Free
 
-                        </button>
+                    </button>
 
-                    `
+                `
 
                     : ""
 
                 }
 
-                <button
-                    class="mPrimary"
-                    type="button"
-                >
 
-                    Start New Practice
+            <button
+                class="mPrimary"
+                type="button"
+            >
 
-                </button>
+                Start New Practice
 
-            `;
+            </button>
+
+        `;
 
 
             if (wrong.length) {
@@ -1228,6 +1692,8 @@ export function mountMCQ(
 
                     render();
 
+                    top();
+
                 };
 
             }
@@ -1235,9 +1701,9 @@ export function mountMCQ(
 
             find(".mPrimary").onclick = () => {
 
-                review = false;
-
                 render(true);
+
+                top();
 
             };
 
@@ -1246,71 +1712,77 @@ export function mountMCQ(
         }
 
 
-        /* ==================================
-           10. QUESTION SCREEN
-        ================================== */
+        /* ======================================
+           11. QUESTION AND OPTIONS
+        ====================================== */
 
-        const answer = s.answers.find(
+        const a = s.answers.find(
 
-            a => a.questionId === question.id
+            answer => answer.questionId === q.id
 
         );
 
 
         box.innerHTML = `
 
-            <div class="mQuestionTop">
+        <div class="mQuestionTop">
 
-                <b>
+            <b>
 
-                    ${review ? "Review" : "Question"}
+                ${review ? "Review" : "Question"}
 
-                    ${index + 1} / ${list.length}
+                ${index + 1} / ${list.length}
 
-                </b>
+            </b>
 
-                <span>
 
-                    ${s.result.correct} Correct
+            ${!a && s.deadline
 
-                </span>
+                ? '<span class="mClock"></span>'
 
-            </div>
+                : ""
 
-            <progress
-                max="${list.length}"
-                value="${review
+            }
+
+        </div>
+
+
+        <progress
+            max="${list.length}"
+            value="${review
 
                 ? index + 1
 
                 : s.answers.length
 
             }"
-            ></progress>
+        ></progress>
 
-            <h3></h3>
 
-            <div class="mOptions"></div>
+        <h3></h3>
 
-            <div class="mFeedback"></div>
+        <div class="mOptions"></div>
 
-            <div class="mNav">
+        <div class="mFeedback"></div>
 
-                <button
-                    class="mPrev"
-                    type="button"
-                >
 
-                    ← Previous
+        <div class="mNav">
 
-                </button>
+            <button
+                class="mPrev"
+                type="button"
+            >
 
-                <button
-                    class="mNext mPrimary"
-                    type="button"
-                >
+                ← Previous
 
-                    ${index === list.length - 1
+            </button>
+
+            <button
+                class="mPrimary mNext"
+                type="button"
+            >
+
+                ${index === list.length - 1
 
                 ? "Results"
 
@@ -1318,198 +1790,229 @@ export function mountMCQ(
 
             }
 
-                </button>
+            </button>
 
-            </div>
+        </div>
 
-        `;
-
-
-        find("h3").textContent = question.question;
+    `;
 
 
-        /* FOUR OPTIONS */
+        find("h3").textContent = q.question;
 
-        question.options.forEach(
-
-            (value, i) => {
-
-                const button =
-
-                    document.createElement("button");
-
-                button.type = "button";
-
-                const label =
-
-                    document.createElement("span");
-
-                label.textContent = value;
-
-                equations(label);
-
-                button.append(
-
-                    "ABCD"[i] + ". ",
-
-                    label
-
-                );
-
-                button.disabled = Boolean(answer);
+        equations(find("h3"));
 
 
-                /* CORRECT OPTION */
+        q.options.forEach((text, i) => {
 
-                if (
+            const button =
 
-                    answer &&
+                document.createElement("button");
 
-                    i === answer.correctIndex
+            const span =
 
-                ) {
+                document.createElement("span");
 
-                    button.className = "mGood";
+            button.type = "button";
 
-                    button.append(" ✓");
+            span.textContent = text;
 
-                }
-
-
-                /* WRONG OPTION */
-
-                if (
-
-                    answer &&
-
-                    i === answer.selectedIndex &&
-
-                    !answer.correct
-
-                ) {
-
-                    button.className = "mBad";
-
-                    button.append(" ✕");
-
-                }
+            equations(span);
 
 
-                button.onclick = () => {
+            button.append(
 
-                    if (answer) return;
+                "ABCD"[i] + ". ",
 
-                    load(
+                span
 
-                        "mcqAnswer",
+            );
 
-                        {
-
-                            sessionId: s.id,
-
-                            questionId: question.id,
-
-                            selectedIndex: i
-
-                        }
-
-                    );
-
-                };
+            button.disabled = Boolean(a);
 
 
-                find(".mOptions").append(button);
+            if (a && i === a.correctIndex) {
+
+                button.className = "mGood";
+
+                button.append(" ✓");
 
             }
 
-        );
+
+            if (
+
+                a &&
+
+                !a.correct &&
+
+                i === a.selectedIndex
+
+            ) {
+
+                button.className = "mBad";
+
+                button.append(" ✕");
+
+            }
 
 
-        /* ==================================
-           11. SHORT EXPLANATIONS
-        ================================== */
+            button.onclick = () => {
 
-        if (answer && !answer.correct) {
+                if (a || busy) return;
+
+                load(
+
+                    "mcqAnswer",
+
+                    {
+
+                        sessionId: s.id,
+
+                        questionId: q.id,
+
+                        selectedIndex: i
+
+                    }
+
+                );
+
+            };
+
+
+            find(".mOptions").append(button);
+
+        });
+
+
+        /* ======================================
+           12. WRONG ANSWER / TIMEOUT
+        ====================================== */
+
+        if (a && !a.correct) {
 
             const feedback = find(".mFeedback");
 
             feedback.innerHTML = `
 
-                <b>Why your answer is wrong</b>
+            <b>
 
-                <p></p>
+                ${a.timeout
 
-                <b>Why the correct answer is right</b>
+                    ? "Time's up!"
 
-                <p></p>
+                    : "Why your answer is wrong"
 
-            `;
+                }
+
+            </b>
+
+            <p></p>
+
+            <b>
+
+                Why the correct answer is right
+
+            </b>
+
+            <p></p>
+
+        `;
 
             feedback.children[1].textContent =
 
-                answer.wrongReason;
+                a.wrongReason;
 
             feedback.children[3].textContent =
 
-                answer.correctReason;
+                a.correctReason;
+
+            equations(feedback);
 
         }
 
 
-        equations(find("h3"));
+        /* ======================================
+           13. QUESTION NAVIGATION
+        ====================================== */
 
-        equations(find(".mFeedback"));
+        find(".mPrev").disabled =
 
+            index === 0 ||
 
-        /* ==================================
-           12. QUESTION NAVIGATION
-        ================================== */
-
-        find(".mPrev").disabled = index === 0;
-
-        find(".mNext").disabled = !answer;
+            (!a && Boolean(s.deadline));
 
 
-        function move(amount) {
-
-            index += amount;
-
-            render();
-
-            root.scrollIntoView({
-
-                block: "start"
-
-            });
-
-        }
+        find(".mNext").disabled = !a;
 
 
         find(".mPrev").onclick = () => {
 
-            if (index > 0) move(-1);
+            index--;
+
+            render();
+
+            top();
 
         };
 
 
         find(".mNext").onclick = () => {
 
-            if (answer) move(1);
+            if (
+
+                !review &&
+
+                s.input.seconds &&
+
+                index + 1 === s.answers.length &&
+
+                index + 1 < list.length
+
+            ) {
+
+                load(
+
+                    "mcqNext",
+
+                    {
+
+                        sessionId: s.id,
+
+                        questionId:
+
+                            list[index + 1].id
+
+                    }
+
+                );
+
+            } else {
+
+                index++;
+
+                render();
+
+                top();
+
+            }
 
         };
+
+
+        clock();
 
     }
 
 
-    /* ======================================
-       13. START
-    ====================================== */
+    /* ==========================================
+       14. INITIAL LOADER
+    ========================================== */
 
-    root.textContent = home
+    root.innerHTML = home
 
         ? "🔥 ..."
 
-        : "Opening practice...";
+        : '<div class="mSpin"></div>';
 
     load();
 

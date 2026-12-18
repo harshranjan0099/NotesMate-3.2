@@ -64,7 +64,7 @@
   </script>
   <!-- NOTESMATE V7.2 MCQ PRACTICE -->
 
-  <link rel="stylesheet" href="./mcq-practice.css?v=72">
+  <link rel="stylesheet" href="./mcq-practice.css?v=73">
 </head>
 
 
@@ -819,6 +819,20 @@
             <path d="M8 21V16H3" />
 
             <path d="M21 16H16V21" />
+
+          </svg>
+
+        </button>
+        <!-- NOTESMATE V7.3 REFRESH -->
+
+        <button id="nm73Refresh" type="button" aria-label="Refresh NotesMate" title="Refresh">
+
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+
+            <path d="M20 6V11H15" />
+
+            <path d="M20 11A8 8 0 1 0 19 16" />
 
           </svg>
 
@@ -6045,7 +6059,7 @@
   <script src="landing-v4.js?v=40" defer></script>
   <!-- NOTESMATE AI CONTROLLER -->
   <script type="module" src="notesmate-ai.js?v=72"></script>
-  <script type="module" src="./predictor.js?v=72"></script>
+  <script type="module" src="./predictor.js?v=73"></script>
   <!-- NOTESMATE PREMIUM PORTAL NAVIGATION V5.1 -->
   <!-- NOTESMATE MEMBERSHIP COMPARISON V1 -->
 
@@ -6147,6 +6161,16 @@
       syncFullscreen();
 
     })();
+
+  </script>
+  <script>
+
+    document.getElementById("nm73Refresh")
+      ?.addEventListener("click", () => {
+
+        window.location.reload();
+
+      });
 
   </script>
 </body>
