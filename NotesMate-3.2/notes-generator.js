@@ -1,7 +1,7 @@
 import {
   equations,
   loading
-} from "./study.js?v=62";
+} from "./study.js?v=64";
 export function mountNotes(root, session, live) {
   if (!session) return;
   root.classList.add("n6");
@@ -72,35 +72,22 @@ export function mountNotes(root, session, live) {
 
     </div>
 
-    <div class="nm63Instructions">
+   <div class="nm63Instructions">
 
-        <div class="nm63InstructionTitle">
+    <div class="nm63InstructionTitle">
 
-            * INSTRUCTIONS
-
-        </div>
-
-        <div class="nm63InstructionText">
-
-            Enter your subject and a specific topic
-            clearly for accurate, well-structured study notes.
-
-        </div>
-
-        <div class="nm63InstructionText">
-
-            Use academic topics only. Notes are shared
-            across students. Avoid entering personal details.
-
-        </div>
-
-        <div class="nm63NotesCost">
-
-            1 new set of notes = 1 usage
-
-        </div>
+        * INSTRUCTIONS
 
     </div>
+
+    <div class="nm63InstructionText">
+
+        Enter your subject and a specific topic clearly
+        for accurate, well-structured digital premium notes.
+
+    </div>
+
+</div>
 
     <button
         class="n6primary"
@@ -683,23 +670,7 @@ export function mountNotes(root, session, live) {
     quota.title =
       `${monthlyLeft} / ${usage.monthly} left this month`;
 
-    let monthly = form.querySelector(
-      ".nm63Monthly"
-    );
 
-    if (!monthly) {
-
-      monthly = document.createElement("div");
-
-      monthly.className = "nm63Monthly";
-
-      form.querySelector(".nm63NotesCost")
-        ?.after(monthly);
-
-    }
-
-    monthly.textContent =
-      `${monthlyLeft} / ${usage.monthly} left this month`;
 
   }
   async function open(id, at) {

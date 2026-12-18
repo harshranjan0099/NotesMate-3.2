@@ -2336,3 +2336,483 @@ html body #workspace .n6reader article .n7Content section:not(.purple,
     }
 
 }
+
+/* ==========================================
+   NOTESMATE V6.4
+   SMART TABLE AND EQUATION LAYOUT
+========================================== */
+
+
+/* ==========================================
+   01. NOTEBOOK CONTENT
+========================================== */
+
+html body #workspace .n6reader article .n7Content {
+
+    min-width: 0 !important;
+
+    max-width: 100% !important;
+
+    box-sizing: border-box !important;
+
+}
+
+html body #workspace .n6reader article .n7Content section {
+
+    min-width: 0 !important;
+
+    max-width: 100% !important;
+
+    box-sizing: border-box !important;
+
+    height: auto !important;
+
+    max-height: none !important;
+
+}
+
+
+/* ==========================================
+   02. NATURAL TEXT WRAPPING
+========================================== */
+
+html body #workspace .n6reader article .n7Content:is(p, li, h3) {
+
+    word-break: normal !important;
+
+    overflow-wrap: break-word !important;
+
+    white-space: pre-line !important;
+
+    hyphens: none !important;
+
+    height: auto !important;
+
+    max-height: none !important;
+
+    min-width: 0 !important;
+
+}
+
+html body #workspace .n6reader article .n7Content li {
+
+    position: relative;
+
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================
+   03. RESPONSIVE TABLE CONTAINER
+========================================== */
+
+html body #workspace .n6reader article .n7Content .n6table {
+
+    display: block !important;
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    min-width: 0 !important;
+
+    height: auto !important;
+
+    overflow-x: auto !important;
+
+    overflow-y: hidden !important;
+
+    border: 1px solid #c6c9ed !important;
+
+    border-radius: 16px !important;
+
+    background: #ffffff !important;
+
+    box-sizing: border-box !important;
+
+    scrollbar-width: none !important;
+
+    -webkit-overflow-scrolling: touch;
+
+    overscroll-behavior-x: contain;
+
+    margin-bottom: 24px !important;
+
+}
+
+html body #workspace .n6reader .n6table::-webkit-scrollbar {
+
+    display: none !important;
+
+    width: 0 !important;
+
+    height: 0 !important;
+
+}
+
+
+/* ==========================================
+   04. AUTOMATIC COLUMN WIDTH
+========================================== */
+
+html body #workspace .n6reader article .n7Content .n6table table {
+
+    display: table !important;
+
+    width: 100% !important;
+
+    min-width: 100% !important;
+
+    max-width: none !important;
+
+    table-layout: auto !important;
+
+    border-collapse: separate !important;
+
+    border-spacing: 0 !important;
+
+    margin: 0 !important;
+
+    background: #ffffff !important;
+
+    box-sizing: border-box !important;
+
+}
+
+html body #workspace .n6reader article .n7Content .n6table table tr {
+
+    display: table-row !important;
+
+    height: auto !important;
+
+}
+
+
+/* ==========================================
+   05. TABLE TEXT
+========================================== */
+
+html body #workspace .n6reader article .n7Content .n6table table :is(td, th) {
+
+    display: table-cell !important;
+
+    width: auto !important;
+
+    height: auto !important;
+
+    max-height: none !important;
+
+    padding: 12px 15px !important;
+
+    font-family:
+        "Caveat",
+        cursive !important;
+
+    font-size: clamp(19px,
+            2.2vw,
+            25px) !important;
+
+    line-height: 1.38 !important;
+
+    font-weight: 600 !important;
+
+    letter-spacing: 0 !important;
+
+    white-space: normal !important;
+
+    word-break: normal !important;
+
+    overflow-wrap: normal !important;
+
+    hyphens: none !important;
+
+    text-align: left !important;
+
+    vertical-align: middle !important;
+
+    color: #101b3a !important;
+
+    border: none !important;
+
+    border-right:
+        1px solid #d8ddf0 !important;
+
+    border-bottom:
+        1px solid #d8ddf0 !important;
+
+    background-image: none !important;
+
+    box-sizing: border-box !important;
+
+}
+
+html body #workspace .n6reader article .n7Content .n6table table :is(td, th) * {
+
+    word-break: normal !important;
+
+    overflow-wrap: normal !important;
+
+    hyphens: none !important;
+
+}
+
+
+/* ==========================================
+   06. FIRST COLUMN
+========================================== */
+
+html body #workspace .n6reader article .n7Content .n6table table:is(td, th):first-child {
+
+    white-space: nowrap !important;
+
+    width: 1% !important;
+
+    min-width: max-content !important;
+
+    font-weight: 700 !important;
+
+}
+
+
+/* ==========================================
+   07. TABLE HEADINGS
+========================================== */
+
+html body #workspace .n6reader article .n7Content .n6table table th {
+
+    white-space: nowrap !important;
+
+    background: #e9e6ff !important;
+
+    color: #342174 !important;
+
+    font-weight: 700 !important;
+
+}
+
+
+/* ==========================================
+   08. ALTERNATE ROWS
+========================================== */
+
+html body #workspace .n6reader article .n7Content .n6table table tr:nth-child(even) td {
+
+    background: #ffffff !important;
+
+}
+
+html body #workspace .n6reader article .n7Content .n6table table tr:nth-child(odd) td {
+
+    background: #f6f6ff !important;
+
+}
+
+html body #workspace .n6reader article .n7Content .n6table table:is(td, th):last-child {
+
+    border-right: none !important;
+
+}
+
+html body #workspace .n6reader article .n7Content .n6table table tr:last-child td {
+
+    border-bottom: none !important;
+
+}
+
+
+/* ==========================================
+   09. MATHEMATICAL EQUATIONS
+========================================== */
+
+html body #workspace .n6reader .nm64Equation {
+
+    display: block !important;
+
+    position: relative !important;
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+    min-width: 0 !important;
+
+    height: auto !important;
+
+    max-height: none !important;
+
+    padding: 15px 13px !important;
+
+    margin: 12px 0 !important;
+
+    border-radius: 13px !important;
+
+    border: 1px solid #d6d1f7 !important;
+
+    border-left: 3px solid #8161d8 !important;
+
+    background: #f5f3ff !important;
+
+    line-height: 1.6 !important;
+
+    overflow-x: auto !important;
+
+    overflow-y: hidden !important;
+
+    white-space: nowrap !important;
+
+    box-sizing: border-box !important;
+
+    scrollbar-width: none !important;
+
+    -webkit-overflow-scrolling: touch;
+
+}
+
+html body #workspace .n6reader .nm64Equation::-webkit-scrollbar {
+
+    display: none !important;
+
+}
+
+html body #workspace .n6reader .nm64Equation math {
+
+    display: block !important;
+
+    width: max-content !important;
+
+    max-width: none !important;
+
+    margin: 0 auto !important;
+
+    padding: 3px 0 !important;
+
+    color: #17254d !important;
+
+    font-size: 1em !important;
+
+}
+
+
+/* ==========================================
+   10. INLINE EQUATIONS
+========================================== */
+
+html body #workspace .n6reader .nm64InlineEquation {
+
+    display: inline-block !important;
+
+    max-width: 100% !important;
+
+    vertical-align: middle !important;
+
+    overflow-x: auto !important;
+
+    overflow-y: hidden !important;
+
+    scrollbar-width: none !important;
+
+    line-height: 1.5 !important;
+
+    padding: 3px 0 !important;
+
+    white-space: nowrap !important;
+
+    color: #142247 !important;
+
+}
+
+html body #workspace .n6reader .nm64InlineEquation::-webkit-scrollbar {
+
+    display: none !important;
+
+}
+
+html body #workspace .n6reader .nm64InlineEquation math {
+
+    width: max-content;
+
+    color: #142247 !important;
+
+}
+
+
+/* MATHEMATICAL FONT */
+
+html body #workspace .n6reader math:is(mi, mn, mtext) {
+
+    font-family:
+        "Caveat",
+        "Cambria Math",
+        serif !important;
+
+    color: #142247 !important;
+
+}
+
+
+/* INVALID EQUATION FALLBACK */
+
+html body #workspace .n6reader .nm64MathFallback {
+
+    display: inline;
+
+    white-space: pre-wrap !important;
+
+    overflow-wrap: anywhere !important;
+
+    color: #142247 !important;
+
+}
+
+
+/* ==========================================
+   11. MOBILE TABLE OPTIMISATION
+========================================== */
+
+@media (max-width: 600px) {
+
+    html body #workspace .n6reader article .n7Content .n6table table :is(td, th) {
+
+        font-size: 19px !important;
+
+        padding: 10px 11px !important;
+
+        line-height: 1.38 !important;
+
+    }
+
+    html body #workspace .n6reader article .n7Content .n6table table td:not(:first-child) {
+
+        min-width: 145px !important;
+
+    }
+
+    html body #workspace .n6reader .nm64Equation {
+
+        padding: 12px 10px !important;
+
+        border-radius: 11px !important;
+
+        margin: 10px 0 !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   12. TABLET OPTIMISATION
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1024px) {
+
+    html body #workspace .n6reader article .n7Content .n6table table :is(td, th) {
+
+        font-size: 22px !important;
+
+        padding: 12px 14px !important;
+
+    }
+
+}

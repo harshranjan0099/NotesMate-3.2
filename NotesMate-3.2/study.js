@@ -3,74 +3,115 @@
    MATHEMATICAL EQUATION ENGINE
 ========================================== */
 
+/* ==========================================
+   NOTESMATE V6.4
+   MATHEMATICAL RENDERING ENGINE
+========================================== */
+
 export function equations(root) {
 
     if (!root || !window.katex) return;
 
-    const walk = document.createTreeWalker(
+    const walker = document.createTreeWalker(
         root,
         NodeFilter.SHOW_TEXT
     );
 
     const nodes = [];
 
-    while (walk.nextNode()) {
+    while (walker.nextNode()) {
 
-        nodes.push(walk.currentNode);
+        nodes.push(walker.currentNode);
 
     }
 
-    for (const t of nodes) {
+    for (const node of nodes) {
+
+        const parent = node.parentElement;
+
+        if (!parent) continue;
 
         if (
-
-            t.parentElement.closest(
-                "math, .eq, button, script, style"
+            parent.closest(
+                "math, .eq, .katex, button, script, style, textarea, code, pre"
             )
+        ) {
+            continue;
+        }
 
-        ) continue;
+        const text = node.data;
+
+        /*
+           Supported equation formats:
+
+           \(...\)
+           \[...\]
+           $$...$$
+           $x^2$
+
+           Currency beginning with a digit
+           remains normal text.
+        */
 
         const rx =
-            /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$/g;
+            /\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|(?<!\\)\$(?![\s\d$])([^$\n]*?[^\s$\n])\$(?!\d)/g;
 
         const fragment =
             document.createDocumentFragment();
 
         let last = 0;
 
-        for (const match of t.data.matchAll(rx)) {
+        let changed = false;
+
+        for (const match of text.matchAll(rx)) {
 
             const tex = (
 
                 match[1] ??
                 match[2] ??
                 match[3] ??
-                match[4]
+                match[4] ??
+                ""
 
             ).trim();
 
+            if (!tex) continue;
+
+            const inTable = Boolean(
+
+                parent.closest("td, th")
+
+            );
+
+            const displayEquation =
+
+                match[1] != null ||
+
+                match[3] != null;
+
+            const complexEquation =
+
+                tex.length > 35 ||
+
+                /\\(frac|dfrac|begin|sum|int|lim|prod|sqrt)\b/.test(tex);
+
             const block =
 
-                !t.parentElement.closest("td, th") &&
+                !inTable &&
 
                 (
-
-                    match[1] != null ||
-
-                    match[3] != null ||
-
-                    tex.length > 22 ||
-
-                    /[=]|\\(frac|to|begin|sum|int|sqrt|lim)/.test(tex)
-
+                    displayEquation ||
+                    complexEquation
                 );
 
             const element =
                 document.createElement("span");
 
             element.className = block
-                ? "eq wide"
-                : "eq";
+
+                ? "eq wide nm64Equation"
+
+                : "eq nm64InlineEquation";
 
             try {
 
@@ -88,11 +129,13 @@ export function equations(root) {
 
                         trust: false,
 
+                        strict: "ignore",
+
+                        throwOnError: true,
+
                         maxExpand: 500,
 
-                        maxSize: 12,
-
-                        throwOnError: true
+                        maxSize: 12
 
                     }
 
@@ -100,13 +143,16 @@ export function equations(root) {
 
             } catch {
 
+                element.className =
+                    "nm64MathFallback";
+
                 element.textContent = tex;
 
             }
 
             fragment.append(
 
-                t.data.slice(last, match.index),
+                text.slice(last, match.index),
 
                 element
 
@@ -114,15 +160,19 @@ export function equations(root) {
 
             last = match.index + match[0].length;
 
+            changed = true;
+
         }
 
-        if (last) {
+        if (changed) {
 
             fragment.append(
-                t.data.slice(last)
+
+                text.slice(last)
+
             );
 
-            t.replaceWith(fragment);
+            node.replaceWith(fragment);
 
         }
 

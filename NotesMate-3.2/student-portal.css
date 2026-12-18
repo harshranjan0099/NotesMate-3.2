@@ -16962,3 +16962,256 @@ html body:has(#workspace[data-sp-theme="light"]:not([hidden])) header.nm-header 
     font-size: 13px;
 
 }
+
+/* ==========================================
+   NOTESMATE V6.4
+   PERSONAL SETTINGS SCROLLBAR
+========================================== */
+
+html body #spSettingsDialog,
+html body #spSettingsDialog * {
+
+    scrollbar-width: none !important;
+
+    -ms-overflow-style: none !important;
+
+}
+
+html body #spSettingsDialog::-webkit-scrollbar,
+html body #spSettingsDialog *::-webkit-scrollbar {
+
+    display: none !important;
+
+    width: 0 !important;
+
+    height: 0 !important;
+
+    background: transparent !important;
+
+}
+
+html body #spSettingsDialog {
+
+    overflow-y: auto !important;
+
+    overflow-x: hidden !important;
+
+    overscroll-behavior: contain;
+
+    -webkit-overflow-scrolling: touch;
+
+}
+
+/* ==========================================
+   NOTESMATE V6.4
+   PREMIUM FULLSCREEN ICON
+========================================== */
+
+html body #workspaceHeader button#nm64Fullscreen[hidden] {
+
+    display: none !important;
+
+}
+
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions button#nm64Fullscreen:not([hidden]) {
+
+    position: absolute !important;
+
+    left: 82px !important;
+
+    right: auto !important;
+
+    top: 50% !important;
+
+    transform: translateY(-50%) !important;
+
+    display: inline-flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    width: 44px !important;
+
+    height: 44px !important;
+
+    min-width: 0 !important;
+
+    min-height: 0 !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+    border-radius: 14px !important;
+
+    border: 1px solid rgba(155, 137, 255, .27) !important;
+
+    background:
+        linear-gradient(145deg,
+            rgba(139, 92, 246, .13),
+            rgba(79, 70, 229, .05)) !important;
+
+    color: #c4b5fd !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .06),
+        0 4px 16px rgba(90, 70, 210, .08);
+
+    cursor: pointer !important;
+
+    visibility: visible !important;
+
+    opacity: 1 !important;
+
+    pointer-events: auto !important;
+
+    z-index: 15;
+
+    box-sizing: border-box;
+
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+
+}
+
+html body #workspaceHeader #nm64Fullscreen svg {
+
+    width: 21px !important;
+
+    height: 21px !important;
+
+    flex-shrink: 0;
+
+    pointer-events: none;
+
+    transition: transform .25s ease;
+
+}
+
+#nm64Fullscreen .nm64Expand {
+
+    display: block !important;
+
+}
+
+#nm64Fullscreen .nm64Collapse {
+
+    display: none !important;
+
+}
+
+#nm64Fullscreen.nm64Active .nm64Expand {
+
+    display: none !important;
+
+}
+
+#nm64Fullscreen.nm64Active .nm64Collapse {
+
+    display: block !important;
+
+}
+
+html body #workspaceHeader #nm64Fullscreen:active svg {
+
+    transform: scale(.82);
+
+}
+
+@media (hover: hover) {
+
+    html body #workspaceHeader #nm64Fullscreen:hover svg {
+
+        transform: scale(1.13);
+
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions button#nm64Fullscreen:not([hidden]) {
+
+        left: 57px !important;
+
+        width: 38px !important;
+
+        height: 40px !important;
+
+        border-radius: 12px !important;
+
+    }
+
+    html body #workspaceHeader #nm64Fullscreen svg {
+
+        width: 19px !important;
+
+        height: 19px !important;
+
+    }
+
+}
+
+
+/* SMALL MOBILE DEVICES */
+
+@media (max-width: 370px) {
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo {
+
+        font-size: 14px !important;
+
+        letter-spacing: -.6px !important;
+
+    }
+
+    html body:has(#workspace:not([hidden])) header.nm-header>a.logo b {
+
+        width: 27px !important;
+
+        height: 27px !important;
+
+        font-size: 16px !important;
+
+        margin-right: 5px !important;
+
+    }
+
+    html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions button#nm64Fullscreen:not([hidden]) {
+
+        left: 51px !important;
+
+        width: 34px !important;
+
+        border: none !important;
+
+        background: transparent !important;
+
+        box-shadow: none !important;
+
+    }
+
+}
+
+
+/* LIGHT THEME */
+
+html body:has(#workspace[data-sp-theme="light"]:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions button#nm64Fullscreen:not([hidden]) {
+
+    color: #6039c7 !important;
+
+    background: #f3efff !important;
+
+    border-color: #d8ceff !important;
+
+}

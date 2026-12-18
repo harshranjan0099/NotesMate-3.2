@@ -1,6 +1,6 @@
 import {
   equations
-} from "./study.js?v=62";
+} from "	./study.js?v=64";
 // =====================================================
 // NOTESMATE AI QUESTIONS PREDICTOR
 // STUDENT QUESTION BANK SYSTEM
@@ -609,7 +609,7 @@ function nm34RenderBlankPage(page) {
     const session = getSession();
     const live = () => !!session && session === activeSession && session.user === auth.currentUser;
     host.textContent = "Opening Notes…";
-    import("./notes-generator.js?v=63").then(({ mountNotes }) => {
+    import("./notes-generator.js?v=64").then(({ mountNotes }) => {
       if (host.isConnected && live()) mountNotes(host, session, live);
     }).catch(() => { host.textContent = "Notes could not load. Refresh the page."; });
   }
@@ -2022,13 +2022,7 @@ function render(page) {
     <div class="nm63InstructionText">
 
         Enter your subject and a specific topic clearly
-        for accurate, exam-oriented questions.
-
-    </div>
-
-    <div class="nm41Cost">
-
-        1 question = 1 usage
+        for accurate, exam-oriented questions and answers.
 
     </div>
 
