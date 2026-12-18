@@ -1295,7 +1295,7 @@ export function mountMCQ(
                 <div class="nm76Setup"></div>`;
             find(".mStreak").onclick = popup;
             find(".nm76Quota").textContent = u.streakEnabled
-                ? `${plan} • ${u.dailyLeft} / ${u.dailyLimit} left today\n${u.monthlyLeft} / ${u.monthlyLimit} left this month`
+                ? `${plan} • ${u.dailyLeft} / ${u.dailyLimit} left today`
                 : "Plan required";
             const setupHost = find(".nm76Setup");
             if (!u.streakEnabled || !u.availableCounts.length) {

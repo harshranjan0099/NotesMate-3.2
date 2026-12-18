@@ -659,17 +659,8 @@ export function mountNotes(root, session, live) {
       usage.daily - usage.d
     );
 
-    const monthlyLeft = Math.max(
-      0,
-      usage.monthly - usage.m
-    );
-
     quota.textContent =
-      `${plan} • ${dailyLeft} / ${usage.daily} left today` +
-      (usage.monthly ? `\n${monthlyLeft} / ${usage.monthly} left this month` : "");
-
-    quota.title =
-      `${monthlyLeft} / ${usage.monthly} left this month`;
+      `${plan} • ${dailyLeft} / ${usage.daily} left today`;
 
 
 
