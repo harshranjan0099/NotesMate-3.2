@@ -17417,3 +17417,15 @@ html body #workspace #qbStudent .nmRevisionTile .nm54QuestionTitle {
     }
 
 }
+/* Smaller membership badges */
+html body #workspaceHeader #nmMember {
+    scale: 0.75 !important;
+    transform-origin: right center;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    html body #workspaceHeader #nmMember {
+        scale: 0.70 !important;
+    }
+}
