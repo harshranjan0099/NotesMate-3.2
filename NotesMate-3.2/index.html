@@ -70,83 +70,149 @@
 
   <link rel="stylesheet" href="./luxury-badges.css?v=82">
   <style>
-    /* NOTESMATE V8.8 — ULTRA VERIFIED */
+    /* ==========================================
+   NOTESMATE V8.9
+   ULTRA PREMIUM VERIFIED BADGE
+========================================== */
 
-    body:has(#nmMember[data-tier="ultra"]) *:is(#spHeaderSettings, #spSettingsAvatar) {
+    body:has(#nmMember[data-tier="ultra"]) #spHeaderSettings,
+    body:has(#nmMember[data-tier="ultra"]) #spSettingsAvatar {
 
       position: relative !important;
       overflow: visible !important;
 
+      --nm-tick-size: 16px;
+      --nm-tick-right: -2px;
+      --nm-tick-bottom: -2px;
+
     }
 
-    /* PREMIUM BLUE TICK */
+    /* PROFILE PHOTO SIZE */
 
-    body:has(#nmMember[data-tier="ultra"]) *:is(#spHeaderSettings, #spSettingsAvatar)::after {
+    body:has(#nmMember[data-tier="ultra"]) #spSettingsAvatar {
 
-      content: "✓" !important;
+      --nm-tick-size: 23px;
+      --nm-tick-right: 0px;
+      --nm-tick-bottom: 0px;
+
+    }
+
+    /* BOTH BADGE LAYERS */
+
+    body:has(#nmMember[data-tier="ultra"]) #spHeaderSettings::before,
+    body:has(#nmMember[data-tier="ultra"]) #spHeaderSettings::after,
+    body:has(#nmMember[data-tier="ultra"]) #spSettingsAvatar::before,
+    body:has(#nmMember[data-tier="ultra"]) #spSettingsAvatar::after {
+
+      content: "" !important;
 
       position: absolute !important;
 
-      right: -4px !important;
-      bottom: -4px !important;
+      width: var(--nm-tick-size) !important;
+      height: var(--nm-tick-size) !important;
 
-      width: 19px !important;
-      height: 19px !important;
+      right: var(--nm-tick-right) !important;
+      bottom: var(--nm-tick-bottom) !important;
 
-      display: grid !important;
-      place-items: center !important;
+      top: auto !important;
+      left: auto !important;
 
-      color: white !important;
-
-      font: bold 14px/1 Arial, sans-serif !important;
-
-      background: radial-gradient(circle at 35% 15%,
-          #73eaff,
-          #078bff 46%,
-          #003ac9) !important;
-
-      clip-path: polygon(50% 0,
-          61% 9%,
-          75% 6%,
-          81% 19%,
-          94% 25%,
-          91% 39%,
-          100% 50%,
-          91% 61%,
-          94% 75%,
-          81% 81%,
-          75% 94%,
-          61% 91%,
-          50% 100%,
-          39% 91%,
-          25% 94%,
-          19% 81%,
-          6% 75%,
-          9% 61%,
-          0 50%,
-          9% 39%,
-          6% 25%,
-          19% 19%,
-          25% 6%,
-          39% 9%) !important;
-
-      z-index: 100 !important;
+      display: block !important;
 
       pointer-events: none !important;
 
+      opacity: 1 !important;
+
+      border: none !important;
+
+      margin: 0 !important;
+      padding: 0 !important;
+
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+      background-size: contain !important;
+
     }
 
-    /* PERSONAL SETTINGS PHOTO TICK */
+    /* ROTATING BLUE OUTER BADGE */
 
+    body:has(#nmMember[data-tier="ultra"]) #spHeaderSettings::before,
+    body:has(#nmMember[data-tier="ultra"]) #spSettingsAvatar::before {
+
+      z-index: 50 !important;
+
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='a' cx='.35' cy='.2' r='.9'%3E%3Cstop offset='0' stop-color='%234fcaff'/%3E%3Cstop offset='.48' stop-color='%231da1f2'/%3E%3Cstop offset='1' stop-color='%230078e8'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M50 2 Q53 2 58 8 Q61 11 66 9 L73 7 Q77 6 79 11 L81 18 Q82 22 87 23 L94 25 Q98 27 96 32 L93 39 Q91 43 95 46 L98 49 Q100 52 96 55 L91 60 Q89 63 91 67 L94 74 Q95 78 90 80 L83 82 Q79 83 78 88 L76 94 Q74 98 69 96 L62 93 Q58 91 55 95 L52 98 Q49 100 46 96 L41 91 Q38 89 34 91 L27 94 Q23 95 21 90 L19 83 Q18 79 13 78 L6 76 Q2 74 4 69 L7 62 Q9 58 5 55 L2 52 Q0 49 4 46 L9 41 Q11 38 9 34 L6 27 Q5 23 10 21 L17 19 Q21 18 22 13 L24 7 Q26 3 31 5 L38 8 Q42 10 45 6 Z' fill='url(%23a)' stroke='%236bd6ff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+
+      filter:
+        drop-shadow(0 0 2px rgba(29, 161, 242, .45)) drop-shadow(0 1px 2px rgba(0, 80, 180, .25));
+
+      transform-origin: center center !important;
+
+      animation: nmUltraVerifiedRotate 18s linear infinite !important;
+
+    }
+
+    /* STABLE WHITE PREMIUM CHECKMARK */
+
+    body:has(#nmMember[data-tier="ultra"]) #spHeaderSettings::after,
     body:has(#nmMember[data-tier="ultra"]) #spSettingsAvatar::after {
 
-      width: 29px !important;
-      height: 29px !important;
+      z-index: 51 !important;
 
-      font-size: 21px !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M30 51 L44 65 L72 36' fill='none' stroke='%23ffffff' stroke-width='10.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
 
-      right: -2px !important;
-      bottom: -2px !important;
+      transform: none !important;
+
+      animation: none !important;
+
+      filter: drop-shadow(0 1px 1px rgba(0, 65, 150, .15));
+
+    }
+
+    /* SLOW CONTINUOUS ROTATION */
+
+    @keyframes nmUltraVerifiedRotate {
+
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+
+    }
+
+    /* MOBILE SIZE */
+
+    @media (max-width: 600px) {
+
+      body:has(#nmMember[data-tier="ultra"]) #spHeaderSettings {
+
+        --nm-tick-size: 15px;
+        --nm-tick-right: -2px;
+        --nm-tick-bottom: -2px;
+
+      }
+
+      body:has(#nmMember[data-tier="ultra"]) #spSettingsAvatar {
+
+        --nm-tick-size: 22px;
+
+      }
+
+    }
+
+    /* REDUCED MOTION SUPPORT */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      body:has(#nmMember[data-tier="ultra"]) #spHeaderSettings::before,
+      body:has(#nmMember[data-tier="ultra"]) #spSettingsAvatar::before {
+
+        animation: none !important;
+
+      }
 
     }
   </style>
