@@ -72,7 +72,7 @@
   <style>
     /* NOTESMATE V8.8 — ULTRA VERIFIED */
 
-    body:has(#nmMember[data-tier="ultra"]):is(#spHeaderSettings, #spSettingsAvatar) {
+    body:has(#nmMember[data-tier="ultra"]) *:is(#spHeaderSettings, #spSettingsAvatar) {
 
       position: relative !important;
       overflow: visible !important;
@@ -81,7 +81,7 @@
 
     /* PREMIUM BLUE TICK */
 
-    body:has(#nmMember[data-tier="ultra"]):is(#spHeaderSettings, #spSettingsAvatar)::after {
+    body:has(#nmMember[data-tier="ultra"]) *:is(#spHeaderSettings, #spSettingsAvatar)::after {
 
       content: "✓" !important;
 
