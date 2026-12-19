@@ -769,7 +769,7 @@ export function mountMCQ(
 
                 if (
 
-                    (!playing && !busy) ||
+                    (!playing && (!busy || !state && !find("form"))) ||
 
                     location.href === here
 
@@ -777,27 +777,10 @@ export function mountMCQ(
 
                 event.stopImmediatePropagation();
 
-                const destination = location.href;
-
-                history.replaceState(
-
-                    null,
-
-                    "",
-
-                    here
-
-                );
-
-                if (!busy) {
-
-                    leave(() => {
-
-                        location.assign(destination);
-
-                    });
-
-                }
+                // Back has already reached Home. Restore the quiz while
+                // confirming, then consume this entry on acceptance.
+                history.pushState({nm81:true, nmPage:"ai-mcq"}, "", here);
+                if (!busy) leave(() => history.back());
 
             },
 
@@ -1047,37 +1030,12 @@ export function mountMCQ(
             ) {
 
                 const win = modal(`
-
-                <div class="mPrize">🔥</div>
-
-                <h2>
-
-                    Day ${data.streak.current} ✅
-
-                </h2>
-
-                <p>
-
-                    Daily goal complete!
-
-                </p>
-
-            `);
-
-                win.classList.add("m73Celebration");
-
-                await new Promise(
-
-                    resolve => setTimeout(
-
-                        resolve,
-
-                        2000
-
-                    )
-
-                );
-
+                    <div class="nm81Flame" aria-hidden="true">🔥</div>
+                    <strong>Day ${Number(data.streak.current)}</strong>
+                `);
+                win.classList.add("nm81Win");
+                win.setAttribute("aria-label", "Streak day " + data.streak.current);
+                await new Promise(resolve => setTimeout(resolve, 4000));
                 win.remove();
 
             }

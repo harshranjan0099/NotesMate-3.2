@@ -1872,58 +1872,115 @@ function nmReadPage() {
 // 06. OPEN NEW PAGE WITH HISTORY
 // =====================================================
 
-function nmVisit(page) {
+// Keep one Home entry and replace the current study section on switches.
+const nm81Home = { nmPage: "all", nm81: true };
+let nm81Returning = false;
+let nm81DirtyForm = null;
+let nm81Prompt = null;
 
-  if (
+function nm81HasDraft() {
+  return nm81DirtyForm?.isConnected &&
+    ["subject", "topic"].some(name => nm81DirtyForm.elements.namedItem(name)?.value.trim());
+}
+window.addEventListener("input", event => {
+  const field = event.target;
+  if (field.matches?.('#workspace input:is([name="subject"],[name="topic"])') &&
+      field.closest(".nm41Predictor, .n6form, .nm76Setup")) nm81DirtyForm = field.form;
+}, true);
 
-    !authReady ||
-
-    !readySession()
-
-  ) {
-
-    return;
-
-  }
-
-
-  if (!nmValidPage(page)) {
-
-    return;
-
-  }
-
-
-  const hash = nmPageHash(page);
-
-
-  // Avoid duplicate history entries
-
-  if (location.hash !== hash) {
-
-    history.pushState(
-
-      {
-
-        nmFrom: location.hash,
-
-        nmPage: page
-
-      },
-
-      "",
-
-      hash
-
-    );
-
-  }
-
-
-  route();
-
+function nm81Confirm(next) {
+  if (nm81Prompt?.open) return;
+  const d = document.createElement("dialog");
+  nm81Prompt = d;
+  d.className = "nm81Prompt";
+  d.setAttribute("aria-labelledby","nm81Title");
+  d.innerHTML = `<h2 id="nm81Title">Leave this section?</h2>
+    <p>Your subject or topic may be lost.</p>
+    <div><button type="button" autofocus>Stay</button><button type="button">Leave</button></div>`;
+  document.body.append(d);
+  const [stay, leave] = d.querySelectorAll("button");
+  stay.onclick = () => d.close();
+  leave.onclick = () => d.close("leave");
+  d.onclose = () => {
+    d.remove();
+    nm81Prompt = null;
+    if (d.returnValue === "leave") {
+      nm81DirtyForm = null;
+      next();
+    }
+  };
+  d.showModal();
 }
 
+window.addEventListener("click", event => {
+  if (!nm81HasDraft()) return;
+  const target = event.target.closest?.("header.nm-header a.logo,#nm73Refresh,#spHeaderSettings,#spNotificationBtn,#nmMember,[data-nm-route],[data-section]");
+  if (!target || target.closest("dialog")) return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if ((target.dataset.nmRoute || target.dataset.section) === nmReadPage()) return;
+  nm81Confirm(() => { if (target.isConnected) target.click(); });
+}, true);
+
+function nmVisit(page) {
+  if (!authReady || !readySession() || !nmValidPage(page) || nm81Returning) return;
+  const current = nmReadPage();
+  if (page === current && nm81HasDraft()) return;
+  if (nm81HasDraft()) return nm81Confirm(() => nmVisit(page));
+  if (page === "all" && current !== "all" && history.state?.nm81) {
+    nm81Returning = true;
+    history.back();
+    return;
+  }
+  if (page !== current) {
+    const method = current === "all" ? "pushState" : "replaceState";
+    history[method]({nmPage: page, nm81: true}, "", nmPageHash(page));
+  }
+  route();
+}
+
+window.addEventListener("hashchange", event => {
+  nm81Returning = false;
+  if (!authReady || !readySession() || !nm81HasDraft() ||
+      new URL(event.newURL).hash !== "#dashboard") return;
+  event.stopImmediatePropagation();
+  const old = new URL(event.oldURL);
+  history.pushState({nmPage: old.hash.split("/")[1], nm81:true}, "", old.href);
+  nm81Confirm(() => nmVisit("all"));
+}, true);
+
+// Android fullscreen: let the visual viewport follow the keyboard and
+// remove the fixed navigation while editing. Do not resize the page twice.
+let nm81Height = innerHeight;
+let nm81Width = innerWidth;
+function nm81Keyboard() {
+  const input = document.activeElement;
+  const editing = input?.matches('#workspace input:not([type="radio"]):not([type="checkbox"]), #workspace textarea');
+  const viewport = window.visualViewport;
+  if (!editing || Math.abs(innerWidth - nm81Width) > 80) {
+    nm81Width = innerWidth;
+    nm81Height = innerHeight;
+  }
+  const shrunk = (viewport?.height || innerHeight) < Math.max(innerHeight, nm81Height) - 100 &&
+    (viewport?.scale || 1) <= 1.05;
+  const touch = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
+  const hide = editing && touch && (shrunk || (!!document.fullscreenElement && !viewport));
+  document.documentElement.classList.toggle("nm81Typing", !!hide);
+  if (hide) {
+    const r = input.getBoundingClientRect();
+    const y = viewport?.offsetTop || 0;
+    if (r.bottom > y + (viewport?.height || innerHeight) - 10 || r.top < y + 70)
+      input.scrollIntoView({block:"center",behavior:"instant"});
+  }
+}
+let nm81Frame;
+function nm81Queue() {
+  cancelAnimationFrame(nm81Frame);
+  nm81Frame = requestAnimationFrame(nm81Keyboard);
+}
+for (const type of ["focusin","focusout","fullscreenchange","resize","pageshow"])
+  window.addEventListener(type,nm81Queue,true);
+window.visualViewport?.addEventListener("resize",nm81Queue);
 
 // =====================================================
 // 07. QUESTION BANK NAVIGATION LISTENER
@@ -2151,24 +2208,12 @@ function route() {
 
     // Preserve valid workspace URL
 
-    if (location.hash !== hash) {
-
-      history.replaceState(
-
-        {
-
-          nmPage: page
-
-        },
-
-        "",
-
-        hash
-
-      );
-
+    if (page !== "all" && !history.state?.nm81) {
+      history.replaceState(nm81Home, "", "#dashboard");
+      history.pushState({nmPage:page,nm81:true}, "", hash);
+    } else if (location.hash !== hash || !history.state?.nm81) {
+      history.replaceState({nmPage:page,nm81:true}, "", hash);
     }
-
 
     // Render existing student portal
 

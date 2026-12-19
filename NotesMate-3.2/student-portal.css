@@ -17455,3 +17455,66 @@ html body #workspaceHeader #nmMember {
   #workspace #nm34BlankPage .nm76Top {font-size:10px;letter-spacing:.6px;gap:4px}
   #workspace #nm34BlankPage .nm76Quota {font-size:11px;padding:6px 8px;border-radius:14px}
 }
+
+/* Fullscreen keyboard, unsaved form and streak celebration */
+html.nm81Typing body #workspace #nm34BottomBar {
+    display:none !important;
+}
+html.nm81Typing body #workspace {
+    padding-bottom:0 !important;
+}
+html.nm81Typing #workspace :is(input,textarea) {
+    scroll-margin-block:74px 12px !important;
+}
+dialog.nm81Prompt {
+    box-sizing:border-box; width:min(380px,92vw); padding:24px;
+    border:1px solid #8d83fb60; border-radius:22px;
+    background:#171b34; color:#f6f6ff; font:500 15px/1.5 system-ui;
+    margin:auto; box-shadow:0 18px 65px #05072066;
+}
+body:has(#workspace[data-sp-theme="light"]) dialog.nm81Prompt {
+    background:#fff; color:#192040;
+}
+dialog.nm81Prompt h2 {font-size:21px; margin:0}
+dialog.nm81Prompt p {margin:9px 0 22px; opacity:.82}
+dialog.nm81Prompt div {display:flex;gap:10px}
+dialog.nm81Prompt button {
+    flex:1; min-height:46px; border-radius:14px; border:1px solid #9886ff66;
+    color:inherit; background:#8274ff12; font:700 15px system-ui; cursor:pointer;
+}
+dialog.nm81Prompt button:first-child {background:#6346e7;color:white}
+dialog.nm81Prompt::backdrop {background:#05082399}
+#workspace dialog.m7.nm81Win[open] {
+    display:grid; justify-items:center; gap:12px; margin:auto;
+    background:transparent !important; border:none !important;
+    padding:30px; box-shadow:none !important; overflow:visible;
+    color:#fff; text-align:center; pointer-events:none;
+    animation:nm81Reveal 4s ease-in-out both !important;
+}
+#workspace dialog.nm81Win::backdrop {
+    background:rgba(5,7,26,.79); animation:nm81Fade 4s ease both;
+}
+.nm81Flame {
+    font-size:clamp(84px,23vw,126px); line-height:1.2;
+    transform-origin:50% 85%; filter:drop-shadow(0 0 22px #ff770092);
+    animation:nm81Burn .55s ease-in-out infinite alternate;
+}
+#workspace dialog.nm81Win strong {
+    font:900 clamp(30px,8vw,44px)/1.2 system-ui; color:#ffe2a1;
+    text-shadow:0 2px 22px #ff73236b;
+}
+@keyframes nm81Burn {
+    from {transform:rotate(-3deg) scale(.96,1)}
+    to {transform:rotate(3deg) scale(1.04,1.09)}
+}
+@keyframes nm81Reveal {
+    0% {opacity:0;transform:translateY(18px) scale(.62)}
+    10% {opacity:1;transform:scale(1.06)}
+    16%,87% {opacity:1;transform:none}
+    100% {opacity:0;transform:translateY(-22px) scale(.86)}
+}
+@keyframes nm81Fade {0%,100% {opacity:0} 10%,87% {opacity:1}}
+@media(prefers-reduced-motion:reduce) {
+    #workspace dialog.m7.nm81Win[open] {animation:nm81Fade 4s linear both !important}
+    .nm81Flame {animation:none}
+}
