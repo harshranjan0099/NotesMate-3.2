@@ -69,6 +69,87 @@
   <!-- NOTESMATE V7.5 LUXURY BADGES -->
 
   <link rel="stylesheet" href="./luxury-badges.css?v=82">
+  <style>
+    /* NOTESMATE V8.8 — ULTRA VERIFIED */
+
+    body:has(#nmMember[data-tier="ultra"]):is(#spHeaderSettings, #spSettingsAvatar) {
+
+      position: relative !important;
+      overflow: visible !important;
+
+    }
+
+    /* PREMIUM BLUE TICK */
+
+    body:has(#nmMember[data-tier="ultra"]):is(#spHeaderSettings, #spSettingsAvatar)::after {
+
+      content: "✓" !important;
+
+      position: absolute !important;
+
+      right: -4px !important;
+      bottom: -4px !important;
+
+      width: 19px !important;
+      height: 19px !important;
+
+      display: grid !important;
+      place-items: center !important;
+
+      color: white !important;
+
+      font: bold 14px/1 Arial, sans-serif !important;
+
+      background: radial-gradient(circle at 35% 15%,
+          #73eaff,
+          #078bff 46%,
+          #003ac9) !important;
+
+      clip-path: polygon(50% 0,
+          61% 9%,
+          75% 6%,
+          81% 19%,
+          94% 25%,
+          91% 39%,
+          100% 50%,
+          91% 61%,
+          94% 75%,
+          81% 81%,
+          75% 94%,
+          61% 91%,
+          50% 100%,
+          39% 91%,
+          25% 94%,
+          19% 81%,
+          6% 75%,
+          9% 61%,
+          0 50%,
+          9% 39%,
+          6% 25%,
+          19% 19%,
+          25% 6%,
+          39% 9%) !important;
+
+      z-index: 100 !important;
+
+      pointer-events: none !important;
+
+    }
+
+    /* PERSONAL SETTINGS PHOTO TICK */
+
+    body:has(#nmMember[data-tier="ultra"]) #spSettingsAvatar::after {
+
+      width: 29px !important;
+      height: 29px !important;
+
+      font-size: 21px !important;
+
+      right: -2px !important;
+      bottom: -2px !important;
+
+    }
+  </style>
 </head>
 
 
