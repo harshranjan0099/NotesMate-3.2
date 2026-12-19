@@ -222,93 +222,18 @@
        LITE EMERALD WING
     ====================================== */
 
-    function createLiteWing(plan) {
-
-        return `
-
-            <defs>
-
-                <clipPath id="nm75WingClip">
-
-                    <path d="
-
-                        M211 573
-
-                        Q265 486 318 374
-
-                        Q430 219 695 187
-
-                        Q847 158 900 81
-
-                        Q894 260 650 330
-
-                        Q794 326 825 277
-
-                        Q780 421 590 432
-
-                        Q640 448 680 429
-
-                        Q561 548 419 496
-
-                        Q295 466 211 573
-
-                        Z
-
-                    "/>
-
-                </clipPath>
-
-            </defs>
-
-            <g clip-path="url(#nm75WingClip)">
-
-                <image
-
-                    class="nm75Wing"
-
-                    href="${plan.image}"
-
-                    x="0"
-                    y="0"
-
-                    width="${plan.width}"
-
-                    height="${plan.height}"
-
-                    preserveAspectRatio="none"
-
-                />
-
-                <rect
-
-                    class="nm75WingLight"
-
-                    x="-500"
-                    y="0"
-
-                    width="320"
-                    height="700"
-
-                    fill="url(#nm75Emerald)"
-
-                />
-
-            </g>
-
-        `;
-
-    }
-
-
-    /* ======================================
-       CREATE PREMIUM BADGE
-    ====================================== */
+    // Isolate the existing emblems in the original artwork coordinates.
+    const icons = {
+        lite: {view:"195 65 722 530", path:"M211 573 Q265 486 310 370 Q397 226 695 187 Q847 158 900 81 Q894 260 650 330 Q794 326 825 277 Q780 421 590 432 Q640 448 680 429 Q561 548 419 496 Q295 466 211 573Z"},
+        pro: {view:"260 60 634 540", path:"M305 228 A28 28 0 1 1 337 199 L450 269 L563 138 A29 29 0 1 1 589 138 L706 269 L817 199 A28 28 0 1 1 846 230 L793 502 C778 583 373 583 357 502Z"},
+        ultra: {view:"198 74 600 502", path:"M233 228 A27 27 0 1 1 264 210 L386 280 L485 138 A26 26 0 1 1 510 138 L610 280 L729 210 A27 27 0 1 1 760 228 L695 488 C682 557 320 557 298 488Z"}
+    };
 
     function renderBadge(badge) {
 
         const tier = badge.dataset.tier;
 
-        const plan = plans[tier];
+        const plan = plans[tier] || ({lite:plans.basic,pro:plans.premium})[tier];
 
         if (!plan) return;
 
@@ -317,7 +242,7 @@
 
             badge.dataset.nm75 === tier &&
 
-            badge.querySelector(".nm75Art")
+            (badge.querySelector(".nm75Art") || badge.textContent === "🪽" || badge.textContent === "👑")
 
         ) return;
 
@@ -337,7 +262,8 @@
         badge.title = plan.name + " Membership";
 
 
-        const fallback = badge.innerHTML;
+        const icon = icons[plan.theme];
+        badge.textContent = plan.theme === "lite" ? "🪽" : "👑";
 
 
         const image = new Image();
@@ -362,13 +288,13 @@
 
                     class="nm75Art"
 
-                    viewBox="0 0 ${plan.width} ${plan.height}"
+                    viewBox="${icon.view}"
 
                     width="${plan.width}"
 
                     height="${plan.height}"
 
-                    preserveAspectRatio="none"
+                    preserveAspectRatio="xMidYMid meet"
 
                     aria-hidden="true"
 
@@ -525,215 +451,13 @@
                         </linearGradient>
 
 
-                        <!-- ROUNDED BADGE -->
-
-                        <clipPath id="nm75Round">
-
-                            <rect
-
-                                x="6"
-                                y="6"
-
-                                width="${plan.width - 12}"
-
-                                height="${plan.height - 12}"
-
-                                rx="231"
-
-                            />
-
-                        </clipPath>
-
-
-                        <!-- TEXT AREA -->
-
-                        <clipPath id="nm75TextClip">
-
-                            <rect
-
-                                x="${plan.textX}"
-
-                                y="120"
-
-                                width="${plan.width - plan.textX - 110}"
-
-                                height="440"
-
-                            />
-
-                        </clipPath>
-
-
-                        <!-- LETTER BRIGHTNESS -->
-
-                        <mask
-                            id="nm75Letters"
-                            maskUnits="userSpaceOnUse"
-                            x="0"
-                            y="0"
-                            width="${plan.width}"
-                            height="${plan.height}"
-                            style="mask-type:luminance"
-                        >
-
-                            <image
-
-                                href="${plan.image}"
-
-                                width="${plan.width}"
-
-                                height="${plan.height}"
-
-                                preserveAspectRatio="none"
-
-                            />
-
-                        </mask>
-
+                        <clipPath id="nm82Icon"><path d="${icon.path}"/></clipPath>
                     </defs>
-
-
-                    <!-- ORIGINAL BADGE IMAGE -->
-
-                    <g clip-path="url(#nm75Round)">
-
-                        <image
-
-                            href="${plan.image}"
-
-                            x="0"
-                            y="0"
-
-                            width="${plan.width}"
-
-                            height="${plan.height}"
-
-                            preserveAspectRatio="none"
-
-                        />
-
-
-                        <!-- LITE WING -->
-
-                        ${plan.theme === "lite"
-
-                    ? createLiteWing(plan)
-
-                    : ""
-
-                }
-
-
-                        <!-- ULTRA BASE -->
-
-                        ${plan.theme === "ultra"
-
-                    ? createUltraBase()
-
-                    : ""
-
-                }
-
-
-                        <!-- CROWN JEWELS -->
-
-                        ${createJewels(plan)}
-
-
-                        <!-- SHINING LETTERS -->
-
-                        <g clip-path="url(#nm75TextClip)">
-
-                            <g mask="url(#nm75Letters)">
-
-                                <rect
-
-                                    class="nm75TextLight"
-
-                                    x="-450"
-
-                                    y="0"
-
-                                    width="390"
-
-                                    height="750"
-
-                                    fill="url(#nm75Shine)"
-
-                                />
-
-                            </g>
-
-                        </g>
-
+                    <g clip-path="url(#nm82Icon)">
+                        <image href="${plan.image}" width="${plan.width}" height="${plan.height}" preserveAspectRatio="none"/>
+                        ${plan.theme === "ultra" ? createUltraBase() : ""}
                     </g>
-
-
-                    <!-- ANIMATED OUTER BORDER -->
-
-                    <rect
-
-                        class="nm75Border"
-
-                        x="19"
-                        y="19"
-
-                        width="${plan.width - 38}"
-
-                        height="${plan.height - 38}"
-
-                        rx="214"
-
-                        fill="none"
-
-                        stroke="${plan.theme === "lite"
-
-                    ? "url(#nm75Silver)"
-
-                    : "url(#nm75Gold)"
-
-                }"
-
-                        stroke-width="14"
-
-                        stroke-linecap="round"
-
-                        pathLength="1000"
-
-                        stroke-dasharray="105 895"
-
-                    />
-
-
-                    <!-- SECOND BORDER REFLECTION -->
-
-                    <rect
-
-                        class="nm75Border nm75BorderSecond"
-
-                        x="19"
-                        y="19"
-
-                        width="${plan.width - 38}"
-
-                        height="${plan.height - 38}"
-
-                        rx="214"
-
-                        fill="none"
-
-                        stroke="#ffffff"
-
-                        stroke-width="8"
-
-                        stroke-linecap="round"
-
-                        pathLength="1000"
-
-                        stroke-dasharray="35 965"
-
-                    />
-
+                    ${createJewels(plan)}
                 </svg>
 
             `;
@@ -744,16 +468,6 @@
         image.onerror = () => {
 
             if (badge.dataset.tier !== tier) return;
-
-            delete badge.dataset.luxury;
-
-            delete badge.dataset.nm75;
-
-            if (!badge.firstElementChild) {
-
-                badge.innerHTML = fallback;
-
-            }
 
             console.warn(
 

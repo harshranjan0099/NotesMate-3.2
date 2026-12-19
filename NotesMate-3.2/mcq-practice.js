@@ -30,6 +30,19 @@ const go = () => {
 };
 
 
+// Display-only snapshot. Never cache questions, answers or permissions.
+const istDay = () => new Date(Date.now()+19800000).toISOString().slice(0,10);
+function snapshot(data) {
+    const s = data?.streak;
+    if (!s || s.day !== istDay() || ![s.current,s.progress,s.best].every(
+        n => Number.isSafeInteger(n) && n >= 0) || s.progress > 10) return null;
+    const days = Array.isArray(s.completedDays) ? s.completedDays.filter(
+        d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-7) : [];
+    const clean = value => String(value ?? "").replace(/[<>&]/g,"").slice(0,60);
+    return {streak:{day:s.day,current:s.current,best:s.best,progress:s.progress,completedDays:days},
+        badge:{icon:clean(data.badge?.icon),name:clean(data.badge?.name)}};
+}
+
 let cleanup = () => { };
 
 
@@ -94,6 +107,7 @@ export function mountMCQ(
         .append(dialog);
 
 
+    const cacheKey = session.user?.uid ? "nm82:streak:" + session.user.uid : null;
     let state;
 
     let index = 0;
@@ -909,7 +923,7 @@ export function mountMCQ(
 
             mcqStatus: "NotesMate AI",
 
-            mcqStart: "Preparing your MCQs...",
+            mcqStart: 'Please wait 40–50 seconds.<span class="nm82Generating">Generating exam-oriented MCQs…</span>',
 
             mcqAnswer: "Checking...",
 
@@ -964,6 +978,10 @@ export function mountMCQ(
 
             root.style.removeProperty("display");
             state = data;
+            try {
+                const saved = snapshot(data);
+                if (cacheKey && saved) localStorage.setItem(cacheKey,JSON.stringify(saved));
+            } catch { /* Private mode can block local storage. */ }
 
             const s = state.session;
 
@@ -1029,9 +1047,14 @@ export function mountMCQ(
 
             ) {
 
+                const day = Number(data.streak.current);
                 const win = modal(`
                     <div class="nm81Flame" aria-hidden="true">🔥</div>
-                    <strong>Day ${Number(data.streak.current)}</strong>
+                    <strong class="nm82Day" aria-hidden="true">Day
+                        <span class="nm82Roll">
+                            <span>${Math.max(day-1,0)}</span><span>${day}</span>
+                        </span>
+                    </strong>
                 `);
                 win.classList.add("nm81Win");
                 win.setAttribute("aria-label", "Streak day " + data.streak.current);
@@ -1082,7 +1105,7 @@ export function mountMCQ(
 
             if (home) {
                 console.warn("Streak status unavailable", error);
-                root.style.display = "none";
+                if (!state || state.streak.day !== istDay()) root.style.display = "none";
                 clearTimeout(timer);
                 return;
             }
@@ -1249,9 +1272,7 @@ export function mountMCQ(
                     <span class="nm76Quota" aria-live="polite"></span>
                 </div>
                 <h2 class="nm76Title">AI MCQ Practice</h2>
-                <div class="nm76Streak">${streak()}</div>
                 <div class="nm76Setup"></div>`;
-            find(".mStreak").onclick = popup;
             find(".nm76Quota").textContent = u.streakEnabled
                 ? `${plan} • ${u.dailyLeft} / ${u.dailyLimit} left today`
                 : "Plan required";
@@ -1917,12 +1938,12 @@ export function mountMCQ(
        14. INITIAL LOADER
     ========================================== */
 
-    root.innerHTML = home
-
-        ? "🔥 ..."
-
-        : '<div class="mSpin"></div>';
-
+    if (home) {
+        try {
+            if (cacheKey) state = snapshot(JSON.parse(localStorage.getItem(cacheKey)));
+        } catch { state = null; }
+        if (state) render();
+        else root.innerHTML = '<span class="mFire" role="status" aria-label="Loading streak">🔥</span>';
+    } else root.innerHTML = '<div class="mSpin"></div>';
     load();
-
 }
