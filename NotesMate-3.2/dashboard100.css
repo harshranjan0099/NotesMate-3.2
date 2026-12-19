@@ -1,0 +1,627 @@
+#workspace .nmDay h2 {
+  overflow-wrap: anywhere;
+}
+#workspace .nmDay[data-phase="0"] {
+  --dawn: #a95d38;
+}
+#workspace .nmDay[data-phase="3"] {
+  --dawn: #393673;
+  --sky: #121630;
+  background-image:
+    radial-gradient(ellipse 42% 155% at 90% 80%, #9ca6ff35, transparent 68%),
+    linear-gradient(112deg, var(--sky) 18%, var(--dawn)),
+    conic-gradient(
+      from var(--nm90angle),
+      #899cf6,
+      #605f9455,
+      #908fff,
+      #a4ebff,
+      #8585f6
+    );
+}
+#workspace[data-sp-theme="light"] .nmDay[data-phase="0"] {
+  --dawn: #ffe0a2;
+}
+#workspace[data-sp-theme="light"] .nmDay[data-phase="3"] {
+  --sky: #f0efff;
+  --dawn: #aaa9ed;
+}
+#workspace .nmDay:not([data-phase="3"]) .nightMoon,
+#workspace .nmDay[data-phase="3"] svg:first-of-type {
+  display: none;
+}
+#workspace .nmDay .nightMoon {
+  filter: drop-shadow(0 3px 14px #879cff70);
+}
+.twinkle {
+  animation: vShine 2s ease infinite alternate;
+}
+#workspace {
+  --vbase: #151a32;
+  --vtop: #1b2140;
+  --vtext: #f5f5ff;
+  --vmuted: #abb5d6;
+  --vline: #999ecc35;
+  --tone: #aa9aff;
+}
+#workspace[data-sp-theme="light"] {
+  --vbase: #fff;
+  --vtop: #f5f5ff;
+  --vtext: #1b2444;
+  --vmuted: #566184;
+  --vline: #49599430;
+  --tone: #6841d9;
+}
+#workspace:not(.qbOpen):not(.npOpen) #spOverviewHero:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr);
+  gap: clamp(14px, 1.6vw, 24px);
+  align-items: stretch;
+}
+#workspace #spOverviewHero > .n10,
+#workspace #spOverviewHero #spDailyTasks,
+#workspace #vDialog {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(16px, 2.2vw, 28px);
+  border: 1px solid var(--vline);
+  border-radius: 24px;
+  color: var(--vtext);
+  background:
+    radial-gradient(
+      ellipse 80% 90% at 105% -10%,
+      color-mix(in srgb, var(--tone) 11%, transparent),
+      transparent
+    ),
+    linear-gradient(135deg, var(--vtop), var(--vbase));
+  box-shadow:
+    0 12px 26px #0508260b,
+    inset 0 1px 1px #ffffff0c;
+  font:
+    500 14px/1.5 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+#workspace #spOverviewHero > .n10[hidden],
+#workspace #spDailyTasks .vExtra,
+#workspace #vMore[hidden] {
+  display: none !important;
+}
+#workspace #vguide,
+#workspace #vstats,
+#workspace #vbadges {
+  grid-column: 1/-1;
+}
+#workspace #vguide {
+  order: 1;
+}
+#workspace #spOverviewHero #vstats {
+  order: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  background: none;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+#workspace #spOverviewHero #spDailyTasks {
+  order: 3;
+  grid-column: auto;
+  height: auto;
+  align-self: stretch;
+}
+#vexam {
+  order: 4;
+  --tone: #ffbc62;
+  text-align: center;
+}
+#vplan {
+  order: 5;
+  --tone: #46d1ee;
+}
+#vfocus {
+  order: 6;
+  --tone: #7faaff;
+}
+#vanalytics {
+  order: 7;
+  --tone: #46d9b3;
+}
+#vwallet {
+  order: 8;
+  --tone: #68dcc6;
+}
+#vbadges {
+  order: 9;
+  --tone: #ffcf68;
+}
+#workspace[data-sp-theme="light"] .n10 {
+  --tone: #664ad4;
+}
+#workspace .n10 * {
+  box-sizing: border-box;
+}
+#workspace .n10 header,
+#workspace .n10 .vrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+#workspace .n10 header {
+  margin: 0 0 17px;
+}
+#workspace .n10 .vrow {
+  margin-top: 14px;
+}
+#workspace .n10 h3,
+#workspace .n10 h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: inherit;
+  font: 750 clamp(17px, 1.55vw, 22px)/1.25 system-ui;
+  letter-spacing: -0.04em;
+}
+#workspace .n10 h4 {
+  font-size: 16px;
+  display: block;
+  margin: 14px 0 5px;
+  letter-spacing: -0.015em;
+}
+#workspace .n10 p,
+#workspace .n10 small {
+  font: 500 13px/1.55 system-ui;
+  color: var(--vmuted);
+  margin: 5px 0;
+}
+#workspace .n10 svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+  stroke: var(--tone);
+  stroke-width: 1.75;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#workspace .n10 button,
+#workspace #vMore,
+#workspace .vPriority,
+#workspace .n10 select {
+  appearance: auto;
+  cursor: pointer;
+  min-height: 38px;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--vtext);
+  background: color-mix(in srgb, var(--tone) 9%, var(--vbase));
+  border: 1px solid var(--vline);
+  border-radius: 12px;
+  padding: 8px 12px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+  font: 650 12px/1.4 system-ui;
+  white-space: normal;
+}
+#workspace .n10 button:hover,
+#workspace #vMore:hover {
+  transform: translateY(-2px);
+  border-color: var(--tone);
+}
+#workspace .n10 button.prime {
+  color: white;
+  background: linear-gradient(115deg, #7744ec, #4655df);
+  box-shadow: 0 4px 14px #6749fe24;
+}
+#workspace .n10 button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+#workspace .n10 :focus-visible,
+#workspace .vPriority:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+#workspace .vPriority {
+  min-height: 28px;
+  padding: 3px 7px;
+  font-size: 11px;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+#workspace .vPriority[data-level="High"] {
+  border-color: #fa716e;
+  background: #ff64641c;
+}
+#workspace .vPriority[data-level="Low"] {
+  border-color: #22be91;
+}
+#workspace .sp-task-check {
+  border-radius: 50% !important;
+}
+#workspace .sp-task-item.is-completed .sp-task-check {
+  animation: vDone 0.5s ease-out;
+}
+#workspace #vMore {
+  margin-top: 12px;
+  width: 100%;
+}
+#workspace #spTaskList {
+  max-height: 440px;
+  overflow-y: auto;
+}
+#workspace #vstats > div {
+  min-width: 0;
+  padding: clamp(12px, 1.6vw, 21px);
+  border: 1px solid var(--vline);
+  border-radius: 19px;
+  background: linear-gradient(115deg, var(--vtop), var(--vbase));
+  color: var(--vmuted);
+  font-size: 13px;
+}
+#vstats > div:nth-child(2) {
+  --tone: #57d6aa;
+}
+#vstats > div:nth-child(3) {
+  --tone: #57b9fa;
+}
+#vstats > div:nth-child(4) {
+  --tone: #ff9758;
+}
+#workspace #vstats svg {
+  margin-right: 5px;
+  width: 18px;
+}
+#workspace .n10 strong {
+  display: block;
+  color: var(--vtext);
+  font: 750 clamp(22px, 2.3vw, 31px)/1.28 system-ui;
+  letter-spacing: -0.045em;
+  margin: 10px 0;
+  animation: vIn 0.36s ease-out;
+  font-variant-numeric: tabular-nums;
+}
+.vbar {
+  height: 5px;
+  border-radius: 8px;
+  background: #8996c128;
+  overflow: hidden;
+}
+.vbar i,
+.vchart i {
+  display: block;
+  border-radius: 9px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--tone) 66%, #6246ea),
+    var(--tone)
+  );
+  transition: width 0.45s;
+}
+#workspace .n10 .vring {
+  margin: 18px auto;
+  display: grid;
+  place-items: center;
+  width: min(158px, 85%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--tone) var(--fill, 0%), #8791c333 0);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--tone) 14%, transparent);
+  padding: 8px;
+}
+#workspace .vring div {
+  display: grid;
+  align-content: center;
+  text-align: center;
+  border-radius: 100%;
+  width: 100%;
+  height: 100%;
+  background: var(--vbase);
+}
+#workspace .vring strong {
+  margin: 0;
+  font-size: 32px;
+}
+#workspace #vSeconds {
+  display: block;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+  margin: 10px;
+}
+#workspace .n10 .vweek {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin: 16px 0;
+}
+#workspace .n10 .vweek button {
+  padding: 9px 0;
+  font-size: clamp(10px, 1.1vw, 13px);
+}
+.vslot {
+  display: grid;
+  grid-template-columns: 46px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--vline);
+  padding: 12px 0;
+}
+.vslot.live b:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: #53e2aa;
+  animation: vShine 1.4s infinite alternate;
+}
+#workspace .n10 .vcredit {
+  padding: 20px;
+  color: white;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 0, #48cda878, transparent 60%),
+    linear-gradient(130deg, #132e43, #106052);
+  box-shadow: 0 7px 18px #07222924;
+  overflow-wrap: anywhere;
+}
+#workspace .vcredit strong,
+#workspace .vcredit small {
+  color: white;
+}
+.vcredit .vbar {
+  margin: 14px 0;
+  background: #ffffff30;
+}
+#workspace .n10 .vchart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  height: 160px;
+  gap: 6px;
+  margin: 20px 0;
+}
+#workspace .n10 .vchart button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 7px;
+  background: none;
+  border: none;
+  padding: 0;
+  height: 100%;
+  font-size: 11px;
+}
+.vchart i {
+  width: 70%;
+  max-width: 46px;
+  background: linear-gradient(180deg, var(--tone), #6354e0);
+  flex-shrink: 1;
+  min-height: 4px;
+}
+#workspace #vbadges > div {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+#workspace #vbadges section {
+  border: 1px solid var(--vline);
+  border-radius: 18px;
+  text-align: center;
+  padding: 16px 8px;
+  filter: grayscale(1);
+  opacity: 0.67;
+}
+#workspace #vbadges .earned {
+  background: linear-gradient(135deg, #ffbe361a, #fc891207);
+  border-color: #fac46370;
+  filter: none;
+  opacity: 1;
+}
+#workspace #vbadges svg:not(header svg) {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 10px;
+  display: block;
+}
+#workspace #vbadges small {
+  display: block;
+  font-size: 11px;
+}
+#workspace #vDialog {
+  margin: auto;
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 470px);
+  max-height: 85dvh;
+  overflow: auto;
+  z-index: 2147483646;
+}
+#vDialog::backdrop {
+  background: #02051bbb;
+  backdrop-filter: blur(6px);
+}
+#workspace #vDialog form {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+}
+#workspace #vDialog header {
+  margin: 0;
+}
+#workspace #vDialog label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+#workspace #vDialog :is(input, select) {
+  border: 1px solid var(--vline);
+  background: var(--vbase);
+  color: var(--vtext);
+  border-radius: 12px;
+  padding: 12px;
+  font: 500 16px system-ui;
+  width: 100%;
+  min-width: 0;
+  color-scheme: dark;
+}
+#workspace[data-sp-theme="light"] #vDialog input {
+  color-scheme: light;
+}
+#workspace #vDialog .vpair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#workspace #vDialog [role="alert"] {
+  color: #f67377;
+}
+#workspace #vDialog [role="alert"]:empty {
+  display: none;
+}
+#workspace #vDialog .x {
+  font-size: 20px;
+  line-height: 1;
+}
+#vToast:not(:empty) {
+  position: fixed;
+  bottom: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 88vw;
+  z-index: 2147483647;
+  padding: 14px 20px;
+  border-radius: 15px;
+  background: #272452;
+  color: #fff;
+  box-shadow: 0 12px 44px #06072154;
+}
+#workspace #vfocus:is(:fullscreen, .vBig) {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483640;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  background: var(--vbase);
+  overflow: auto;
+  border-radius: 0;
+}
+#workspace #vfocus:is(:fullscreen, .vBig) .vring {
+  width: min(60vw, 45vh, 360px);
+}
+#workspace #vfocus:is(:fullscreen, .vBig) strong {
+  font-size: clamp(30px, 9vw, 68px);
+}
+@keyframes vIn {
+  from {
+    opacity: 0.55;
+    transform: translateY(4px);
+  }
+}
+@keyframes vShine {
+  to {
+    opacity: 0.45;
+  }
+}
+@keyframes vDone {
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 8px #55e99830;
+  }
+}
+@media (max-width: 900px) {
+  #workspace:not(.qbOpen):not(.npOpen) #spOverviewHero:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #workspace #vfocus {
+    order: 5;
+  }
+  #workspace #vplan {
+    order: 6;
+  }
+  #workspace #vbadges > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 580px) {
+  #workspace #spOverviewHero #vstats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  #workspace .n10 button {
+    padding: 8px 9px;
+  }
+  #workspace .n10 .vrow {
+    gap: 6px;
+  }
+  #workspace .n10 .vweek button {
+    padding: 8px 0;
+  }
+  #workspace .n10 .vslot {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #workspace .n10 *,
+  #workspace .sp-task-check,
+  .twinkle {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+#workspace .vbar i {
+  height: 100%;
+}
+#workspace #vfocus:fullscreen {
+  height: 100vh;
+  width: 100vw;
+}
+#workspace #vfocus:fullscreen header {
+  min-width: min(80vw, 400px);
+}
+#workspace #vfocus.vBig {
+  height: 100dvh;
+  width: 100vw;
+}
+#workspace #vguide .vrow small {
+  font-size: 12px;
+}
+#workspace .n10 .vchart i {
+  min-height: 0;
+}
+#workspace .n10 .vcredit .vbar {
+  --tone: #79f4cc;
+}
+#workspace #vstats .vbar i {
+  animation: vFill 0.55s ease both;
+  transform-origin: left;
+}
+@keyframes vFill {
+  from {
+    transform: scaleX(0.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #workspace #vstats .vbar i {
+    animation: none;
+  }
+}
