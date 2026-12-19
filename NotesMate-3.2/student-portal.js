@@ -1475,73 +1475,7 @@ function renderOverview() {
 
     E.overview.hidden = false;
 
-    const wrapper = createElement(
-
-        "section",
-
-        "sp-overview-library"
-
-    );
-
-    const heading = createElement(
-
-        "div",
-
-        "sp-section-heading"
-
-    );
-
-    heading.append(
-
-        createElement(
-
-            "h2",
-
-            "",
-
-            "Explore your library"
-
-        ),
-
-        createElement(
-
-            "p",
-
-            "",
-
-            "Everything you need for your course and semester."
-
-        )
-
-    );
-
-    const grid = createElement(
-
-        "div",
-
-        "sp-library-grid"
-
-    );
-
-    for (const section of SECTIONS) {
-
-        grid.append(
-
-            createLibraryCard(section)
-
-        );
-
-    }
-
-    wrapper.append(
-
-        heading,
-
-        grid
-
-    );
-
-    E.content.replaceChildren(wrapper);
+    E.content.replaceChildren();
 
     setupScrollReveals();
 
