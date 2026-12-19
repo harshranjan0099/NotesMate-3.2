@@ -1844,3 +1844,49 @@ html body:has(#workspace[data-sp-theme="light"]:not([hidden])) header.nm-header 
 #workspace .m7 .mOptions button { height:100%; box-sizing:border-box; min-width:0; }
 #workspace .m7 .mOptions button > span { min-width:0; white-space:normal; overflow-wrap:anywhere; }
 #workspace .m7 .mBody h3 { white-space:pre-line; }
+
+/* MCQ maths only. Leave handwriting in the Notes reader unchanged. */
+#workspace .m7 .mBody :is(h3,.mFeedback p,.mOptions button>span) {
+    letter-spacing:normal;
+    font-variant-numeric:lining-nums tabular-nums;
+    line-height:1.65;
+    overflow-wrap:anywhere;
+}
+#workspace .m7 .mBody .eq {
+    display:inline-flex;
+    align-items:center;
+    box-sizing:border-box;
+    max-width:100%;
+    min-width:0;
+    vertical-align:middle;
+    padding:.18em .22em;
+    white-space:nowrap;
+    overflow-wrap:normal;
+    word-break:normal;
+    font:normal 1em/1.4 math,"Cambria Math","Times New Roman",serif;
+    font-variant-numeric:normal;
+    letter-spacing:normal;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    color:inherit !important;
+}
+#workspace .m7 .mBody .eq.wide {
+    display:flex !important;
+    padding:.65em .55em;
+    margin:.48em 0;
+    border:1px solid #9483ff40;
+    background:#9080ff10;
+    border-radius:12px;
+}
+#workspace .m7 .eq > * { flex:none; }
+#workspace .m7 .eq.wide > :first-child { margin-inline-start:auto; }
+#workspace .m7 .eq.wide > :last-child { margin-inline-end:auto; }
+#workspace .m7 .eq .katex-display { margin-block:0; }
+#workspace .m7 .eq .katex { font-size:1.09em; text-align:left; }
+#workspace .m7 .eq .nm86Mark { padding-inline-start:.14em; font:600 1em/1.3 system-ui; }
+#workspace .m7 .eq math :is(mi,mn,mo,mtext) {
+    font-family:math,"Cambria Math","Times New Roman",serif !important;
+    font-weight:400 !important;
+}
+#workspace .m7 .nm64MathFallback { white-space:pre-wrap; overflow-wrap:anywhere; }
+#workspace .m7 .mOptions button>span {overflow:visible}

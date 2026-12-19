@@ -8,6 +8,34 @@ import {
 } from "./study.js?v=64";
 
 
+// Use the shared parser for delimiters and safe MathML fallback.
+function formatMCQ(root) {
+    equations(root);
+    for (const box of root.querySelectorAll(".eq")) {
+        const tex = box.querySelector('annotation[encoding="application/x-tex"]')?.textContent;
+        if (tex && document.getElementById("nm86MathStyle")?.sheet && window.katex) {
+            const temp = document.createElement("span");
+            try {
+                window.katex.render(tex, temp, {
+                    output:"htmlAndMathml", displayMode:box.classList.contains("wide"),
+                    strict:"ignore", throwOnError:true, trust:false, maxSize:12, maxExpand:500
+                });
+                box.replaceChildren(...temp.childNodes);
+            } catch { /* Keep the original MathML. */ }
+        }
+        // Keep sentence punctuation with the equation, even at a line break.
+        const next = box.nextSibling;
+        const suffix = next?.nodeType === 3 && next.data.match(/^[ \t]*([,.;:?!]+)/);
+        if (suffix) {
+            const mark = document.createElement("span");
+            mark.className = "nm86Mark";
+            mark.textContent = suffix[1];
+            box.append(mark);
+            next.deleteData(0,suffix[0].length);
+        }
+    }
+}
+
 const fire = `
     <span class="mFire" aria-hidden="true">
         🔥
@@ -1778,7 +1806,7 @@ export function mountMCQ(
 
         find("h3").textContent = q.question;
 
-        equations(find("h3"));
+        formatMCQ(find("h3"));
 
 
         q.options.forEach((text, i) => {
@@ -1795,7 +1823,7 @@ export function mountMCQ(
 
             span.textContent = text;
 
-            equations(span);
+            formatMCQ(span);
 
 
             button.append(
@@ -1905,7 +1933,7 @@ export function mountMCQ(
 
                 a.correctReason;
 
-            equations(feedback);
+            formatMCQ(feedback);
 
         }
 
