@@ -1,0 +1,50 @@
+#workspace .desk-top>.sp-academic-heading,#workspace .desk-top>#premiumBtn{display:none!important}
+#workspace .desk-top:has(.nmDay){margin-bottom:clamp(14px,2vw,24px)!important;padding:0!important;min-height:0!important;flex-wrap:nowrap!important}
+@property --nm90angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+#workspace .nmDay{
+ --dawn:#24477b;--gold:#ffe2a6;--sky:#131935;--ink:#fafaff;--muted:#d1d9f4;
+ display:flex;align-items:center;justify-content:space-between;
+ width:100%;min-width:0;box-sizing:border-box;padding:clamp(15px,2.4vw,32px) clamp(16px,3.3vw,48px);
+ gap:10px;isolation:isolate;position:relative;overflow:hidden;
+ border:1.5px solid transparent;border-radius:clamp(20px,2vw,30px);
+ background:radial-gradient(ellipse 42% 155% at 90% 80%,#ffc06435,transparent 68%) padding-box,
+ linear-gradient(112deg,var(--sky) 18%,var(--dawn)) padding-box,
+ conic-gradient(from var(--nm90angle),#8585f6,#605f9455 22%,#a091ff 40%,var(--gold),#605f9466 68%,#70deff 90%,#8585f6) border-box;
+ box-shadow:0 10px 32px #070e3317,inset 0 1px 0 #ffffff18;
+ animation:nmRim 12s linear infinite;
+}
+#workspace .nmDay[data-phase="1"]{--dawn:#15616f}
+#workspace .nmDay[data-phase="2"]{--dawn:#65365e;--sky:#201937}
+#workspace[data-sp-theme="light"] .nmDay{--sky:#f8faff;--ink:#1e234b;--muted:#414e71;--dawn:#c5e5ff}
+#workspace[data-sp-theme="light"] .nmDay[data-phase="1"]{--dawn:#c4f3ec}
+#workspace[data-sp-theme="light"] .nmDay[data-phase="2"]{--dawn:#ffd8ca}
+#workspace .nmDay h2{font-family:inherit;font-size:clamp(19px,3.25vw,40px);font-weight:800;line-height:1.14;letter-spacing:-.045em;color:var(--ink);margin:0}
+#workspace .nmDay p{max-width:52ch;font-size:clamp(12px,1.45vw,17px);line-height:1.55;color:var(--muted);margin:8px 0 0}
+#workspace .nmDay svg{width:clamp(74px,19vw,132px);height:auto;flex:none;overflow:visible;filter:drop-shadow(0 4px 14px #ffb22860);animation:nmFloat 4s ease-in-out infinite}
+.nmDay[data-phase="2"] svg{filter:hue-rotate(-14deg) drop-shadow(0 3px 14px #ff9b4266)!important}
+.nmRays{animation:nmOrbit 38s linear infinite;transform-origin:center}
+.nmEyes{animation:nmBlink 5.4s infinite}
+@keyframes nmRim{to{--nm90angle:360deg}}
+@keyframes nmOrbit{to{transform:rotate(360deg)}}
+@keyframes nmFloat{50%{transform:translateY(-5px) rotate(4deg)}}
+@keyframes nmBlink{0%,90%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
+html body:has(#workspace:not([hidden])) header.nm-header{
+ --hit:clamp(34px,9.7vw,43px);--pad:clamp(6px,2vw,26px);--nm-gap:clamp(3px,1.15vw,9px);
+}
+#workspaceHeader #nmHot{
+ order:8!important;display:grid;place-items:center;position:relative!important;flex:none;
+ width:var(--hit)!important;height:var(--hit)!important;min-width:0!important;
+ margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;
+ cursor:pointer;transform:none!important;overflow:visible!important;touch-action:manipulation;
+}
+#workspaceHeader #nmHot:focus-visible{outline:2px solid #97bfff;outline-offset:1px;border-radius:10px}
+#workspaceHeader #nmHot svg{display:block!important;width:100%!important;height:100%!important;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 4px #fa602b52);animation:none!important;transform:none!important}
+#nmHot .nmTip{transform-origin:24px 23px;animation:nmFlicker 1.35s ease-in-out infinite alternate}
+@keyframes nmFlicker{0%{transform:skewX(-6deg) scaleY(.94)}45%{transform:skewX(4deg) scaleY(1.08)}100%{transform:skewX(-2deg) scaleY(1)}}
+#workspace dialog.mPopup .mFire{animation:none!important;transform:none!important}
+@media(max-width:360px){
+ html body:has(#workspace:not([hidden])) header.nm-header{--hit:32px;--nm-gap:3px;--pad:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ #workspace .nmDay,#workspace .nmDay *,#nmHot .nmTip{animation:none!important}
+}

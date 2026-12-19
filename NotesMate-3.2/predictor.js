@@ -1584,13 +1584,7 @@ async function nm72Connect(page) {
 
   }
 
-  if (
-
-    page !== "all" &&
-
-    page !== "ai-mcq"
-
-  ) return;
+  if (page === "logout") return;
 
   const session = getSession();
 
@@ -1610,7 +1604,7 @@ async function nm72Connect(page) {
 
     nm72Module = await import(
 
-      "./mcq-practice.js?v=86"
+      "./mcq-practice.js?v=90"
 
     );
 

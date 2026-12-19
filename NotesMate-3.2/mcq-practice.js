@@ -92,40 +92,22 @@ export function mountMCQ(
 
     cleanup = () => { };
 
-    if (
-
-        !session ||
-
-        !["all", "ai-mcq"].includes(page)
-
-    ) return;
-
-
-    const home = page === "all";
-
-    const host = document.querySelector(
-
-        home
-
-            ? "#workspace .desk-top"
-
-            : "#nm34BlankPage .nm34FutureContent"
-
-    );
-
+    if (!session) return;
+    const home = page !== "ai-mcq";
+    const bell = document.getElementById("spNotificationBtn");
+    const host = home ? bell?.parentElement : document.querySelector("#nm34BlankPage .nm34FutureContent");
     if (!host) return;
-
-
-    const root = document.createElement("div");
-
-    root.className = home
-
-        ? "m7 mHome"
-
-        : "m7";
-
-    host.append(root);
-
+    const root = document.createElement(home ? "button" : "div");
+    if (!home) {
+        root.className = "m7";
+        host.append(root);
+    }
+    const hot = home ? root : document.createElement("button");
+    hot.id = "nmHot";
+    hot.type = "button";
+    hot.setAttribute("aria-haspopup","dialog");
+    hot.onclick = () => { if (state?.streak) popup(); else if (!busy) load(); };
+    bell?.before(hot);
 
     const dialog = document.createElement("dialog");
 
@@ -192,7 +174,8 @@ export function mountMCQ(
 
         dialog.remove();
 
-        root.remove();
+        hot.remove();
+        if (!home) root.remove();
 
     };
 
@@ -254,53 +237,27 @@ export function mountMCQ(
        03. ANIMATED STREAK CARD
     ====================================== */
 
-    function streak() {
-
-        const s = state.streak;
-
-        return `
-
-            <button
-                type="button"
-                class="mStreak"
-                aria-label="View daily streak"
-            >
-
-                ${fire}
-
-                <span>
-
-                    <b>
-
-                        ${s.current}
-                        Day${s.current === 1 ? "" : "s"}
-                        Streak
-
-                    </b>
-
-                    <small>
-
-                        Today · ${s.progress}/10 MCQs
-
-                    </small>
-
-                    <progress
-                        max="10"
-                        value="${s.progress}"
-                    ></progress>
-
-                </span>
-
-            </button>
-
-        `;
-
+    function paintFire() {
+        const n = state?.streak?.current;
+        const days = Number.isSafeInteger(n) && n >= 0 ? String(n) : "…";
+        hot.setAttribute("aria-label", days === "…" ? "Load streak" : days + " day streak. View details");
+        const size = [0,18,16,13,11][days.length] || 10;
+        hot.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="nmEmber" x2="0" y2="1">
+              <stop stop-color="#ff4e35"/><stop offset="1" stop-color="#ffab32"/>
+            </linearGradient>
+            <radialGradient id="nmHoney" cy=".72" r=".73">
+              <stop stop-color="#fff7ac"/><stop offset=".71" stop-color="#ffda52"/><stop offset="1" stop-color="#ff9a28"/>
+            </radialGradient>
+          </defs>
+          <path class="nmTip" fill="#ff5633" d="M8 27Q8 18 15 10L18 16Q25 9 21 1Q36 7 40 27Z"/>
+          <path fill="url(#nmEmber)" d="M12 18Q14 23 20 19L30 14Q35 14 38 20C49 39 33 46 24 46S-1 39 12 18"/>
+          <path fill="url(#nmHoney)" d="M24 44C5 44 10 25 20 21Q27 18 27 12C43 26 40 44 24 44"/>
+          <text x="24" y="36" fill="#54210c" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${size}" ${days.length>3?'textLength="25" lengthAdjust="spacingAndGlyphs"':''}>${days}</text>
+        </svg>`;
     }
-
-
-    /* ======================================
-       04. STREAK DETAILS POPUP
-    ====================================== */
+    paintFire();
 
     function popup() {
 
@@ -1048,6 +1005,8 @@ export function mountMCQ(
 
             root.style.removeProperty("display");
             state = data;
+            hot.removeAttribute("title");
+            if (!home) paintFire();
             try {
                 const saved = snapshot(data);
                 if (cacheKey && saved) localStorage.setItem(cacheKey,JSON.stringify(saved));
@@ -1180,7 +1139,7 @@ export function mountMCQ(
 
             if (home) {
                 console.warn("Streak status unavailable", error);
-                if (!state || state.streak.day !== istDay()) root.style.display = "none";
+                if (!state || state.streak.day !== istDay()) { state = null; paintFire(); hot.title = "Retry streak"; }
                 clearTimeout(timer);
                 return;
             }
@@ -1329,8 +1288,7 @@ export function mountMCQ(
 
 
         if (home) {
-            root.innerHTML = streak();
-            find(".mStreak").onclick = popup;
+            paintFire();
             return;
         }
         root.innerHTML = '<section class="mBody"></section>';
@@ -2017,6 +1975,7 @@ export function mountMCQ(
 
     if (!home && session.lastResult && !session.newPracticeFor) {
         state = session.lastResult;
+        paintFire();
         index = state.session.questions.length;
         render();
         top();
@@ -2027,7 +1986,10 @@ export function mountMCQ(
             if (cacheKey) state = snapshot(JSON.parse(localStorage.getItem(cacheKey)));
         } catch { state = null; }
         if (state) render();
-        else root.innerHTML = '<span class="mFire" role="status" aria-label="Loading streak">🔥</span>';
+        if (state && page !== "all") {
+            timer = setTimeout(refresh, Math.max(1000, Date.parse(state.streak.day+"T00:00:00+05:30")+86401000-Date.now()));
+            return;
+        }
     } else root.innerHTML = '<div class="mSpin"></div>';
     load();
 }
