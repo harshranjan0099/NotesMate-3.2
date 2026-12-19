@@ -115,6 +115,28 @@ export function mountMCQ(
     let busy = false;
 
     let review = false;
+    let approved = false;
+    const onResult = () => !home && Boolean(find(".mResult"));
+    function confirmResult(next) {
+        if (leaving) return;
+        leaving = true;
+        const d = modal(`
+            <h2 id="nm83Title">Leave your results?</h2>
+            <p>You can return to these results until you start a new practice.</p>
+            <div class="m73ExitActions">
+                <button type="button" autofocus>Stay</button>
+                <button type="button" class="mPrimary">Leave</button>
+            </div>`);
+        d.setAttribute("aria-labelledby", "nm83Title");
+        const [stay, leaveButton] = d.querySelectorAll("button");
+        stay.onclick = () => { d.remove(); leaving = false; };
+        d.oncancel = e => { e.preventDefault(); stay.click(); };
+        leaveButton.onclick = () => {
+            stay.click();
+            approved = true;
+            try { next(); } finally { approved = false; }
+        };
+    }
 
     let timer;
 
@@ -152,6 +174,7 @@ export function mountMCQ(
     ====================================== */
 
     function refresh() {
+        if (onResult() || review) return;
 
         if (
 
@@ -678,6 +701,7 @@ export function mountMCQ(
 
                 const target = event.target.closest(
 
+                    "[data-nm-route],[data-section]," +
                     "#nm34BottomBar button," +
 
                     "header.nm-header a.logo," +
@@ -692,6 +716,13 @@ export function mountMCQ(
 
                 );
 
+                if (onResult() && target && !approved && !target.closest("dialog")) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    if (target.dataset.nmRoute !== "ai-mcq")
+                        confirmResult(() => target.click());
+                    return;
+                }
                 if (
 
                     !target ||
@@ -736,6 +767,12 @@ export function mountMCQ(
 
             event => {
 
+                if (onResult() && !approved) {
+                    event.stopImmediatePropagation();
+                    if (event.detail !== "ai-mcq")
+                        confirmResult(() => window.dispatchEvent(new CustomEvent("nm:visit", {detail:event.detail})));
+                    return;
+                }
                 if (!playing && !busy) return;
 
                 event.stopImmediatePropagation();
@@ -774,16 +811,18 @@ export function mountMCQ(
 
 
         const here = location.href;
+        let allowBack = false;
 
         window.addEventListener(
 
-            "hashchange",
+            "nm:beforeHistory",
 
             event => {
 
                 if (
 
-                    (!playing && (!busy || !state && !find("form"))) ||
+                    (!playing && (!busy || !state && !find("form")) && !onResult()) ||
+                    allowBack ||
 
                     location.href === here
 
@@ -791,10 +830,13 @@ export function mountMCQ(
 
                 event.stopImmediatePropagation();
 
+                event.preventDefault();
                 // Back has already reached Home. Restore the quiz while
                 // confirming, then consume this entry on acceptance.
                 history.pushState({nm81:true, nmPage:"ai-mcq"}, "", here);
-                if (!busy) leave(() => history.back());
+                if (onResult()) {
+                    confirmResult(() => { allowBack = true; history.back(); });
+                } else if (!busy) leave(() => history.back());
 
             },
 
@@ -1020,10 +1062,15 @@ export function mountMCQ(
 
             d?.remove();
 
-            // A status read may return the previous finished attempt.
+            // Keep completed practice available until an explicit restart.
             const finished = s && s.questions.length > 0 &&
                 s.answers.length >= s.questions.length;
-            render(!home && action === "mcqStatus" && finished && !review);
+            if (action === "mcqStart" || (session.lastResult && session.lastResult.session.id !== s?.id)) {
+                delete session.lastResult;
+                delete session.newPracticeFor;
+            }
+            render(!home && action === "mcqStatus" && finished &&
+                session.newPracticeFor === s.id && !review);
 
             if (
                 !home &&
@@ -1526,6 +1573,7 @@ export function mountMCQ(
             root.classList.remove("mPlaying");
 
             const r = s.result;
+            session.lastResult = state;
 
             box.innerHTML = `
 
@@ -1589,7 +1637,7 @@ export function mountMCQ(
                         type="button"
                     >
 
-                        Review Mistakes · Free
+                        Review Mistakes
 
                     </button>
 
@@ -1630,7 +1678,8 @@ export function mountMCQ(
 
 
             find(".mPrimary").onclick = () => {
-
+                session.newPracticeFor = s.id;
+                delete session.lastResult;
                 render(true);
 
                 top();
@@ -1938,6 +1987,13 @@ export function mountMCQ(
        14. INITIAL LOADER
     ========================================== */
 
+    if (!home && session.lastResult && !session.newPracticeFor) {
+        state = session.lastResult;
+        index = state.session.questions.length;
+        render();
+        top();
+        return;
+    }
     if (home) {
         try {
             if (cacheKey) state = snapshot(JSON.parse(localStorage.getItem(cacheKey)));

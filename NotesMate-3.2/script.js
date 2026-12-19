@@ -1925,9 +1925,16 @@ window.addEventListener("click", event => {
 function nmVisit(page) {
   if (!authReady || !readySession() || !nmValidPage(page) || nm81Returning) return;
   const current = nmReadPage();
+  // The MCQ handler has already confirmed leaving this result.
+  if (current === "ai-mcq" && page !== current &&
+      document.querySelector("#nm34BlankPage .mResult")) {
+    history.pushState({nm81:true,nmPage:page,fromResult:true}, "", nmPageHash(page));
+    route();
+    return;
+  }
   if (page === current && nm81HasDraft()) return;
   if (nm81HasDraft()) return nm81Confirm(() => nmVisit(page));
-  if (page === "all" && current !== "all" && history.state?.nm81) {
+  if (page === "all" && current !== "all" && history.state?.nm81 && !history.state?.fromResult) {
     nm81Returning = true;
     history.back();
     return;
@@ -1942,11 +1949,12 @@ function nmVisit(page) {
 window.addEventListener("hashchange", event => {
   nm81Returning = false;
   if (!authReady || !readySession() || !nm81HasDraft() ||
-      new URL(event.newURL).hash !== "#dashboard") return;
+      !new URL(event.newURL).hash.startsWith("#dashboard")) return;
   event.stopImmediatePropagation();
   const old = new URL(event.oldURL);
-  history.pushState({nmPage: old.hash.split("/")[1], nm81:true}, "", old.href);
-  nm81Confirm(() => nmVisit("all"));
+  history.pushState({nmPage:old.hash.split("/")[1],nm81:true,
+    fromResult:new URL(event.newURL).hash === "#dashboard/ai-mcq"}, "", old.href);
+  nm81Confirm(() => history.back());
 }, true);
 
 // Android fullscreen: let the visual viewport follow the keyboard and
@@ -2405,7 +2413,10 @@ window.addEventListener(
 
   "hashchange",
 
-  route
+  event => {
+    const check = new Event("nm:beforeHistory", {cancelable:true});
+    if (window.dispatchEvent(check)) route();
+  }
 
 );
 

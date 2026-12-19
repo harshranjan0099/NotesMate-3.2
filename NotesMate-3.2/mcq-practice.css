@@ -1838,3 +1838,9 @@ html body:has(#workspace[data-sp-theme="light"]:not([hidden])) header.nm-header 
     }
 
 }
+
+/* Keep all four answer cards equally tall when a choice wraps. */
+#workspace .m7 .mOptions { grid-auto-rows:1fr; grid-template-columns:minmax(0,1fr); }
+#workspace .m7 .mOptions button { height:100%; box-sizing:border-box; min-width:0; }
+#workspace .m7 .mOptions button > span { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+#workspace .m7 .mBody h3 { white-space:pre-line; }
