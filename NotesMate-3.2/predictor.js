@@ -590,10 +590,23 @@ function nm34RenderBlankPage(page) {
     const host = section.querySelector(".nm34FutureContent");
     const session = getSession();
     const live = () => !!session && session === activeSession && session.user === auth.currentUser;
-    host.textContent = "Opening Notes…";
-    import("./notes-generator.js?v=78").then(({ mountNotes }) => {
-      if (host.isConnected && live()) mountNotes(host, session, live);
-    }).catch(() => { host.textContent = "Notes could not load. Refresh the page."; });
+    const loader = document.createElement("div");
+    loader.className = "nm79Loading";
+    loader.setAttribute("role", "status");
+    loader.innerHTML = '<b aria-hidden="true">N.</b><strong>NotesMate AI</strong><span>Loading notes and daily usage…</span>';
+    host.before(loader);
+    host.hidden = true;
+    host.setAttribute("aria-busy", "true");
+    const ready = () => {
+      loader.remove();
+      host.hidden = false;
+      host.removeAttribute("aria-busy");
+    };
+    import("./notes-generator.js?v=79").then(({ mountNotes }) => {
+      if (!host.isConnected) return;
+      if (!live()) throw new Error("Session unavailable");
+      return mountNotes(host, session, live);
+    }).catch(() => { host.textContent = "Notes could not load. Refresh the page."; }).finally(ready);
   }
 
 }

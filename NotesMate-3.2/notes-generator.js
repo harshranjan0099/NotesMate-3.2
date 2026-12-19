@@ -683,7 +683,7 @@ export function mountNotes(root, session, live) {
 
     if (!usage) {
 
-      quota.textContent = "Checking usage...";
+      quota.textContent = status.textContent ? "Usage unavailable" : "Checking usage...";
 
       return;
 
@@ -738,6 +738,7 @@ export function mountNotes(root, session, live) {
   }
   async function load(append = false) {
     more.disabled = true;
+    if (!append && !usage) { status.textContent = ""; state(); }
     try {
       const r = await session.request("notesList", append ? { before } : {});
       if (!alive()) return;
@@ -791,5 +792,5 @@ export function mountNotes(root, session, live) {
 
     }
   };
-  load();
+  return load();
 }

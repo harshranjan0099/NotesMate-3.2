@@ -771,3 +771,76 @@ html body #workspaceHeader #nmMember[data-luxury]:active svg.nm75Art {
     }
 
 }
+
+/* Keep the badge's visible size, without reserving space for the old scale. */
+html body:has(#workspace:not([hidden])) header.nm-header {
+    --nm-gap: clamp(4px, 1.2vw, 8px);
+    --step: calc(var(--hit) + var(--nm-gap));
+    --nm-size: .75;
+}
+@media(max-width:600px) {
+    html body:has(#workspace:not([hidden])) header.nm-header { --nm-size:.7; }
+}
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions {
+    gap: var(--nm-gap) !important;
+}
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions #nmMember[data-luxury] {
+    scale: none !important;
+    width: calc(var(--bw) * var(--nm-size)) !important;
+    height: var(--hit) !important;
+}
+html body #workspaceHeader #nmMember[data-luxury] svg.nm75Art {
+    height: calc(var(--bw) * var(--nm-size) / 3) !important;
+}
+html body:has(#workspace:not([hidden])) header.nm-header #workspaceHeader .sp-header-actions button#spNotificationBtn {
+    position:relative !important;
+    inset:auto !important;
+    transform:none !important;
+    height:var(--hit) !important;
+    min-width:0 !important;
+    display:grid !important;
+    place-items:center;
+}
+
+/* Raised surfaces on setup forms only */
+#workspace :is(#qbStudent .nm41Predictor, #nm34BlankPage .n6form, #nm34BlankPage .mBody:has(.nm76Setup)) {
+    --rim:#424577;
+    --base:#23274b;
+    --shade:rgba(3,6,29,.42);
+    border:1px solid var(--rim) !important;
+    border-radius:24px !important;
+    box-shadow: inset 0 2px 1px #ffffff18, inset 0 -2px 4px #14103a17,
+        0 5px 0 var(--base), 0 15px 28px -8px var(--shade), 0 0 30px #8166ff10 !important;
+    animation:nm79Rise .46s cubic-bezier(.2,.85,.3,1.18) both;
+}
+#workspace[data-sp-theme="light"] :is(#qbStudent .nm41Predictor, #nm34BlankPage .n6form, #nm34BlankPage .mBody:has(.nm76Setup)) {
+    --rim:#d5d5fa; --base:#dcdff9; --shade:#403b822e;
+}
+#workspace :is(.nm41AI, .nm76Top>span:first-child) {
+    display:inline-block;
+    animation:nm79Float 3.8s ease-in-out infinite;
+}
+@keyframes nm79Rise {
+    from {transform:perspective(1050px) translateY(10px) rotateX(3deg) scale(.992)}
+    to {transform:none}
+}
+@keyframes nm79Float {
+    0%,100% {transform:translateY(0)}
+    50% {transform:translateY(-2px)}
+}
+#workspace .nm79Loading {
+    min-height:52vh; display:grid; place-items:center; align-content:center;
+    gap:10px; color:var(--sp-text,inherit); font:500 14px/1.5 system-ui;
+}
+#workspace .nm79Loading strong {font-size:21px}
+#workspace .nm79Loading b {
+    display:grid; place-items:center; width:54px; height:54px; border-radius:17px;
+    background:linear-gradient(135deg,#b876ff,#5146ef);
+    color:white; font:900 25px system-ui; margin-bottom:10px;
+    box-shadow:0 5px #4337b1,0 11px 28px #835cff55;
+    animation:nm79Float 1.1s ease-in-out infinite;
+}
+#workspace .nm79Loading + [hidden] {display:none!important}
+@media(prefers-reduced-motion:reduce) {
+    #workspace :is(#qbStudent .nm41Predictor, #nm34BlankPage .n6form, #nm34BlankPage .mBody:has(.nm76Setup), .nm41AI, .nm76Top>span:first-child, .nm79Loading b) {animation:none!important}
+}
