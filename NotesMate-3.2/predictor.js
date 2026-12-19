@@ -602,7 +602,7 @@ function nm34RenderBlankPage(page) {
       host.hidden = false;
       host.removeAttribute("aria-busy");
     };
-    import("./notes-generator.js?v=79").then(({ mountNotes }) => {
+    import("./notes-generator.js?v=80").then(({ mountNotes }) => {
       if (!host.isConnected) return;
       if (!live()) throw new Error("Session unavailable");
       return mountNotes(host, session, live);
@@ -1610,7 +1610,7 @@ async function nm72Connect(page) {
 
     nm72Module = await import(
 
-      "./mcq-practice.js?v=77"
+      "./mcq-practice.js?v=80"
 
     );
 
@@ -2161,6 +2161,8 @@ function render(page) {
         for accurate, exam-oriented questions and answers.
 
     </div>
+
+    <div class="nm63InstructionText">Enter only one topic at a time.</div>
 
 </div>
 

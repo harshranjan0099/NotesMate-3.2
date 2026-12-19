@@ -142,6 +142,8 @@ export function mountNotes(root, session, live) {
 
     </div>
 
+    <div class="nm63InstructionText">Enter only one topic at a time.</div>
+
 </div>
 
     <button

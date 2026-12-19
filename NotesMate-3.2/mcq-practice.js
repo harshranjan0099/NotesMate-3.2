@@ -1456,6 +1456,8 @@ export function mountMCQ(
                     topic clearly for accurate,
                     exam-oriented MCQs.
 
+    <div class="nm63InstructionText">Enter only one topic at a time.</div>
+
                 </div>
 
 
